@@ -411,11 +411,13 @@ const ETAPAS = {
 },
 'claude-do-zero-4-2': {
   t: 'Mesmo trabalho gastando menos plano é margem direta.',
-  intro: 'Você mede antes com o <b>/usage</b>, muda três hábitos — conversa limpa a cada assunto, modelo e esforço do tamanho da tarefa, plano aprovado antes de executar — e refaz a mesma tarefa medindo de novo. Economia provada na sua tela, não sensação.',
   cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
-    <div class="cz-card cz-in" style="--d:80ms"><b class="t">A mesma tarefa, medida no seu /usage</b>
-      <p>Anote o total do <b>/usage</b> antes e depois da <b>mesma tarefa</b>. Sem número inventado: a prova é a sua tela.</p></div>
-    <div class="cz-chips cz-in" style="--d:420ms"><span class="cz-chip ink">/clear</span><span class="cz-chip">/model sonnet</span><span class="cz-chip">/effort low</span><span class="cz-chip roxo">plan mode</span></div></div>`,
+    <div class="cz-split">
+      <div class="cz-side antes cz-in" style="--d:80ms"><small>1ª vez · do seu jeito</small><p>Conversa de 3 assuntos, modelo caro, corrigindo pela 3ª vez.</p><b style="font-size:1.3rem">/usage: ___</b><span class="cz-no">anote o total</span></div>
+      <div class="cz-side depois cz-in" style="--d:260ms"><small>2ª vez · hábitos novos</small><p>Conversa limpa, Sonnet, esforço baixo, plano aprovado.</p><b style="font-size:1.3rem">/usage: ___</b><span class="cz-ok">✓ tem que cair</span></div>
+    </div>
+    <div class="cz-chips cz-in" style="--d:440ms"><span class="cz-chip ink">/clear</span><span class="cz-chip">/model sonnet</span><span class="cz-chip">/effort low</span><span class="cz-chip roxo">plan mode</span></div>
+    <p class="cz-note cz-in" style="--d:560ms">A mesma tarefa real, medida duas vezes. <b>Sem número inventado: a prova é a sua tela.</b></p></div>`,
   ganho: 'Seu plano dura mais e rende mais: a mesma entrega gastando menos limite, medido por você na mesma tarefa.',
   custo: 'Economizar é o ponto: <b>R$ 0</b> de custo novo, só mudando o jeito de pedir.',
   limite: 'Economizar demais em tarefa difícil sai caro em retrabalho. Barato é o modelo certo para a tarefa, não sempre o menor.',
@@ -431,11 +433,11 @@ const ETAPAS = {
   intro: 'Cada fase ganha um dono: o <b>Especificador</b> escreve o plano, o <b>Desenvolvedor</b> faz só o que está nele, o <b>QA</b> testa contra os critérios e dois <b>revisores</b> — código e segurança — leem sem alterar nada. Você aprova o plano antes, e o erro é pego por quem revisa, não pelo seu cliente.',
   cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
     <div class="cz-card cz-in" style="--d:80ms"><div class="cz-timeline">
-      <div class="cz-step"><span class="dot">1</span><span><b>spec — plano aprovado por você</b><small>critério testável, fora do escopo dito</small></span></div>
-      <div class="cz-step"><span class="dot">2</span><span><b>dev — só o que está no plano</b><small>nada de construir o que ninguém pediu</small></span></div>
-      <div class="cz-step"><span class="dot">3</span><span><b>qa — testa e registra</b><small>cada critério conferido, com evidência</small></span></div>
+      <div class="cz-step"><span class="dot">1</span><span><b>Plano — aprovado por você</b><small>critério testável, fora do escopo dito</small></span></div>
+      <div class="cz-step"><span class="dot">2</span><span><b>Quem faz — só o que está no plano</b><small>nada de construir o que ninguém pediu</small></span></div>
+      <div class="cz-step"><span class="dot">3</span><span><b>Quem testa — confere cada critério</b><small>cada critério conferido, com evidência</small></span></div>
     </div></div>
-    <div class="cz-chips cz-in" style="--d:460ms"><span class="cz-chip">revisor-código · lê, não altera</span><span class="cz-chip">revisor-segurança · lê, não altera</span></div>
+    <div class="cz-chips cz-in" style="--d:460ms"><span class="cz-chip">revisor de código · lê, não altera</span><span class="cz-chip">revisor de segurança · lê, não altera</span></div>
     <div class="cz-block cz-in" style="--d:600ms"><span><b>Teste do revisor:</b> senha escrita no código — <b>BLOQUEIA</b>, com arquivo e linha apontados.</span></div>
     <div class="cz-card cz-in" style="--d:740ms"><b class="t">Entrega</b><p>Página pronta, teste do QA registrado e as duas revisões anexadas.</p><span class="cz-ok" style="margin-top:9px">✓ revisado duas vezes</span></div></div>`,
   ganho: 'Qualidade de equipe na sua máquina: entrega testada e revisada duas vezes, com o plano aprovado por você antes de qualquer código.',
@@ -488,6 +490,39 @@ const PASSO_TEXTO = {
 'claude-do-zero-4-2':['Tarefa normal, do seu jeito. Anote o total do /usage.','Assunto mudou, conversa limpa. Histórico velho cobra de novo.','Sonnet no rotina, esforço baixo no vai-e-vem.','Tarefa grande: plano aprovado antes de executar.','Mesma tarefa, hábitos novos. Compare o total.'],
 'claude-do-zero-4-3':['O CLAUDE.md que todos os papéis leem primeiro.','Um escreve o plano, o outro só executa o plano.','QA e revisores só leem. Quem corrige é o dev.','Formulário, cálculo ou página pequena e real.','Senha falsa no código. O revisor tem que bloquear.'],
 };
+
+// Rota curta ESPECÍFICA por etapa (revisão independente): custo e limite certos.
+const ROTA_ETAPA = {
+'claude-do-zero-1-1':{celular:'Claude no app, grátis. Resolve inteira no celular.',pc_gratis:'Claude grátis no navegador. Nada para instalar.',pc_investindo:'Mesmo método; pago só pelo volume de uso.'},
+'claude-do-zero-1-2':{celular:'Você prepara as dúvidas; o arquivo nasce no computador.',pc_gratis:'agy grátis, cota semanal, salvando na pasta.',pc_investindo:'Claude Code no Pro: US$ 20/mês, US$ 17 no anual.'},
+'claude-do-zero-1-3':{celular:'Você escreve as regras no celular; o arquivo vai no computador.',pc_gratis:'agy grátis; arquivo dele é o AGENTS.md.',pc_investindo:'Claude Code no Pro, com /init e entrevista.'},
+'claude-do-zero-2-1':{celular:'Claude no app, grátis, com seus 3 exemplos.',pc_gratis:'Claude grátis no navegador, com seus 3 exemplos.',pc_investindo:'Mesmo método; pago só pelo volume de uso.'},
+'claude-do-zero-2-2':{celular:'Claude no app, grátis, documento colado na conversa.',pc_gratis:'Claude grátis no navegador, documento colado.',pc_investindo:'Mesmo método; pago só pelo volume de uso.'},
+'claude-do-zero-2-3':{celular:'Ele entrevista você no app; você salva o plano.',pc_gratis:'agy grátis escreve o SPEC.md na pasta.',pc_investindo:'Claude Code no Pro, plano e construção na pasta.'},
+'claude-do-zero-3-1':{celular:'Você lista seu tom e travas; aplica no computador.',pc_gratis:'agy grátis; preferências no arquivo global dele.',pc_investindo:'Claude Code no Pro, global em ~/.claude.'},
+'claude-do-zero-3-2':{celular:'Você vê o antes/depois; plugin roda no computador.',pc_gratis:'Plugin é do Claude Code; agy não tem o mesmo botão.',pc_investindo:'Claude Code no Pro + plugin oficial grátis.'},
+'claude-do-zero-3-3':{celular:'Você lista o que proteger; a trava instala no computador.',pc_gratis:'Trava é do Claude Code; no agy, confira cada permissão.',pc_investindo:'Claude Code no Pro, trava PreToolUse ativa.'},
+'claude-do-zero-3-4':{celular:'Você recebe o aviso; a trava roda no computador.',pc_gratis:'Trava é do Claude Code; no agy, exija a prova do teste.',pc_investindo:'Claude Code no Pro, trava no Stop ativa.'},
+'claude-do-zero-4-1':{celular:'Você escolhe a tarefa chata; ajudante roda no computador.',pc_gratis:'Ajudante é do Claude Code; no agy, conversa separada.',pc_investindo:'Claude Code no Pro, ajudante só-leitura em Haiku.'},
+'claude-do-zero-4-2':{celular:'Hábitos valem no app; medição completa é no computador.',pc_gratis:'agy grátis: conversa nova poupa sua cota semanal.',pc_investindo:'Claude Code no Pro, medindo no /usage.'},
+'claude-do-zero-4-3':{celular:'Você aprova o plano; o time roda no computador.',pc_gratis:'Time é do Claude Code; no agy, fases em conversas separadas.',pc_investindo:'Claude Code no Pro. Time gasta mais: só entrega que vale.'},
+};
+const FATO_CURTO = {
+'claude-do-zero-1-1':['Resposta usada hoje, e o jeito de pedir que serve para tudo.','<b>R$ 0</b> na conta grátis.','Ele não conhece seu trabalho até você contar. Confira nome e número.'],
+'claude-do-zero-1-2':['Respostas prontas na pasta, sem transportar texto do chat.','Pro US$ 20/17, ou <b>agy grátis</b> com cota semanal.','Precisa de computador. Pasta separada, nunca a da empresa inteira.'],
+'claude-do-zero-1-3':['Conversa nova já no seu formato, sem reexplicar.','<b>R$ 0</b> além da rota. Arquivo de até 40 linhas.','Regra velha manda errado. Mudou a decisão, edite no dia.'],
+'claude-do-zero-2-1':['A técnica que mais muda qualidade, com antes/depois seu.','<b>R$ 0</b>. Exemplo bom você já tem.','Padrão se aprende, conteúdo alheio não se copia.'],
+'claude-do-zero-2-2':['Resposta defensável: citação do lado, silêncio no resto.','<b>R$ 0</b> na conta grátis.','Reduz invenção, não elimina. Confira a citação.'],
+'claude-do-zero-2-3':['“Pronto” escrito antes. Fim do loop de retrabalho.','<b>R$ 0</b> além da rota.','Critério mal escrito aprova entrega errada. Leia o plano.'],
+'claude-do-zero-3-1':['Seu padrão uma vez, em todo projeto novo.','<b>R$ 0</b> além da rota. Até 40 linhas.','Global errado contamina tudo. Só o que vale sempre.'],
+'claude-do-zero-3-2':['Horas usando o que já existe, com prova antes/depois.','Plugin oficial <b>grátis</b>; custo é sua rota.','Plugin é código de terceiro. Prefira o oficial.'],
+'claude-do-zero-3-3':['Delegar sem vigiar cada comando.','<b>R$ 0</b> além da rota. Usa Node.js grátis.','Cobre só o proibido. Backup continua obrigatório.'],
+'claude-do-zero-3-4':['Entrega só fecha com teste verde mostrado.','<b>R$ 0</b> além da rota.','Teste fraco aprova entrega fraca.'],
+'claude-do-zero-4-1':['Mão de obra extra sem bagunçar sua conversa.','<b>R$ 0</b> além da rota. Haiku gasta menos.','Ajudante mal briefado resume a tarefa errada.'],
+'claude-do-zero-4-2':['Mesma entrega, menos limite, medido por você.','<b>R$ 0</b> novo. Só mudar o hábito.','Barato demais em tarefa difícil vira retrabalho.'],
+'claude-do-zero-4-3':['Entrega testada e revisada duas vezes.','<b>R$ 0</b> além da rota, mas time gasta mais limite.','Sem plano aprovado por você, time multiplica o erro.'],
+};
+
 // Extras fora do fluxo principal (ficam em Materiais): ntfy e GitHub.
 const PASSO_EXTRA = { 'claude-do-zero-3-4':[4], 'claude-do-zero-4-3':[5] };
 
@@ -513,7 +548,7 @@ function telas(j, m, rota) {
       </ol>`;
     listaPassos = [];
   } else if (rota === 'pc_gratis' && SO_CODE.includes(m.id)) {
-    avisoRota = `<div class="av-alerta"><span class="tri">${icone('triangle-alert')}</span><span><b>Na sua rota, grátis com o agy:</b> este recurso é do Claude Code e o agy não tem o mesmo botão. Os passos abaixo são o método original, para você entender e executar se um dia assinar; a alternativa grátis de hoje está dita na página 1, na sua opção de rota. Nada aqui é fingido como se o agy fizesse igual.</span></div>`;
+    avisoRota = `<div class="av-alerta"><span class="tri">${icone('triangle-alert')}</span><span><b>Na sua rota grátis:</b> este recurso é do Claude Code. A alternativa de hoje está na sua opção da página 1; abaixo, o método original, sem fingir que o agy faz igual.</span></div>`;
   } else if (rota === 'pc_gratis' && !CHAT.includes(m.id)) {
     avisoRota = `<p class="av-dica">${icone('lightbulb')} <b>Na sua rota:</b> onde o passo diz <b>claude</b>, você usa <b>agy</b>. O resto do passo é igual, na mesma pasta.</p>`;
   } else if (rota === 'celular') {
@@ -527,14 +562,13 @@ function telas(j, m, rota) {
   return [
     { rotulo: 'Entender e decidir', titulo: g.t, corpo: `
       ${g.cena}
-      <div class="cz-brand">${logo('claude-icon-rounded.svg', 'Claude')}<span><b>No fim:</b> ${esc(m.resultado || '')}</span></div>
       <p class="av-legenda">${esc(LEGENDA[m.id] || '')}</p>
       <h3>Como você vai fazer?</h3>
       <div class="av-opcoes" role="group" aria-label="Escolha a sua situação">
-        ${Object.keys(ROTA_NOME).map((r) => `<button type="button" class="av-opcao" data-rota="${r}" aria-pressed="${rota === r}">${logo(ROTA_LOGO[r][0], ROTA_LOGO[r][1])}<span><b>${ROTA_NOME[r]}</b><small>${esc(ROTA_CURTA[r])}</small></span><span class="av-selo">${ROTA_SELO[r]}</span></button>`).join('')}
+        ${Object.keys(ROTA_NOME).map((r) => `<button type="button" class="av-opcao" data-rota="${r}" aria-pressed="${rota === r}">${logo(ROTA_LOGO[r][0], ROTA_LOGO[r][1])}<span><b>${ROTA_NOME[r]}</b><small>${esc((ROTA_ETAPA[m.id] || ROTA_CURTA)[r])}</small></span><span class="av-selo">${ROTA_SELO[r]}</span></button>`).join('')}
       </div>
       <div class="av-fatos" aria-label="Ganho, custo e limite">
-        ${fato('Você ganha', g.ganho)}${fato('Quanto custa', g.custo)}${fato('O limite', g.limite)}
+        ${fato('Você ganha', (FATO_CURTO[m.id] || [g.ganho])[0])}${fato('Quanto custa', (FATO_CURTO[m.id] || ['', g.custo])[1])}${fato('O limite', (FATO_CURTO[m.id] || ['', '', g.limite])[2])}
       </div>
       <p class="av-dica">${icone('lightbulb')} <b>Dica de dentro:</b> ${g.dica}</p>` },
     { rotulo: 'Executar e conferir', titulo: `Agora é fazer: ${m.titulo}`, corpo: `
