@@ -73,7 +73,7 @@ const ROTAS = [
   }],
   [/^#\/1-minuto\/([\w-]+)$/, (i) => import('./telas/grupo8.js?v=202612221500').then((m) => m.aprendaDetalhe(i))],
   [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612221500').then((m) => m.aprenda(i))],
-  [/^#\/omniroute$/, () => import('./telas/aula-visual.js?v=202612221500').then((m) => m.telaOmni())],
+  [/^#\/omniroute$/, () => { location.replace('#/jornada/jarvis/4'); return null; }],
   [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612221500').then((m) => m.projetos())],
   [/^#\/projetos\/([\w-]+)\/(\d+)$/, (s, n) => import('./telas/conteudos.js?v=202612221500').then((m) => m.projetoEtapa(s, Number(n)))],
   [/^#\/projetos\/([\w-]+)$/, (s) => PROJETO_VIROU[s] ? (location.replace(`#/jornada/${PROJETO_VIROU[s]}`), null) : import('./telas/conteudos.js?v=202612221500').then((m) => m.projeto(s))],
