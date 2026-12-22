@@ -170,6 +170,38 @@ const CSS = `<style>
 .cz-track.empty span{font-size:.72rem;font-weight:800;color:var(--roxo);letter-spacing:.05em;text-transform:uppercase}
 @media(max-width:480px){.cz-bar-row{grid-template-columns:96px 1fr}.cz-stage{padding:18px 15px}}
 @media(prefers-reduced-motion:reduce){.cz-stage *,.cz-stage *::before{animation:none!important;transition:none!important}}
+
+/* ===== Prova etapa 1: cena montada na gramática do card aprovado =====
+   Direto no card branco, sem caixa de palco. A cena conta: pedido sem
+   informação volta qualquer coisa; com os 4 campos, a resposta sai pronta. */
+.pv-cena{display:grid;gap:14px;padding:4px 0 2px}
+.pv-fraco{justify-self:start;display:grid;gap:6px;animation:pv-entra .6s cubic-bezier(.22,1,.36,1) both,pv-apaga .8s ease 2.6s both}
+.pv-fraco .balao{background:#f1eefb;color:#5c5570;border-radius:16px;border-bottom-left-radius:5px;padding:10px 14px;font-size:.95rem}
+.pv-fraco .balao s{text-decoration-thickness:2px;text-decoration-color:#e5484d}
+.pv-fraco small{font-weight:800;color:#b4232a;font-size:.8rem}
+@keyframes pv-apaga{to{opacity:.45;filter:saturate(.3)}}
+.pv-campos{display:flex;flex-wrap:wrap;gap:7px}
+.pv-campo{display:inline-flex;align-items:center;gap:6px;border:2px solid #17102b;border-radius:99px;padding:7px 13px;font-weight:800;font-size:.88rem;background:#fff;animation:pv-pop .55s cubic-bezier(.22,1.4,.36,1) both;animation-delay:var(--d)}
+.pv-campo i{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#c6f542;font-size:.7rem;font-weight:950}
+.pv-campo.lima{background:#c6f542}.pv-campo.lima i{background:#17102b;color:#c6f542}
+@keyframes pv-pop{from{opacity:0;transform:translateY(10px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes pv-entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pv-fluxo{display:flex;align-items:center;justify-content:center;gap:12px}
+.pv-claude{position:relative;display:grid;place-items:center;width:76px;height:76px;animation:pv-entra .6s cubic-bezier(.22,1,.36,1) both;animation-delay:1.15s}
+.pv-claude img{width:64px;height:64px;object-fit:contain}
+.pv-claude::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #c6f542;animation:pv-anel 2.2s ease-out infinite;animation-delay:1.5s}
+@keyframes pv-anel{0%{transform:scale(.82);opacity:.9}70%,100%{transform:scale(1.18);opacity:0}}
+.pv-seta{font-size:1.5rem;font-weight:950;color:#17102b;animation:pv-empurra 1.6s ease-in-out infinite;animation-delay:1.4s}
+@keyframes pv-empurra{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.pv-resposta{border:2px solid #17102b;border-radius:18px;padding:15px 16px;display:grid;gap:9px;background:#fff;box-shadow:0 18px 36px rgba(23,16,43,.14);animation:pv-entra .7s cubic-bezier(.22,1,.36,1) both;animation-delay:1.55s}
+.pv-resposta small{font-weight:900;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#5c5570}
+.pv-resposta p{margin:0;font-size:1.02rem;line-height:1.5;color:#17102b}
+.pv-resposta .linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pv-enviar{background:#c6f542;color:#17102b;border-radius:99px;padding:9px 20px;font-weight:900;font-size:.92rem;animation:pv-respira 2.2s ease-in-out infinite;animation-delay:2.2s}
+@keyframes pv-respira{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.pv-pronto{font-weight:900;color:#2e7d12;font-size:.86rem}
+.pv-legenda{margin:0;font-size:.82rem;color:#8b85a3}
+@media(prefers-reduced-motion:reduce){.pv-cena *{animation:none!important}}
 </style>`;
 
 const ROTA_NOME = { celular: 'Só tenho celular', pc_gratis: 'Tenho computador e não quero gastar', pc_investindo: 'Tenho computador e topo investir' };
@@ -196,14 +228,21 @@ const LINKS = {
 
 const ETAPAS = {
 'claude-do-zero-1-1': {
-  t: 'Sua primeira resposta útil sai de uma tarefa real desta semana.',
-  intro: 'Nada de testar a IA com curiosidade. Você pega um e-mail para responder, um texto para revisar ou uma proposta para escrever e pede do jeito que a Anthropic ensina: <b>como quem briefa um funcionário novo e muito capaz</b>, que ainda não conhece o seu trabalho. No fim do dia, a resposta já foi usada de verdade.',
-  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
-    <div class="cz-bubble me cz-in" style="--d:80ms"><small>Pedido vago</small><span class="risco">“Escreve um e-mail aí para o cliente.”</span></div>
-    <div class="cz-chips cz-in" style="--d:200ms"><span class="cz-chip">quem você é</span><span class="cz-chip">a tarefa</span><span class="cz-chip">para que serve</span><span class="cz-chip lima">como fica bom</span></div>
-    <div class="cz-bubble me cz-in" style="--d:320ms"><small>Pedido que funciona</small>“Sou dono de loja de peças. O cliente pediu desconto. Responda em até 5 linhas, educado e firme, sem prometer prazo. Se faltar informação, pergunte antes.”</div>
-    <div class="cz-bubble ai cz-in" style="--d:480ms"><small>Claude</small>“Oi, Marcos. Consigo manter o preço desta compra e te passo a condição de parceiro na próxima. Pode ser?”<br><span class="cz-ok" style="margin-top:8px">✓ pronto para revisar e enviar</span></div>
-    <p class="cz-note cz-in" style="--d:600ms">Quatro informações mudam tudo. O pedido pronto da página 2 já vem com esses campos.</p></div>`,
+  t: 'Cliente pediu desconto. Você responde na hora, sem baixar o preço.',
+  intro: 'Você conta <b>quem você é, o que precisa, para quem é e como fica bom</b>. O Claude escreve a resposta no seu tom. Você só confere e envia.',
+  cena: `<div class="pv-cena" aria-label="Exemplo encenado com o método real">
+    <div class="pv-fraco"><span class="balao"><s>“Faz um texto aí pro cliente.”</s></span><small>sem informação, volta qualquer coisa</small></div>
+    <div class="pv-campos">
+      <span class="pv-campo" style="--d:.35s"><i>✓</i>quem sou: loja de peças</span>
+      <span class="pv-campo" style="--d:.6s"><i>✓</i>o que preciso: responder o desconto</span>
+      <span class="pv-campo" style="--d:.85s"><i>✓</i>para quem: o Marcos, cliente</span>
+      <span class="pv-campo lima" style="--d:1.1s"><i>✓</i>como fica bom: firme, sem baixar o preço</span>
+    </div>
+    <div class="pv-fluxo"><span class="pv-claude">${logo('claude-icon-rounded.svg', 'Claude')}</span><span class="pv-seta" aria-hidden="true">↓</span></div>
+    <div class="pv-resposta"><small>Resposta pronta para o Marcos</small>
+      <p>“Oi, Marcos. Consigo manter o preço desta compra e te passo a condição de parceiro na próxima. Pode ser?”</p>
+      <span class="linha"><span class="pv-enviar">Enviar</span><span class="pv-pronto">✓ no seu tom, sem prometer o que não dá</span></span></div>
+    <p class="pv-legenda">Exemplo encenado, com o método real. O pedido pronto para copiar está na página 2.</p></div>`,
   ganho: 'Tempo devolvido já na primeira conversa — e o jeito de pedir que melhora todas as próximas, em qualquer IA.',
   custo: '<b>R$ 0</b> na conta grátis do Claude. Plano pago é para volume e para o Claude Code, não para começar.',
   limite: 'Ele não conhece o seu trabalho até você contar. E resposta pronta não é resposta conferida: nome, número e prazo você revisa antes de enviar.',
