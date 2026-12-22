@@ -62,54 +62,103 @@ const CSS = `<style>
 .av-links a{color:var(--av-roxo);font-weight:700}
 @media(max-width:480px){.av-fato{grid-template-columns:96px 1fr}}
 
-/* Cenas próprias da jornada Claude do zero */
-.cz-cena{display:grid;gap:12px;background:#f7f5ff;border:1.5px solid #e6e1f8;border-radius:18px;padding:16px}
-.cz-chat{display:grid;gap:8px}
-.cz-msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.93rem;line-height:1.45}
-.cz-msg.voce{justify-self:end;background:#17102b;color:#fff;border-bottom-right-radius:4px}
-.cz-msg.claude{justify-self:start;background:#fff;border:1.5px solid #e2def0;border-bottom-left-radius:4px}
-.cz-msg small{display:block;font-weight:900;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:3px}
-.cz-msg .risco{text-decoration:line-through;opacity:.55}
-.cz-ok{display:inline-block;background:#eef7d8;color:#2e7d12;font-weight:900;border-radius:99px;padding:2px 9px;font-size:.8rem}
-.cz-nao{display:inline-block;background:#fff1f1;color:#b4232a;font-weight:900;border-radius:99px;padding:2px 9px;font-size:.8rem}
-.cz-term{background:#14101f;color:#e8f5c8;border-radius:14px;padding:13px 15px;font-family:ui-monospace,Menlo,monospace;font-size:.86rem;line-height:1.65;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
-.cz-term .dim{color:#9a93b8}.cz-term .vermelho{color:#ff9a9e;font-weight:700}.cz-term .verde{color:#c6f542;font-weight:700}.cz-term .amarelo{color:#ffd97a}
-.cz-arquivo{background:#fff;border:2px solid #17102b;border-radius:14px;padding:13px 15px;display:block}
-.cz-arquivo b{font-family:ui-monospace,Menlo,monospace;font-size:.95rem}
-.cz-arquivo span{display:block;color:#5c5570;font-size:.9rem;line-height:1.45;margin-top:3px}.cz-arquivo .cz-secao{margin-top:11px}
-.cz-arquivo .cz-secao{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;color:#5b3df0;font-weight:700}
-.cz-doc{background:#fff;border:1.5px solid #d9d3ee;border-radius:6px 14px 14px 6px;padding:14px 16px;display:grid;gap:7px;box-shadow:4px 4px 0 #e6e1f8}
-.cz-doc b{font-size:.95rem}
-.cz-doc p{margin:0;color:#5c5570;font-size:.92rem;line-height:1.55}
-.cz-doc mark{background:#fff3b0;color:#17102b;padding:1px 4px;border-radius:4px;font-weight:700}
-.cz-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cz-lado{min-width:0;border:2px solid #17102b;border-radius:14px;padding:12px;display:grid;gap:7px;align-content:start;background:#fff}
-.cz-lado small{font-weight:900;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#5c5570}
-.cz-lado p{margin:0;font-size:.9rem;line-height:1.45;color:#5c5570}
-.cz-lado.antes{opacity:.75}.cz-lado.depois{border-color:#2e7d12;background:#f7fdee}
-.cz-lado .titulo-pagina{overflow-wrap:anywhere;font-weight:950;font-size:1.05rem;color:#17102b;line-height:1.2}
-.cz-lado .botao{background:#17102b;color:#c6f542;border-radius:99px;text-align:center;font-weight:800;padding:6px;font-size:.85rem}
-.cz-lado .botao.generico{background:#8b85a3;color:#fff}
+/* ===== Sistema de cena high-end (flow aprovado 22/12) =====
+   Tokens + componentes reutilizáveis; composição própria por etapa.
+   Motion só transform/opacity; reduced-motion desliga tudo. */
+.cz-stage{--ink:#17102b;--mut:#5c5570;--lima:#c6f542;--roxo:#5b3df0;--laranja:#d97757;--linha:#e6e1f8;
+ position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;display:grid;gap:14px;color:var(--ink);
+ background:radial-gradient(120% 90% at 85% -10%,rgba(198,245,66,.35),transparent 55%),
+  radial-gradient(110% 90% at -10% 110%,rgba(91,61,240,.22),transparent 55%),
+  linear-gradient(160deg,#fdfcff,#f3f0ff 70%)}
+.cz-stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(23,16,43,.10) 1px,transparent 1.4px);background-size:18px 18px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 75%,transparent);pointer-events:none}
+.cz-stage>*{position:relative}
+.cz-in{animation:cz-rise .7s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+@keyframes cz-rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.cz-tag{justify-self:start;display:inline-flex;gap:6px;align-items:center;background:var(--ink);color:#fff;border-radius:99px;padding:5px 12px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.cz-tag i{width:7px;height:7px;border-radius:50%;background:var(--lima);animation:cz-pulse 2s ease-in-out infinite}
+@keyframes cz-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+.cz-card{background:rgba(255,255,255,.92);border:1px solid var(--linha);border-radius:18px;padding:15px 16px;box-shadow:0 14px 30px rgba(23,16,43,.10)}
+.cz-card b.t{display:block;font-size:1rem;letter-spacing:-.01em}
+.cz-card p{margin:4px 0 0;color:var(--mut);font-size:.92rem;line-height:1.5}
+.cz-bubble{max-width:90%;padding:12px 15px;border-radius:18px;font-size:.94rem;line-height:1.5;box-shadow:0 10px 24px rgba(23,16,43,.10)}
+.cz-bubble small{display:block;font-weight:900;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.cz-bubble.me{justify-self:end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.cz-bubble.ai{justify-self:start;background:#fff;border:1px solid var(--linha);border-bottom-left-radius:6px}
+.cz-bubble .risco{text-decoration:line-through;opacity:.5}
+.cz-ok{display:inline-flex;align-items:center;gap:5px;background:#eef7d8;color:#2e7d12;font-weight:900;border-radius:99px;padding:3px 10px;font-size:.78rem}
+.cz-no{display:inline-flex;align-items:center;gap:5px;background:#ffe9e4;color:#b23a1e;font-weight:900;border-radius:99px;padding:3px 10px;font-size:.78rem}
 .cz-chips{display:flex;gap:7px;flex-wrap:wrap}
-.cz-chip{display:inline-block;border:1.5px solid #17102b;border-radius:99px;padding:6px 12px;font-weight:800;font-size:.85rem;background:#fff}
-.cz-chip.lima{background:#c6f542}.cz-chip.escuro{background:#17102b;color:#c6f542}.cz-chip.roxo{background:#efeaff;border-color:#5b3df0;color:#3d28a8}
-.cz-fluxo{display:flex;align-items:stretch;gap:7px;flex-wrap:nowrap}
-.cz-seta{align-self:center;font-weight:950;color:#5b3df0;font-size:1.15rem;flex:none}
-.cz-papel{flex:1;min-width:0;background:#fff;border:2px solid #17102b;border-radius:14px;padding:10px 11px;display:grid;gap:2px;align-content:start}
-.cz-papel b{font-size:.92rem;overflow-wrap:anywhere}.cz-papel small{color:#5c5570;font-size:.8rem;line-height:1.35}
-.cz-papel.revisor{border-color:#b4232a;background:#fff7f7}
-.cz-barras{display:grid;gap:9px}
-.cz-barra-linha{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;font-size:.88rem}
-.cz-trilho{height:16px;border-radius:99px;background:#e9e5f6;overflow:hidden}
-.cz-trilho i{display:block;height:100%;border-radius:99px;background:#b4232a}
-.cz-trilho i.menor{background:#2e7d12}
-.cz-legenda-cena{margin:0;font-size:.88rem;color:#5c5570;line-height:1.5}
-.cz-legenda-cena b{color:#17102b}
-.cz-topo{display:flex;align-items:center;gap:12px}
-.cz-topo .av-logo{width:52px;height:52px}
-.cz-topo b{font-size:1.02rem;display:block}
-.cz-topo small{color:#5c5570;line-height:1.4;display:block}
-@media(max-width:480px){.cz-split{grid-template-columns:1fr 1fr}.cz-barra-linha{grid-template-columns:96px 1fr}}
+.cz-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:99px;padding:6px 12px;font-weight:800;font-size:.83rem;background:#fff}
+.cz-chip.lima{background:var(--lima)} .cz-chip.ink{background:var(--ink);color:var(--lima)}
+.cz-chip.roxo{background:#efeaff;border-color:var(--roxo);color:#3d28a8}
+.cz-chip small{font-weight:700;opacity:.65}
+.cz-flow{display:flex;align-items:stretch;gap:8px}
+.cz-node{flex:1;min-width:0;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:12px;display:grid;gap:3px;align-content:start;box-shadow:0 10px 22px rgba(23,16,43,.08)}
+.cz-node b{font-size:.95rem}.cz-node small{color:var(--mut);font-size:.79rem;line-height:1.35}
+.cz-node.rev{border-color:#b23a1e;background:#fff8f5}
+.cz-arrow{align-self:center;flex:none;color:var(--roxo);font-weight:950;font-size:1.2rem;animation:cz-nudge 1.6s ease-in-out infinite}
+@keyframes cz-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.cz-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cz-side{min-width:0;border-radius:18px;padding:14px;display:grid;gap:8px;align-content:start;background:#fff;border:1.5px solid var(--linha)}
+.cz-side small{font-weight:900;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.cz-side p{margin:0;font-size:.9rem;line-height:1.5;color:var(--mut)}
+.cz-side.antes{opacity:.72;filter:saturate(.4)}
+.cz-side.depois{border-color:var(--ink);box-shadow:0 16px 32px rgba(23,16,43,.14)}
+.cz-file{display:flex;gap:13px;align-items:center;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 16px 32px rgba(23,16,43,.12)}
+.cz-file .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--ink);display:grid;place-items:center}
+.cz-file .ic img{width:24px;height:24px;filter:invert(1)}
+.cz-file b{font-family:ui-monospace,Menlo,monospace;font-size:.95rem;display:block}
+.cz-file span{color:var(--mut);font-size:.88rem;line-height:1.45;display:block;margin-top:2px}
+.cz-doc{background:#fff;border:1px solid var(--linha);border-radius:8px 20px 20px 8px;padding:16px 18px;display:grid;gap:8px;box-shadow:6px 6px 0 #e6e1f8}
+.cz-doc b{font-size:.96rem}.cz-doc p{margin:0;color:var(--mut);font-size:.93rem;line-height:1.6}
+.cz-doc mark{background:linear-gradient(90deg,#fff3b0,#ffe97a);color:var(--ink);padding:1px 5px;border-radius:5px;font-weight:700;background-size:200% 100%;animation:cz-sweep 2.4s ease both}
+@keyframes cz-sweep{from{background-position:100% 0}to{background-position:0 0}}
+.cz-cite{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--roxo);color:#fff;font-size:.72rem;font-weight:900;vertical-align:-5px;animation:cz-pop .5s cubic-bezier(.22,1.4,.36,1) both;animation-delay:var(--d,600ms)}
+@keyframes cz-pop{from{transform:scale(0)}to{transform:scale(1)}}
+.cz-head{display:flex;align-items:center;gap:13px}
+.cz-head .av-logo{width:54px;height:54px;flex:none}
+.cz-head b{font-size:1.03rem;display:block}.cz-head small{color:var(--mut);line-height:1.4;display:block}
+.cz-note{margin:0;font-size:.9rem;color:var(--mut);line-height:1.55}.cz-note b{color:var(--ink)}
+.cz-browser{border-radius:16px;overflow:hidden;border:1.5px solid var(--ink);background:#fff;box-shadow:0 16px 32px rgba(23,16,43,.14)}
+.cz-browser .bar{display:flex;gap:5px;padding:9px 12px;background:#f1eefb;border-bottom:1px solid var(--linha)}
+.cz-browser .bar i{width:9px;height:9px;border-radius:50%;background:#cfc7ea}
+.cz-browser .bar i:first-child{background:var(--laranja)}
+.cz-browser .page{padding:16px;display:grid;gap:7px}
+.cz-browser .page b{font-size:1.25rem;line-height:1.12;letter-spacing:-.02em}
+.cz-browser .page p{margin:0;color:var(--mut);font-size:.87rem;line-height:1.45}
+.cz-cta{justify-self:start;background:var(--lima);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:900;font-size:.86rem}
+.cz-cta.grey{background:#d9d3ee;color:var(--mut)}
+.cz-shield{display:grid;place-items:center;width:76px;height:76px;margin:0 auto;border-radius:26px;background:var(--ink);box-shadow:0 18px 36px rgba(23,16,43,.25);animation:cz-float 5s ease-in-out infinite}
+.cz-shield img{width:38px;height:38px;filter:invert(1)}
+@keyframes cz-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.cz-block{display:flex;gap:11px;align-items:flex-start;background:#fff4f0;border:1.5px solid #f0b49e;color:#7a2c12;border-radius:16px;padding:13px 15px;font-size:.93rem;line-height:1.5}
+.cz-ring{width:86px;height:86px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lima) 0 100%,#e6e1f8 0);animation:cz-pop .7s cubic-bezier(.22,1.4,.36,1) both}
+.cz-ring i{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:1.7rem;font-weight:950;color:#2e7d12}
+.cz-bars{display:grid;gap:11px}
+.cz-bar-row{display:grid;grid-template-columns:118px 1fr;gap:11px;align-items:center;font-size:.87rem;font-weight:700}
+.cz-track{height:18px;border-radius:99px;background:#e9e5f6;overflow:hidden}
+.cz-track i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:cz-grow 1.1s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,200ms)}
+@keyframes cz-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cz-track .full{background:linear-gradient(90deg,var(--laranja),#e5484d)}
+.cz-track .less{background:linear-gradient(90deg,#8fd41e,var(--lima))}
+.cz-checklist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.cz-checklist li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.45;color:var(--mut)}
+.cz-checklist li b{color:var(--ink)}
+.cz-tick{flex:none;width:22px;height:22px;border-radius:7px;background:var(--lima);display:grid;place-items:center;font-weight:950;font-size:.8rem;color:var(--ink);animation:cz-pop .5s cubic-bezier(.22,1.4,.36,1) both;animation-delay:var(--d,0ms)}
+.cz-layers{display:grid}
+.cz-layer{border-radius:18px;padding:15px 16px;border:1.5px solid var(--ink);background:#fff;box-shadow:0 14px 28px rgba(23,16,43,.12)}
+.cz-layer.global{background:var(--ink);color:#fff;transform:rotate(-1.2deg)}
+.cz-layer.global small{color:var(--lima)} .cz-layer.global p{color:#d8d2f2}
+.cz-layer.proj{margin:-8px 0 0 22px;transform:rotate(.8deg)}
+.cz-layer small{font-weight:900;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.cz-layer b{display:block;font-size:1rem;margin-top:2px}
+.cz-layer p{margin:4px 0 0;color:var(--mut);font-size:.9rem;line-height:1.5}
+.cz-typing{display:inline-flex;gap:4px;vertical-align:middle}
+.cz-typing i{width:6px;height:6px;border-radius:50%;background:var(--roxo);animation:cz-type 1.2s ease-in-out infinite}
+.cz-typing i:nth-child(2){animation-delay:.15s}.cz-typing i:nth-child(3){animation-delay:.3s}
+@keyframes cz-type{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+@media(max-width:480px){.cz-bar-row{grid-template-columns:96px 1fr}.cz-stage{padding:18px 15px}}
+@media(prefers-reduced-motion:reduce){.cz-stage *,.cz-stage *::before{animation:none!important;transition:none!important}}
 </style>`;
 
 const ROTA_NOME = { celular: 'Só tenho celular', pc_gratis: 'Tenho computador e não quero gastar', pc_investindo: 'Tenho computador e topo investir' };
@@ -138,11 +187,12 @@ const ETAPAS = {
 'claude-do-zero-1-1': {
   t: 'Sua primeira resposta útil sai de uma tarefa real desta semana.',
   intro: 'Nada de testar a IA com curiosidade. Você pega um e-mail para responder, um texto para revisar ou uma proposta para escrever e pede do jeito que a Anthropic ensina: <b>como quem briefa um funcionário novo e muito capaz</b>, que ainda não conhece o seu trabalho. No fim do dia, a resposta já foi usada de verdade.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p><div class="cz-chat">
-    <div class="cz-msg voce"><small>Pedido vago</small><span class="risco">“Escreve um e-mail aí para o cliente.”</span></div>
-    <div class="cz-msg voce"><small>Pedido que funciona</small>“Sou dono de loja de peças. O cliente pediu desconto. Responda em até 5 linhas, educado e firme, sem prometer prazo. Se faltar informação, pergunte antes de escrever.”</div>
-    <div class="cz-msg claude"><small>Claude</small>“Oi, Marcos. Consigo manter o preço desta compra e te passo a condição de parceiro na próxima. Pode ser?” <span class="cz-ok">pronto para você revisar e enviar</span></div>
-  </div><p class="cz-legenda-cena">Quatro informações mudam tudo: <b>quem você é, a tarefa, para que serve e como fica bom</b>. O pedido pronto da página 2 já vem com esses campos.</p></div>`,
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-bubble me cz-in" style="--d:80ms"><small>Pedido vago</small><span class="risco">“Escreve um e-mail aí para o cliente.”</span></div>
+    <div class="cz-chips cz-in" style="--d:200ms"><span class="cz-chip">quem você é</span><span class="cz-chip">a tarefa</span><span class="cz-chip">para que serve</span><span class="cz-chip lima">como fica bom</span></div>
+    <div class="cz-bubble me cz-in" style="--d:320ms"><small>Pedido que funciona</small>“Sou dono de loja de peças. O cliente pediu desconto. Responda em até 5 linhas, educado e firme, sem prometer prazo. Se faltar informação, pergunte antes.”</div>
+    <div class="cz-bubble ai cz-in" style="--d:480ms"><small>Claude</small>“Oi, Marcos. Consigo manter o preço desta compra e te passo a condição de parceiro na próxima. Pode ser?”<br><span class="cz-ok" style="margin-top:8px">✓ pronto para revisar e enviar</span></div>
+    <p class="cz-note cz-in" style="--d:600ms">Quatro informações mudam tudo. O pedido pronto da página 2 já vem com esses campos.</p></div>`,
   ganho: 'Tempo devolvido já na primeira conversa — e o jeito de pedir que melhora todas as próximas, em qualquer IA.',
   custo: '<b>R$ 0</b> na conta grátis do Claude. Plano pago é para volume e para o Claude Code, não para começar.',
   limite: 'Ele não conhece o seu trabalho até você contar. E resposta pronta não é resposta conferida: nome, número e prazo você revisa antes de enviar.',
@@ -156,13 +206,11 @@ const ETAPAS = {
 'claude-do-zero-1-2': {
   t: 'Copiar e colar do chat é o gargalo. Arquivo na sua pasta é o salto.',
   intro: 'Aqui o agente sai da conversa e entra no seu computador: ele pergunta, escreve e <b>salva o arquivo direto na pasta do projeto</b>, sem você transportar texto de um lado para o outro. O primeiro arquivo são as respostas das 3 dúvidas que você mais recebe no trabalho, prontas para colar.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-topo">${logo('claude-icon-rounded.svg', 'Claude Code')}<span><b>meu-projeto/</b><small>o agente trabalha dentro desta pasta, e só nela</small></span></div>
-    <div class="cz-term">$ claude
-<span class="dim">“Quais são as 3 dúvidas que você mais recebe?”</span>
-<span class="verde">✓ respostas-prontas.md criado</span></div>
-    <div class="cz-arquivo"><b>respostas-prontas.md</b><span>1. Prazo de entrega · 2. Forma de pagamento · 3. Troca e garantia — cada uma com a resposta curta, no seu tom, pronta para colar.</span></div>
-  </div>`,
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-head cz-in" style="--d:80ms">${logo('claude-icon-rounded.svg', 'Claude Code')}<span><b>meu-projeto/</b><small>o agente trabalha dentro desta pasta, e só nela</small></span></div>
+    <div class="cz-bubble ai cz-in" style="--d:220ms"><small>Ele pergunta antes de escrever</small>“Quais são as 3 dúvidas que você mais recebe?” <span class="cz-typing"><i></i><i></i><i></i></span></div>
+    <div class="cz-file cz-in" style="--d:420ms"><span class="ic">${icone('file-text')}</span><span><b>respostas-prontas.md</b><span>1. Prazo de entrega · 2. Pagamento · 3. Troca e garantia — no seu tom, pronto para colar.</span></span><span class="cz-ok">✓ criado na pasta</span></div>
+    <p class="cz-note cz-in" style="--d:560ms">Sem copiar e colar do chat: <b>o arquivo nasce onde você trabalha.</b></p></div>`,
   ganho: 'O agente vira mão de obra no seu computador, não só conversa: arquivo entregue onde você trabalha, e as respostas repetidas param de sair da sua cabeça toda vez.',
   custo: 'Claude Code pede <b>plano pago</b> do Claude (Pro: US$ 20/mês, ou US$ 17/mês no anual; no Brasil o checkout mostra em reais). Sem ele, o <b>Antigravity (agy) é grátis</b> com cota semanal e faz o mesmo nesta etapa.',
   limite: 'Precisa de computador. E agente com acesso à pasta mexe em arquivo de verdade: comece numa pasta de projeto separada, nunca na pasta inteira da empresa.',
@@ -176,14 +224,13 @@ const ETAPAS = {
 'claude-do-zero-1-3': {
   t: 'Explicar tudo de novo a cada conversa é imposto que você não precisa pagar.',
   intro: 'Um arquivo na pasta guarda o que o agente não tem como descobrir sozinho: para que serve o projeto, como você quer a resposta e o que ele nunca deve fazer. O <b>/init</b> cria a base lendo os arquivos; a entrevista com você coloca o que vale ouro. Conversa nova já nasce sabendo.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-arquivo"><b>CLAUDE.md</b>
-      <span class="cz-secao"># Projeto</span><span>Loja de peças. Quem lê é cliente que nunca comprou.</span>
-      <span class="cz-secao"># Como responder</span><span>Português direto, curto, sem promessa de prazo.</span>
-      <span class="cz-secao"># Nunca faça</span><span>Não apague arquivo sem me mostrar antes.</span></div>
-    <div class="cz-chat"><div class="cz-msg voce"><small>Conversa nova, depois do /clear</small>“Sem eu explicar nada: para que serve este projeto?”</div>
-    <div class="cz-msg claude"><small>Claude</small>“Loja de peças, resposta curta e direta, sem prometer prazo.” <span class="cz-ok">sem você repetir</span></div></div>
-  </div>`,
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-card cz-in" style="--d:80ms"><b class="t">CLAUDE.md</b>
+      <p><b># Projeto</b> — Loja de peças. Quem lê é cliente que nunca comprou.</p>
+      <p><b># Como responder</b> — Português direto, curto, sem promessa de prazo.</p>
+      <p><b># Nunca faça</b> — Não apague arquivo sem me mostrar antes.</p></div>
+    <div class="cz-bubble me cz-in" style="--d:300ms"><small>Conversa nova, depois do /clear</small>“Sem eu explicar nada: para que serve este projeto?”</div>
+    <div class="cz-bubble ai cz-in" style="--d:460ms"><small>Claude</small>“Loja de peças, resposta curta e direta, sem prometer prazo.”<br><span class="cz-ok" style="margin-top:8px">✓ sem você repetir</span></div></div>`,
   ganho: 'Cada conversa nova começa do seu nível, não do zero: menos repetição, resposta no seu formato desde a primeira — e menos limite do plano gasto reexplicando.',
   custo: '<b>R$ 0</b> além da sua rota: é um arquivo de texto de no máximo 40 linhas na pasta do projeto.',
   limite: 'Regra velha no arquivo manda errado para sempre. Quando uma decisão mudar, atualize o arquivo no mesmo dia. No agy o arquivo se chama AGENTS.md, e o Claude Code também lê esse nome.',
@@ -197,11 +244,13 @@ const ETAPAS = {
 'claude-do-zero-2-1': {
   t: 'Resposta genérica se cura com exemplo, não com adjetivo.',
   intro: 'Você guarda a resposta genérica de um pedido antigo e manda o mesmo pedido de novo, agora com contexto e <b>3 exemplos reais</b> do resultado que você quer. A Anthropic recomenda de 3 a 5, parecidos com o caso e diferentes entre si. As duas respostas lado a lado mostram a técnica funcionando na sua frente.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p><div class="cz-split">
-    <div class="cz-lado antes"><small>Antes, sem exemplo</small><p>“Prezado cliente, agradecemos o contato. Segue nossa proposta comercial com condições especiais…”</p><span class="cz-nao">serve para qualquer empresa</span></div>
-    <div class="cz-lado depois"><small>Depois, com 3 exemplos seus</small><p>“Oi, Marcos. Separei as peças do seu pedido. Pagando no Pix, sai hoje ainda. Quer que eu reserve?”</p><span class="cz-ok">parece você falando</span></div>
-  </div><div class="cz-chips"><span class="cz-chip">&lt;exemplo&gt; 1</span><span class="cz-chip">&lt;exemplo&gt; 2</span><span class="cz-chip">&lt;exemplo&gt; 3</span><span class="cz-chip lima">tom · tamanho · estrutura</span></div>
-  <p class="cz-legenda-cena">As tags <b>&lt;exemplo&gt;</b> separam o exemplo da instrução, para ele aprender o padrão sem copiar o conteúdo.</p></div>`,
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-split">
+      <div class="cz-side antes cz-in" style="--d:80ms"><small>Antes · sem exemplo</small><p>“Prezado cliente, agradecemos o contato. Segue nossa proposta comercial…”</p><span class="cz-no">serve para qualquer empresa</span></div>
+      <div class="cz-side depois cz-in" style="--d:240ms"><small>Depois · com 3 exemplos seus</small><p>“Oi, Marcos. Separei as peças do seu pedido. Pagando no Pix, sai hoje ainda. Quer que eu reserve?”</p><span class="cz-ok">✓ parece você falando</span></div>
+    </div>
+    <div class="cz-chips cz-in" style="--d:420ms"><span class="cz-chip">&lt;exemplo&gt; 1</span><span class="cz-chip">&lt;exemplo&gt; 2</span><span class="cz-chip">&lt;exemplo&gt; 3</span><span class="cz-chip lima">tom · tamanho · estrutura</span></div>
+    <p class="cz-note cz-in" style="--d:540ms">As tags <b>&lt;exemplo&gt;</b> separam exemplo de instrução: ele aprende o padrão sem copiar o conteúdo.</p></div>`,
   ganho: 'Você aprende a técnica que mais muda a qualidade de qualquer resposta — texto, post, proposta, atendimento — e fica com a prova visual do antes e depois.',
   custo: '<b>R$ 0</b> na conta grátis. Exemplo bom você já tem: texto seu que funcionou ou de quem você admira.',
   limite: 'Exemplo de outra pessoa ensina padrão, não conteúdo: copiar o texto alheio como seu continua sendo problema seu, não da IA.',
@@ -215,16 +264,11 @@ const ETAPAS = {
 'claude-do-zero-2-2': {
   t: 'IA que inventa com confiança custa caro. Faça ela citar ou calar.',
   intro: 'Você entrega um documento seu — contrato, tabela de preços, regulamento — e manda o Claude responder <b>só com frases exatas dele, numeradas</b>. Pergunta que o documento não responde, ele diz que não sabe. São as três técnicas oficiais da Anthropic contra resposta inventada, e você testa a armadilha de propósito.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-doc"><b>Contrato de prestação de serviço</b>
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-doc cz-in" style="--d:80ms"><b>Contrato de prestação de serviço</b>
       <p>Cláusula 4ª. <mark>O prazo de entrega é de 15 dias úteis, contados da aprovação da arte.</mark> Cláusula 5ª. O pagamento é feito em duas parcelas iguais.</p></div>
-    <div class="cz-chat">
-      <div class="cz-msg voce"><small>Você pergunta</small>“Qual é o prazo de entrega?”</div>
-      <div class="cz-msg claude"><small>Claude, citando</small>“15 dias úteis, contados da aprovação da arte <b>[1]</b>.” <span class="cz-ok">frase exata do documento</span></div>
-      <div class="cz-msg voce"><small>Você testa a armadilha</small>“E a multa por atraso?”</div>
-      <div class="cz-msg claude"><small>Claude</small>“Não tenho informação suficiente para responder isso com segurança.” <span class="cz-nao">o documento não diz — e ele cala</span></div>
-    </div>
-  </div>`,
+    <div class="cz-bubble ai cz-in" style="--d:340ms"><small>Você pergunta o prazo · ele cita</small>“15 dias úteis, contados da aprovação da arte <span class="cz-cite">1</span>”<br><span class="cz-ok" style="margin-top:8px">✓ frase exata do documento</span></div>
+    <div class="cz-bubble ai cz-in" style="--d:520ms"><small>Você testa a armadilha: e a multa?</small>“Não tenho informação suficiente para responder isso com segurança.”<br><span class="cz-no" style="margin-top:8px">o documento não diz — e ele cala</span></div></div>`,
   ganho: 'Resposta que você pode defender na frente de cliente, chefe ou juiz: cada afirmação com a frase do documento do lado, e silêncio honesto no resto. É o que separa IA de brinquedo de IA que entra em contrato e preço.',
   custo: '<b>R$ 0</b> na conta grátis, com o documento colado na conversa.',
   limite: 'A técnica reduz a invenção, não elimina: citação existe para você conferir com Ctrl+F no original. E documento sensível continua sendo dado que sai da sua máquina — pense antes de colar.',
@@ -238,13 +282,14 @@ const ETAPAS = {
 'claude-do-zero-2-3': {
   t: 'Pedir tudo de uma vez vira loop. Plano antes vira construção.',
   intro: 'Antes de construir qualquer coisa — página, planilha, app pequeno, automação — o Claude entrevista você com perguntas de múltipla escolha e escreve o <b>SPEC.md</b>: contexto, escopo, o que fica fora, critérios de aceite testáveis e riscos. Depois, conversa limpa constrói um critério por vez, mostrando como testou.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-chat"><div class="cz-msg claude"><small>Claude entrevistando você</small>“A página vende para quem já conhece você ou para quem chega do anúncio?”<br><span class="cz-chip">A · já me conhece</span> <span class="cz-chip lima">B · vem do anúncio</span></div></div>
-    <div class="cz-arquivo"><b>SPEC.md</b>
-      <span class="cz-secao">Escopo</span><span>Página de uma tela, preço e botão de WhatsApp.</span>
-      <span class="cz-secao">Fora do escopo</span><span>Sem área de membros, sem pagamento online.</span>
-      <span class="cz-secao">Critério de aceite</span><span>☐ Abre no celular em menos de 3 segundos — testar no 4G.</span></div>
-  </div>`,
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-bubble ai cz-in" style="--d:80ms"><small>Ele entrevista você antes de construir</small>“A página vende para quem já conhece você ou para quem chega do anúncio?”<br><span class="cz-chip" style="margin-top:8px">A · já me conhece</span> <span class="cz-chip lima" style="margin-top:8px">B · vem do anúncio</span></div>
+    <div class="cz-card cz-in" style="--d:320ms"><b class="t">SPEC.md</b>
+      <ul class="cz-checklist" style="margin-top:10px">
+        <li><span class="cz-tick" style="--d:450ms">✓</span><span><b>Escopo:</b> página de uma tela, preço e botão de WhatsApp.</span></li>
+        <li><span class="cz-tick" style="--d:580ms">✓</span><span><b>Fora do escopo:</b> sem área de membros, sem pagamento online.</span></li>
+        <li><span class="cz-tick" style="--d:710ms">✓</span><span><b>Critério:</b> abre no celular em menos de 3s — testar no 4G.</span></li>
+      </ul></div></div>`,
   ganho: 'Você para de pagar loop de retrabalho: o que é “pronto” fica escrito antes, e cada entrega se confere contra o critério, não contra a sua memória.',
   custo: '<b>R$ 0</b> além da sua rota. Sem agente no computador, o mesmo pedido no claude.ai gera o plano para você salvar como SPEC.md.',
   limite: 'Plano não é garantia: critério mal escrito aprova entrega errada. Leia e corrija o SPEC.md antes de mandar construir — essa leitura é o seu trabalho, não dele.',
@@ -259,14 +304,12 @@ const ETAPAS = {
 'claude-do-zero-3-1': {
   t: 'Seu jeito ensinado uma vez, valendo em todo projeto.',
   intro: 'O CLAUDE.md da pasta vale só para aquele projeto. O <b>global</b>, em ~/.claude/CLAUDE.md, vale para tudo que você abrir: idioma, tom, tamanho da resposta e as ações em que ele sempre pergunta antes — apagar, publicar, enviar, pagar. Pasta nova, conversa nova, e ele já responde do seu jeito.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-split">
-      <div class="cz-lado"><small>Global · vale sempre</small><p class="titulo-pagina">CLAUDE.md global</p><p>Português direto. Resposta curta. Antes de apagar, publicar ou pagar, pergunte.</p></div>
-      <div class="cz-lado"><small>Do projeto · só na pasta</small><p class="titulo-pagina">meu-projeto/CLAUDE.md</p><p>Preço em reais. Quem lê é cliente novo. Botão sempre de WhatsApp.</p></div>
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-layers">
+      <div class="cz-layer global cz-in" style="--d:80ms"><small>Global · vale sempre</small><b>CLAUDE.md global</b><p>Português direto. Resposta curta. Antes de apagar, publicar ou pagar, pergunte.</p></div>
+      <div class="cz-layer proj cz-in" style="--d:260ms"><small>Do projeto · só na pasta</small><b>meu-projeto/CLAUDE.md</b><p>Preço em reais. Quem lê é cliente novo. Botão sempre de WhatsApp.</p></div>
     </div>
-    <div class="cz-chat"><div class="cz-msg voce"><small>Pasta nova, sem explicar nada</small>“Avisa o cliente que o prazo atrasa 2 dias.”</div>
-    <div class="cz-msg claude"><small>Claude</small>“Oi, Ana. O prazo atrasa 2 dias e te entrego na quinta, sem custo extra.” <span class="cz-ok">no seu tom, sem você pedir</span></div></div>
-  </div>`,
+    <div class="cz-bubble ai cz-in" style="--d:480ms"><small>Pasta nova, sem explicar nada</small>“Oi, Ana. O prazo atrasa 2 dias e te entrego na quinta, sem custo extra.”<br><span class="cz-ok" style="margin-top:8px">✓ no seu tom, sem você pedir</span></div></div>`,
   ganho: 'Fim da repetição em cada projeto novo: o padrão é seu, uma vez, para sempre — até você mudar de ideia e editar uma linha.',
   custo: '<b>R$ 0</b> além da sua rota: é configuração na sua máquina, no máximo 40 linhas.',
   limite: 'Regra global errada contamina todos os projetos. Global é só o que vale sempre; regra de um cliente só fica no arquivo do projeto dele.',
@@ -280,14 +323,13 @@ const ETAPAS = {
 'claude-do-zero-3-2': {
   t: 'Reinventar o que já existe é o jeito mais caro de trabalhar.',
   intro: 'O marketplace oficial da Anthropic tem plugin pronto para tarefa comum. Você prova com o <b>Frontend Design</b>: faz a página do seu negócio sem plugin, instala, faz de novo e compara. Ele obriga o Claude a escolher uma direção visual antes de desenhar, em vez da cara genérica de IA que todo mundo reconhece.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-topo">${logo('claude-icon-rounded.svg', 'Claude Code')}<span><b>frontend-design</b><small>plugin oficial da Anthropic · /plugin install frontend-design@claude-plugins-official</small></span></div>
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-head cz-in" style="--d:80ms">${logo('claude-icon-rounded.svg', 'Claude Code')}<span><b>frontend-design</b><small>plugin oficial da Anthropic, grátis</small></span></div>
     <div class="cz-split">
-      <div class="cz-lado antes" style="font-family:Georgia,serif;background:#f4f1ea"><small>antes.html</small><p class="titulo-pagina">Bem-vindo à nossa empresa</p><p>Soluções inovadoras para o seu negócio crescer.</p><span class="botao generico">Saiba mais</span></div>
-      <div class="cz-lado depois" style="background:#17102b;color:#fff"><small style="color:#c6f542">depois.html</small><p class="titulo-pagina" style="color:#fff;font-size:1.35rem">Peça hoje.<br>Receba amanhã.</p><p style="color:#d8d2f2">Estoque real, preço na tela, sem cadastro.</p><span class="botao">Pedir no WhatsApp</span></div>
+      <div class="cz-browser cz-in" style="--d:240ms;opacity:.85"><div class="bar"><i></i><i></i><i></i></div><div class="page"><small style="font-weight:900;color:var(--mut)">ANTES.HTML</small><b style="font-family:Georgia,serif;font-weight:500">Bem-vindo à nossa empresa</b><p>Soluções inovadoras para o seu negócio crescer.</p><span class="cz-cta grey">Saiba mais</span></div></div>
+      <div class="cz-browser cz-in" style="--d:400ms"><div class="bar"><i></i><i></i><i></i></div><div class="page" style="background:var(--ink);color:#fff"><small style="font-weight:900;color:var(--lima)">DEPOIS.HTML</small><b>Peça hoje.<br>Receba amanhã.</b><p style="color:#d8d2f2">Estoque real, preço na tela, sem cadastro.</p><span class="cz-cta">Pedir no WhatsApp</span></div></div>
     </div>
-    <p class="cz-legenda-cena">Mesmo pedido, mesma página. A diferença é a <b>direção visual escolhida antes do código</b> — e você vê com os próprios olhos.</p>
-  </div>`,
+    <p class="cz-note cz-in" style="--d:560ms">Mesmo pedido. A diferença é a <b>direção visual escolhida antes do código.</b></p></div>`,
   ganho: 'Horas economizadas usando o que a Anthropic já mantém — e o critério que vale para tudo: só constrói do zero o que nenhum plugin oficial resolve.',
   custo: 'Plugin oficial é <b>grátis</b>; o custo é a sua rota do Claude Code. Cada plugin ocupa espaço na conversa, então um por vez.',
   limite: 'Plugin é código de terceiro rodando na sua máquina. Prefira o marketplace oficial e leia em “Will install” o que ele adiciona antes de confirmar.',
@@ -301,13 +343,12 @@ const ETAPAS = {
 'claude-do-zero-3-3': {
   t: 'Medo de a IA apagar arquivo se resolve com trava, não com torcida.',
   intro: 'O CLAUDE.md é um pedido: ele lê, pesa e pode pular lá pelo passo 40. Um <b>hook</b> é um comando que o próprio Claude Code roda toda vez, fora do modelo, e <b>bloqueia a ação antes de acontecer</b>. Regra de bolso: se quebrar a regra é chato, fica no arquivo; se custa dinheiro, cliente ou dado, vira trava.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-term"><span class="dim">Você pede:</span> “Crie a pasta temp. Depois apague a pasta temp.”
-<span class="vermelho">⛔ Bloqueado: não apague arquivos. Mova para a pasta ./lixeira e me avise.</span>
-<span class="dim">Claude:</span> “Movi para ./lixeira em vez de apagar.” <span class="verde">✓ nada foi perdido</span></div>
-    <div class="cz-chips"><span class="cz-chip escuro">PreToolUse</span><span class="cz-chip">rm · del · rmdir</span><span class="cz-chip lima">alternativa: ./lixeira</span></div>
-    <p class="cz-legenda-cena">A mensagem de bloqueio já diz o que fazer no lugar. Com caminho alternativo, a IA muda de estratégia em vez de tentar um jeito parecido de apagar.</p>
-  </div>`,
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-shield cz-in" style="--d:80ms">${icone('shield')}</div>
+    <div class="cz-bubble me cz-in" style="--d:240ms"><small>Você pede</small>“Crie a pasta temp. Depois apague a pasta temp.”</div>
+    <div class="cz-block cz-in" style="--d:420ms"><span><b>Bloqueado pela trava.</b> Não apague arquivos. Mova para <b>./lixeira</b> e me avise.</span></div>
+    <div class="cz-chips cz-in" style="--d:580ms"><span class="cz-chip ink">PreToolUse</span><span class="cz-chip">rm · del · rmdir</span><span class="cz-chip lima">alternativa: ./lixeira</span></div>
+    <p class="cz-note cz-in" style="--d:700ms">A mensagem de bloqueio já diz o que fazer no lugar — ele muda de estratégia em vez de procurar outro jeito de apagar.</p></div>`,
   ganho: 'Você delega sem ficar olhando cada comando: o perigoso está bloqueado por regra executada pela máquina, não pela boa vontade do modelo naquele dia.',
   custo: '<b>R$ 0</b> além da sua rota: hook é configuração do próprio Claude Code. O desta etapa usa Node.js, grátis.',
   limite: 'A trava cobre o que você proibiu; o resto continua livre. E trava não ressuscita arquivo: cópia de segurança continua obrigatória.',
@@ -321,12 +362,11 @@ const ETAPAS = {
 'claude-do-zero-3-4': {
   t: '“Terminei” sem teste é opinião. Com trava, é prova.',
   intro: 'O Claude para quando o trabalho <b>parece</b> pronto. Nesta etapa, uma trava no evento <b>Stop</b> roda o verificador do seu projeto antes de ele encerrar: teste falhou, ele recebe o erro e continua trabalhando. Você recebe resultado conferido, não promessa — e ainda pode ser avisado no celular quando ele precisar de você.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-term"><span class="dim">Claude:</span> “Terminei a tarefa.”
-<span class="amarelo">⚠ Verificador rodou: 2 testes falharam.</span>
-<span class="dim">Claude corrige e roda de novo…</span>
-<span class="verde">✓ Verificador passou. Agora sim, terminei — prova na tela.</span></div>
-  </div>`,
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-bubble ai cz-in" style="--d:80ms"><small>Claude</small>“Terminei a tarefa.”</div>
+    <div class="cz-block cz-in" style="--d:260ms"><span><b>Verificador rodou antes de ele parar:</b> 2 testes falharam. Ele recebe o erro e continua trabalhando.</span></div>
+    <div class="cz-ring cz-in" style="--d:480ms"><i>✓</i></div>
+    <p class="cz-note cz-in" style="--d:620ms;text-align:center"><b>Agora sim, terminei</b> — com a prova do teste passando na tela, não só a palavra dele.</p></div>`,
   ganho: 'Fim do “pronto” que quebra na sua mão ou na do cliente: a entrega só fecha com o teste verde mostrado para você.',
   custo: '<b>R$ 0</b> além da sua rota: a checagem usa o teste do seu próprio projeto. O aviso no celular usa o ntfy, grátis.',
   limite: 'Teste fraco aprova entrega fraca. A trava vale o que o seu verificador cobre — é o critério de aceite do SPEC.md que manda no que testar.',
@@ -340,13 +380,12 @@ const ETAPAS = {
 'claude-do-zero-4-1': {
   t: 'Uma conversa fazendo tudo se perde. Ajudante focado, não.',
   intro: 'Um <b>subagente</b> é um ajudante com instruções próprias e conversa separada: ele faz a tarefa repetitiva que gera muito texto — revisar, conferir link, resumir pasta — e devolve <b>só o resumo</b> para a sua conversa principal. Só leitura garantida pela ferramenta, e modelo Haiku quando a tarefa é simples.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
     <div class="cz-split">
-      <div class="cz-lado"><small>Sua conversa principal</small><p>Limpa, só com a decisão. Nada do caminho inteiro para reler.</p><span class="cz-ok">contexto preservado</span></div>
-      <div class="cz-lado depois"><small>Ajudante: revisor-de-texto</small><p>Leu o post inteiro, apontou 3 problemas com trecho e versão melhor.</p><span class="cz-chip">Read · Grep · Glob</span> <span class="cz-chip lima">só leitura</span></div>
+      <div class="cz-side depois cz-in" style="--d:80ms"><small>Sua conversa principal</small><p>Limpa, só com a decisão. Nada do caminho inteiro para reler.</p><span class="cz-ok">✓ contexto preservado</span></div>
+      <div class="cz-side cz-in" style="--d:260ms"><small>Ajudante · revisor-de-texto</small><p>Leu o post inteiro e apontou 3 problemas, com trecho e versão melhor.</p><span class="cz-chip">só leitura</span> <span class="cz-chip lima">Haiku</span></div>
     </div>
-    <div class="cz-chat"><div class="cz-msg claude"><small>Volta para você</small>“Resumo: 1 promessa exagerada, 2 frases confusas. Sugestões prontas.”</div></div>
-  </div>`,
+    <div class="cz-bubble ai cz-in" style="--d:480ms"><small>Volta para você, só o resumo</small>“1 promessa exagerada, 2 frases confusas. Sugestões prontas.”</div></div>`,
   ganho: 'Você multiplica mão de obra sem multiplicar bagunça: cada ajudante no seu ofício, conversa principal limpa e limite do plano gasto onde importa.',
   custo: '<b>R$ 0</b> além da sua rota. Ajudante em modelo Haiku gasta bem menos do plano em tarefa simples.',
   limite: 'Ajudante mal briefado devolve resumo bonito de tarefa errada. Tarefa, critério e formato do resumo vão escritos no pedido de criação.',
@@ -360,14 +399,14 @@ const ETAPAS = {
 'claude-do-zero-4-2': {
   t: 'Mesmo trabalho gastando menos plano é margem direta.',
   intro: 'Você mede antes com o <b>/usage</b>, muda três hábitos — conversa limpa a cada assunto, modelo e esforço do tamanho da tarefa, plano aprovado antes de executar — e refaz a mesma tarefa medindo de novo. Economia provada na sua tela, não sensação.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-barras">
-      <div class="cz-barra-linha"><span>1ª vez: anote o /usage</span><span class="cz-trilho"><i style="width:100%"></i></span></div>
-      <div class="cz-barra-linha"><span>2ª vez: compare o seu número</span><span class="cz-trilho"><i class="menor" style="width:100%"></i></span></div>
-    </div>
-    <div class="cz-chips"><span class="cz-chip escuro">/clear</span><span class="cz-chip">/model sonnet</span><span class="cz-chip">/effort low</span><span class="cz-chip roxo">Shift+Tab · plan mode</span></div>
-    <p class="cz-legenda-cena">Sem número inventado aqui: a medição é sua, no <b>/usage</b> da sua conta, antes e depois da mesma tarefa. Se a segunda não gastar menos, os hábitos não pegaram.</p>
-  </div>`,
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-card cz-in" style="--d:80ms"><b class="t">A mesma tarefa, medida no seu /usage</b>
+      <div class="cz-bars" style="margin-top:13px">
+        <div class="cz-bar-row"><span>1ª vez · anote</span><span class="cz-track"><i class="full" style="width:100%"></i></span></div>
+        <div class="cz-bar-row"><span>2ª vez · compare</span><span class="cz-track"><i class="less" style="width:100%;--d:450ms"></i></span></div>
+      </div>
+      <p>Sem número inventado: a medição é sua, antes e depois. Se a segunda não gastar menos, os hábitos não pegaram.</p></div>
+    <div class="cz-chips cz-in" style="--d:520ms"><span class="cz-chip ink">/clear</span><span class="cz-chip">/model sonnet</span><span class="cz-chip">/effort low</span><span class="cz-chip roxo">plan mode</span></div></div>`,
   ganho: 'Seu plano dura mais e rende mais: a mesma entrega gastando menos limite, medido por você na mesma tarefa.',
   custo: 'Economizar é o ponto: <b>R$ 0</b> de custo novo, só mudando o jeito de pedir.',
   limite: 'Economizar demais em tarefa difícil sai caro em retrabalho. Barato é o modelo certo para a tarefa, não sempre o menor.',
@@ -381,19 +420,17 @@ const ETAPAS = {
 'claude-do-zero-4-3': {
   t: 'Time que planeja, testa e revisa entrega o que um só não entrega.',
   intro: 'Cada fase ganha um dono: o <b>Especificador</b> escreve o plano, o <b>Desenvolvedor</b> faz só o que está nele, o <b>QA</b> testa contra os critérios e dois <b>revisores</b> — código e segurança — leem sem alterar nada. Você aprova o plano antes, e o erro é pego por quem revisa, não pelo seu cliente.',
-  cena: `<div class="cz-cena"><p class="cz-legenda-cena"><span class="cz-chip roxo">exemplo encenado, com o método real</span></p>
-    <div class="cz-fluxo">
-      <span class="cz-papel"><b>spec</b><small>plano com critério testável</small></span><span class="cz-seta">→</span>
-      <span class="cz-papel"><b>dev</b><small>só o que está no plano</small></span><span class="cz-seta">→</span>
-      <span class="cz-papel"><b>qa</b><small>testa e registra</small></span>
+  cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
+    <div class="cz-flow">
+      <span class="cz-node cz-in" style="--d:80ms"><b>spec</b><small>plano com critério testável</small></span><span class="cz-arrow">→</span>
+      <span class="cz-node cz-in" style="--d:240ms"><b>dev</b><small>só o que está no plano</small></span><span class="cz-arrow">→</span>
+      <span class="cz-node cz-in" style="--d:400ms"><b>qa</b><small>testa e registra</small></span>
     </div>
-    <div class="cz-fluxo">
-      <span class="cz-papel revisor"><b>revisor-código</b><small>lê o diff, não altera</small></span>
-      <span class="cz-papel revisor"><b>revisor-segurança</b><small>senha no código? BLOQUEIA</small></span>
+    <div class="cz-flow">
+      <span class="cz-node rev cz-in" style="--d:540ms"><b>revisor-código</b><small>lê o diff, não altera</small></span>
+      <span class="cz-node rev cz-in" style="--d:660ms"><b>revisor-segurança</b><small>senha no código? bloqueia</small></span>
     </div>
-    <div class="cz-term"><span class="dim">Teste do revisor:</span> SENHA = "teste123"
-<span class="vermelho">⛔ BLOQUEIA — senha escrita no código, arquivo e linha apontados.</span></div>
-  </div>`,
+    <div class="cz-block cz-in" style="--d:820ms"><span><b>Teste do revisor:</b> senha escrita no código — <b>BLOQUEIA</b>, com arquivo e linha apontados.</span></div></div>`,
   ganho: 'Qualidade de equipe na sua máquina: entrega testada e revisada duas vezes, com o plano aprovado por você antes de qualquer código.',
   custo: '<b>R$ 0</b> além da sua rota, mas time gasta mais limite que um agente só. Use onde a entrega vale, não em tudo.',
   limite: 'Time sem plano aprovado multiplica o erro com confiança. A sua aprovação do plano é a trava que não se delega, e o limite de 3 voltas entre dev e QA evita loop.',
