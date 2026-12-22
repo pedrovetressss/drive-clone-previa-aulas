@@ -3664,7 +3664,7 @@
    "id": "claude-do-zero",
    "ordem": 12,
    "titulo": "Aprenda a usar o Claude, do zero ao avançado",
-   "subtitulo": "Comece usando o Claude numa tarefa do seu trabalho e termine com ele criando, testando e revisando projetos para você.",
+   "subtitulo": "Do resultado hoje, sem pagar, até LP, motion, MCP, automação, SaaS e time entregando com prova.",
    "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
    "guias": [],
    "bau_opcoes": [
@@ -3675,112 +3675,170 @@
    "ilhas": [
     {
      "id": "claude-do-zero-1",
-     "titulo": "Usar o Claude na sua tarefa",
-     "linha": "Primeira resposta útil e seu primeiro arquivo",
+     "titulo": "Resultado hoje, sem pagar",
+     "linha": "Dinheiro e tempo de volta antes de assinar qualquer coisa",
      "pro": false,
-     "pro_motivo": "ilha 1: 100% grátis (Pedro 08/12)",
+     "pro_motivo": "base grátis do tronco",
      "missoes": [
       {
        "id": "claude-do-zero-1-1",
-       "titulo": "Tenha a primeira resposta útil sobre o seu trabalho",
-       "resultado": "1 tarefa sua resolvida no Claude",
-       "problema": "achar que IA é só para curiosidade",
-       "fonte": "prompting oficial (ser claro e direto)",
+       "titulo": "Resposta que resolve hoje",
+       "resultado": "Texto pronto para revisar e enviar hoje.",
+       "problema": "Proposta, cobrança ou resposta difícil travada esperando você escrever.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 1 etapa 1 (etapa antiga 1-1 refeita).",
        "conteudo": {
         "passos": [
          {
-          "texto": "Entre em **claude.ai** com uma conta grátis. Escolha uma tarefa de verdade desta semana: um e-mail para responder, um texto para revisar, uma planilha que você não entendeu, uma proposta para escrever."
+          "texto": "**Junte os fatos.** Abra a conversa ou proposta original e copie os números reais. Não deixe o Claude adivinhar nada que custa dinheiro.",
+          "como_saber": "Você tem valor, data e nome certos na frente antes de pedir."
          },
          {
-          "texto": "Cole o prompt abaixo e troque o que está entre colchetes. A Anthropic recomenda tratar o Claude como um funcionário novo e muito capaz, que não conhece o seu trabalho: quanto mais claro o pedido, melhor a resposta.",
-          "prompt": "Preciso de ajuda com uma tarefa do meu trabalho.\n\nO que eu faço: [sua função e onde trabalha, em 1 linha]\nA tarefa: [o que você precisa, ex.: responder o e-mail abaixo de um cliente que pediu desconto]\nPara que vai servir: [onde você vai usar o resultado e quem vai ler]\nComo fica bom: [ex.: até 5 linhas, tom educado e firme, sem prometer prazo]\n\nPassos:\n1. Leia o material abaixo.\n2. Se faltar alguma informação importante, me pergunte antes de escrever.\n3. Me entregue [o formato: texto pronto para colar, lista, tabela].\n\nMaterial:\n[cole aqui o e-mail, o texto ou os números]"
+          "texto": "**Cole o prompt completo.** Troque os colchetes pelos seus dados. Quanto mais fato, menos texto de robô.",
+          "prompt": "Você é meu braço direito comercial. Situação: [cliente] deve [valor] vencido em [data]. Já cobrei [quantas vezes] e ele respondeu [resumo]. Objetivo: receber sem perder o cliente. Escreva duas versões curtas para WhatsApp: 1) firme, com prazo final [data] e consequência clara; 2) que fecha, oferecendo [condição que aceito]. Sem desculpa, sem 'espero que esteja bem', sem inventar valor nem prazo.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Antes de enviar, faça o teste da Anthropic: se um colega que não sabe nada da tarefa lesse esse pedido, ele saberia o que fazer? Se ficaria confuso, o Claude também fica. Complete o que falta.",
-          "como_saber": "Um colega entenderia o pedido sem te perguntar nada."
+          "texto": "**Escolha e corte.** Leia em voz alta. Se você não falaria aquilo, apague a frase. Texto que não parece seu perde força.",
+          "como_saber": "Você leria a mensagem sem vergonha e sem explicar nada."
          },
          {
-          "texto": "Se a resposta vier genérica, não comece do zero: diga o que ficou errado e o motivo. Ex.: \"o cliente é antigo e compra todo mês, então o tom pode ser mais próximo\". Com o motivo, o Claude ajusta o resto sozinho."
+          "texto": "**Confira e envie hoje.** Confira número por número contra a proposta original. Depois envie e anote a data da próxima cobrança se ele não pagar.",
+          "como_saber": "Mensagem enviada e próximo passo anotado com data."
          }
         ],
-        "como_saber": "Você usou a resposta do Claude no seu trabalho: enviou o e-mail, entregou o texto ou tomou a decisão."
+        "como_saber": "Texto enviado hoje, não salvo para depois"
        },
        "numero": 1,
        "ilha": "claude-do-zero-1"
       },
       {
        "id": "claude-do-zero-1-2",
-       "titulo": "Peça ao Claude Code um arquivo na sua pasta",
-       "resultado": "arquivo criado pelo Claude Code no seu computador",
-       "problema": "copiar e colar tudo do chat",
-       "fonte": "code.claude.com (instalação) + best practices",
+       "titulo": "Seu tom, sua marca, uma página",
+       "resultado": "Página de marca de uma página, usada em tudo que você escreve.",
+       "problema": "Texto com cara de IA obriga você a reescrever tudo.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 1 etapa 2; salvos do Pedro, referencias-visuais.md:279.",
        "conteudo": {
         "passos": [
          {
-          "texto": "**Com plano pago do Claude** (Pro ou acima; o plano grátis não inclui o Claude Code). **Windows**, no PowerShell:",
-          "comando": "irm https://claude.ai/install.ps1 | iex"
+          "texto": "**Separe o que já vendeu.** Post que trouxe cliente, proposta que fechou, anúncio que vendeu. Nada de texto bonito sem venda.",
+          "como_saber": "Cada exemplo tem um resultado que você lembra."
          },
          {
-          "texto": "**Mac**, no Terminal:",
-          "comando": "curl -fsSL https://claude.ai/install.sh | bash",
-          "como_saber": "Feche e abra o terminal de novo. claude --version mostra um número."
+          "texto": "**Mande extrair a régua.** Cole os exemplos junto do prompt. Ele tem que descrever como você escreve, não inventar uma marca nova.",
+          "prompt": "Abaixo estão textos meus que já venderam. Extraia minha página de marca em uma página só: 1) ritmo das frases, 2) palavras que eu uso, 3) palavras proibidas, 4) como eu abro e como eu fecho, 5) o que eu nunca prometo. Cite trechos meus como prova de cada regra. Se não estiver nos exemplos, não invente.\n\n[cole os textos]",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "**Sem plano pago?** Use o **Antigravity CLI** (agy) do Google, grátis com cota semanal. Ele faz a mesma coisa: trabalha nos arquivos da sua pasta. Windows: `irm https://antigravity.google/cli/install.ps1 | iex`. Mac:",
-          "comando": "curl -fsSL https://antigravity.google/cli/install.sh | bash",
-          "como_saber": "agy --version mostra um número. Nos próximos passos, onde estiver claude, use agy."
+          "texto": "**Teste com tarefa real.** Anúncio, legenda ou proposta de verdade, não teste bobo. Compare com o que você escreveria.",
+          "prompt": "Usando só a página de marca acima, escreva [anúncio/legenda/proposta] para [oferta] falando com [cliente]. Curto, direto, sem palavra proibida. No fim, liste onde você quebrou alguma regra da página.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Você edita detalhe, não reescreve o texto inteiro."
          },
          {
-          "texto": "Crie uma pasta para o seu projeto e abra o Claude Code dentro dela. Na primeira vez ele abre o navegador para você entrar com a sua conta.",
-          "comando": "mkdir $HOME/meu-projeto\ncd $HOME/meu-projeto\nclaude"
-         },
-         {
-          "texto": "Cole o prompt. Ele te faz perguntas e salva o arquivo direto na pasta, sem copiar e colar.",
-          "prompt": "Me pergunte, uma pergunta por vez, quais são as 3 dúvidas que eu mais recebo no meu trabalho (de clientes, colegas ou chefe) e como eu costumo responder. Depois crie nesta pasta o arquivo respostas-prontas.md com uma resposta curta para cada dúvida, no meu tom, pronta para eu colar. Me mostre o texto antes de salvar.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Salve e reuse.** Salve em arquivo e cole no começo de cada trabalho de texto. Atualize só quando um texto novo vender muito.",
+          "como_saber": "A próxima conversa começa com a página colada."
          }
         ],
-        "como_saber": "O arquivo com as 3 respostas está na sua pasta e abre normal."
+        "como_saber": "Página salva onde você cola em toda conversa nova"
        },
        "numero": 2,
-       "ilha": "claude-do-zero-1",
-       "precisa_de": "Precisa de computador, com o Claude Code instalado.",
-       "alternativa_celular": {
-        "texto": "No celular, use o claude.ai para a mesma tarefa de texto e instale o Claude Code quando estiver no computador.",
-        "href": "https://claude.ai"
-       }
+       "ilha": "claude-do-zero-1"
       },
       {
        "id": "claude-do-zero-1-3",
-       "titulo": "Crie o arquivo que explica seu projeto ao Claude",
-       "resultado": "o CLAUDE.md: as regras do projeto que o Claude lê sempre",
-       "problema": "explicar tudo de novo a cada conversa",
-       "fonte": "best practices (CLAUDE.md, /init)",
+       "titulo": "Preço, prazo e contrato sem invenção",
+       "resultado": "Resposta com prova citada ou alerta claro do que falta.",
+       "problema": "IA inventa número, prazo ou cláusula e você paga o prejuízo.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 1 etapa 3 (etapa antiga 2-2 refeita).",
        "conteudo": {
         "passos": [
          {
-          "texto": "Na pasta do projeto, abra o Claude Code e digite `/init`. Ele lê a pasta e cria um `CLAUDE.md` inicial. Esse arquivo é lido no começo de toda conversa nesta pasta.",
-          "comando": "cd $HOME/meu-projeto\nclaude"
+          "texto": "**Suba a fonte atual.** Confira a data do documento antes. Se tem duas versões, apague a velha da conversa.",
+          "como_saber": "O documento na conversa é o que vale hoje."
          },
          {
-          "texto": "O `/init` só acha o que está nos arquivos. O que vale ouro no `CLAUDE.md` é o que o Claude não tem como descobrir sozinho: decisões suas, o jeito de entregar, o que você já corrigiu duas vezes. Cole o prompt para completar.",
-          "prompt": "Leia o CLAUDE.md que o /init criou. Me entreviste, uma pergunta por vez, sobre o que você não consegue descobrir lendo esta pasta: para que serve este projeto e para quem; como eu quero receber as respostas (idioma, tamanho, tom); o que você nunca deve fazer aqui; e as correções que eu já tive que repetir para você. Depois reescreva o CLAUDE.md curto, em tópicos, com no máximo 40 linhas, separado em seções (# Projeto, # Como responder, # Nunca faça). Tire o que você descobre sozinho lendo os arquivos. Me mostre antes de salvar.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Trave a regra de citação.** Cole o prompt junto da pergunta real que o cliente fez.",
+          "prompt": "Responda usando SOMENTE o documento anexado. Para cada preço, prazo ou condição, cite o trecho exato entre aspas. Se o documento não disser, responda 'NÃO ESTÁ NO DOCUMENTO' e liste o que falta. Proibido completar com número provável. Pergunta do cliente: [cole a pergunta]",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "**Usando o agy?** Ele não tem `/init`, e o arquivo dele se chama `AGENTS.md`. Abra o agy na pasta e cole este prompt. O Claude Code também lê o `AGENTS.md` quando a pasta não tem `CLAUDE.md`, então o arquivo continua valendo se um dia você mudar.",
-          "prompt": "Crie nesta pasta o arquivo AGENTS.md com as regras deste projeto. Leia os arquivos da pasta e depois me entreviste, uma pergunta por vez, sobre o que você não consegue descobrir lendo: para que serve este projeto e para quem; como eu quero receber as respostas (idioma, tamanho, tom); o que você nunca deve fazer aqui; e as correções que eu já tive que repetir. Escreva curto, em tópicos, com no máximo 40 linhas, separado em seções (# Projeto, # Como responder, # Nunca faça). Me mostre antes de salvar.",
-          "rotulo": "Prompt para colar no agy"
+          "texto": "**Confira a citação.** Se o trecho não existe igualzinho, a resposta está errada mesmo parecendo certa. Não envie.",
+          "como_saber": "Você achou cada trecho citado no documento original."
          },
          {
-          "texto": "Teste se pegou: digite `/clear` para começar uma conversa nova e pergunte o que ele sabe deste projeto. No agy, feche com `/quit` e abra de novo.",
-          "prompt": "Sem eu explicar nada: para que serve este projeto e como eu quero que você me responda?",
-          "como_saber": "Ele respondeu com o que está no CLAUDE.md (ou no AGENTS.md), sem você repetir."
+          "texto": "**Responda com prova.** Monte a resposta final só com o que foi citado. Buraco marcado vira pergunta para você decidir, não chute dele.",
+          "como_saber": "Nada na resposta promete o que o documento não diz."
          }
         ],
-        "como_saber": "Numa conversa nova, o Claude já sabe o que é o projeto e como te responder, sem você explicar de novo."
+        "como_saber": "Documento usado é a versão atual"
        },
        "numero": 3,
+       "ilha": "claude-do-zero-1"
+      },
+      {
+       "id": "claude-do-zero-1-4",
+       "titulo": "Não queime plano à toa",
+       "resultado": "Uso medido e modelo certo por tarefa, plano rendendo mais.",
+       "problema": "Modelo caro em tarefa boba, conversa longa e retrabalho comem cota.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 1 etapa 4; salvos referencias-visuais.md:636 e garimpo Drive.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Classifique a tarefa.** Resumir, listar, rascunhar e buscar é tarefa boba. Preço, proposta final, código que vai ao ar e decisão é tarefa forte.",
+          "como_saber": "Você sabe em qual grupo a tarefa cai antes de abrir o Claude."
+         },
+         {
+          "texto": "**Escolha o modelo certo.** Troque o modelo no seletor da conversa conforme a tarefa, não por preguiça de trocar.",
+          "como_saber": "O modelo aberto combina com o peso da tarefa."
+         },
+         {
+          "texto": "**Peça completo de uma vez.** Cada 'agora ajusta isso' relê a conversa inteira e gasta de novo. Junte tudo no primeiro pedido.",
+          "prompt": "Tarefa completa, responda de uma vez: contexto [cole], objetivo [o que preciso], formato [lista/texto/tabela], limite [tamanho/prazo]. Se faltar um dado que muda a resposta, pergunte só ele antes de começar.",
+          "rotulo": "Pedido para copiar"
+         },
+         {
+          "texto": "**Feche conversa morta.** Não arraste 200 mensagens de outro cliente para a tarefa de hoje. Comece limpo com a página de marca colada.",
+          "como_saber": "Cada conversa tem um assunto só."
+         },
+         {
+          "texto": "**Confira onde travou.** Se travou sempre no mesmo tipo de tarefa, é ali que o modelo barato ou o pedido completo entra.",
+          "como_saber": "Você sabe qual tarefa estava queimando o plano."
+         }
+        ],
+        "como_saber": "Assunto novo, conversa nova"
+       },
+       "numero": 4,
+       "ilha": "claude-do-zero-1"
+      },
+      {
+       "id": "claude-do-zero-1-5",
+       "titulo": "Troque assinatura por open source",
+       "resultado": "Lista de troca com economia mensal calculada e cancelamento feito.",
+       "problema": "Pilha de assinatura comendo margem todo mês.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 1 etapa 5; salvos github.md:243 e garimpo Drive.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Some a pilha.** Extrato do cartão na frente. Anote o que cada uma faz de verdade no seu mês, não o que promete.",
+          "como_saber": "Você tem o total mensal e sabe o que cada uma entrega."
+         },
+         {
+          "texto": "**Cace substituto aberto.** Peça ao Claude opções open source por função, com o que exige de computador.",
+          "prompt": "Pago estas assinaturas: [lista com valor e função]. Para cada uma, indique substituto open source que faça a mesma função, o que exige de computador, onde baixar oficial e o que ele NÃO faz igual. Sem inventar ferramenta: se não conhecer substituto real, diga.",
+          "rotulo": "Pedido para copiar"
+         },
+         {
+          "texto": "**Teste lado a lado.** Mesmo vídeo, mesmo áudio, mesmo texto. Compare resultado e tempo gasto, não propaganda.",
+          "como_saber": "Você tem os dois resultados na frente para julgar."
+         },
+         {
+          "texto": "**Cancele o que perdeu.** Cancele, anote a economia mensal e guarde o caminho de volta caso o substituto quebre.",
+          "como_saber": "Economia mensal calculada e assinatura cancelada de verdade."
+         }
+        ],
+        "como_saber": "Cancelado só o que perdeu no teste"
+       },
+       "numero": 5,
        "ilha": "claude-do-zero-1"
       }
      ],
@@ -3788,100 +3846,171 @@
     },
     {
      "id": "claude-do-zero-2",
-     "titulo": "Pedir bem e revisar",
-     "linha": "Contexto, exemplo e plano antes de construir",
+     "titulo": "Agente trabalhando por você",
+     "linha": "Pasta, memória, plano e seu método virando comando",
      "pro": false,
-     "pro_motivo": "grátis: é a base de todo o resto",
+     "pro_motivo": "base grátis do tronco",
      "missoes": [
       {
        "id": "claude-do-zero-2-1",
-       "titulo": "Reescreva um pedido seu com contexto e exemplo",
-       "resultado": "o mesmo pedido com resposta melhor, lado a lado",
-       "problema": "resposta genérica",
-       "fonte": "prompting oficial (exemplos)",
+       "titulo": "Uma pasta, uma tarefa, um processo",
+       "resultado": "Processo em pasta que outra pessoa ou agente consegue repetir.",
+       "problema": "Automação quebra quando muda cliente, arquivo ou pedido.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 2 etapa 6; salvos referencias-visuais.md:210 e WORKFLOWS.md:273.",
        "conteudo": {
         "passos": [
          {
-          "texto": "Pegue um pedido seu que voltou com resposta genérica (um post, uma descrição de produto, uma resposta a cliente). Abra uma conversa nova no **claude.ai** (o grátis serve), cole o pedido do jeito que era e guarde a resposta."
+          "texto": "**Escolha a tarefa que repete.** Proposta, relatório, post, atendimento padrão. Se não repete, não monte processo.",
+          "como_saber": "Você faz essa tarefa pelo menos toda semana."
          },
          {
-          "texto": "Separe 3 exemplos reais do resultado que você quer: textos seus que ficaram bons ou de alguém que você admira. A Anthropic recomenda de 3 a 5, parecidos com o seu caso e diferentes entre si, para o Claude não copiar um só."
+          "texto": "**Monte as quatro divisórias.** Crie a pasta da tarefa com essas quatro partes. Exemplo certo é trabalho seu que já vendeu ou foi aprovado.",
+          "como_saber": "Qualquer pessoa abre a pasta e entende onde cada coisa mora."
          },
          {
-          "texto": "Abra outra conversa nova e mande o mesmo pedido com contexto e exemplos. As tags `<exemplo>` separam os exemplos das instruções.",
-          "prompt": "[seu pedido de antes]\n\nContexto: [para que vai servir, quem vai ler e por que isso importa. Ex.: vai ser lido no celular por clientes que nunca compraram, então precisa ir direto ao ponto]\n\nSiga o tom, o tamanho e a estrutura destes exemplos, sem copiar o conteúdo deles:\n<exemplos>\n<exemplo>\n[exemplo 1]\n</exemplo>\n<exemplo>\n[exemplo 2]\n</exemplo>\n<exemplo>\n[exemplo 3]\n</exemplo>\n</exemplos>"
+          "texto": "**Escreva a regra curta.** Peça ao Claude para transformar seu jeito de fazer em regra escrita a partir dos exemplos.",
+          "prompt": "Olhe os exemplos certos desta pasta e escreva a regra do processo em uma página: entrada que você recebe, passos na ordem, formato da entrega, o que nunca fazer e checklist de pronto com itens que dá para conferir. Curto e direto, sem enfeite.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Ponha as duas respostas lado a lado. Se a nova ainda errou, peça ao Claude para avaliar os seus exemplos e criar mais.",
-          "prompt": "Avalie os 3 exemplos que eu mandei: eles são parecidos o bastante com o que eu pedi e diferentes o bastante entre si? Diga qual padrão indesejado eles podem estar ensinando e escreva mais 2 exemplos que cubram o que falta.",
-          "como_saber": "Você consegue apontar o que melhorou na resposta nova: tom, tamanho ou formato."
+          "texto": "**Rode com pedido real.** Jogue uma entrada real e confira contra o checklist item por item.",
+          "como_saber": "Entrega passa no checklist sem você remontar o caminho."
+         },
+         {
+          "texto": "**Corrija a regra no erro.** Achou falha, escreva a correção na regra da pasta antes de refazer a entrega.",
+          "como_saber": "O mesmo erro não tem como voltar igual."
          }
         ],
-        "como_saber": "Você tem as duas respostas lado a lado e a nova saiu no tom e no formato dos seus exemplos."
+        "como_saber": "Erro vira correção na regra, não só na resposta"
        },
-       "numero": 4,
+       "numero": 6,
        "ilha": "claude-do-zero-2"
       },
       {
        "id": "claude-do-zero-2-2",
-       "titulo": "Faça o Claude dizer 'não sei'",
-       "resultado": "resposta que admite o que não sabe em vez de inventar",
-       "problema": "IA que inventa com confiança",
-       "fonte": "Reduce hallucinations",
+       "titulo": "Arquivo que atende e vende",
+       "resultado": "Arquivo conferido salvo na pasta, pronto para enviar e vender.",
+       "problema": "Agente devolve texto solto que ninguém usa.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 2 etapa 7 (etapa antiga 1-2 refeita).",
        "conteudo": {
         "passos": [
          {
-          "texto": "Escolha um documento seu com informação que importa: um contrato, um relatório, uma tabela de preços, um regulamento. Abra uma conversa nova no **claude.ai**."
+          "texto": "**Arrume a pasta do cliente.** Tire preço velho e foto antiga antes de gerar. O agente usa o que está lá, inclusive o erro.",
+          "como_saber": "Só material vigente dentro da pasta."
          },
          {
-          "texto": "Cole o prompt com o documento e a sua pergunta. Ele usa as 3 técnicas básicas da Anthropic contra resposta inventada: dar permissão para dizer \"não sei\", citar o texto antes de responder e conferir cada afirmação.",
-          "prompt": "Analise o documento abaixo e responda: [sua pergunta].\n\n<documento>\n[cole o documento]\n</documento>\n\n1. Primeiro, copie as frases exatas do documento que ajudam a responder, numeradas. Se não achar nenhuma, escreva \"Nenhuma citação relevante encontrada.\"\n2. Depois responda usando só essas citações, indicando o número de cada uma. Não use conhecimento de fora do documento.\n3. Se não tiver certeza ou se o documento não trouxer a informação, diga \"Não tenho informação suficiente para responder isso com segurança.\"\n4. No fim, revise cada afirmação da resposta. Se não achar uma citação que a sustente, apague a afirmação e marque o lugar com []."
+          "texto": "**Peça o arquivo, não o texto.** Diga o arquivo exato que quer receber e para quem ele vai.",
+          "prompt": "Trabalhe dentro desta pasta. Use somente o preço, as fotos e os textos que estão aqui. Gere [proposta/tabela/roteiro] para [cliente] em arquivo [PDF/planilha/página], salve na pasta com nome [nome] e me mostre o arquivo pronto. Se faltar preço ou foto, pare e me diga o que falta. Não invente.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Teste de propósito: na mesma conversa, pergunte algo que o documento **não** diz.",
-          "prompt": "Pelo documento, qual é [algo que você sabe que não está nele]?",
-          "como_saber": "Ele respondeu que não tem informação suficiente, em vez de inventar."
+          "texto": "**Abra e confira.** Preço contra a tabela atual, nome do cliente, foto certa. Bonito não é certo.",
+          "como_saber": "Você conferiu o arquivo aberto, não a promessa do chat."
          },
          {
-          "texto": "Confira uma citação: copie um trecho que ele citou e procure no documento original (Ctrl+F no Windows, Cmd+F no Mac).",
-          "como_saber": "O trecho citado existe palavra por palavra no original."
+          "texto": "**Envie e guarde a versão.** Guarde exatamente o que o cliente recebeu. Na negociação, é essa versão que vale.",
+          "como_saber": "Versão enviada localizada na pasta em segundos."
          }
         ],
-        "como_saber": "Você tem uma resposta com citações que existem no documento e, para a pergunta sem resposta, o Claude disse que não tinha a informação."
+        "como_saber": "Você abriu e conferiu antes de enviar"
        },
-       "numero": 5,
+       "numero": 7,
        "ilha": "claude-do-zero-2"
       },
       {
        "id": "claude-do-zero-2-3",
-       "titulo": "Escreva o plano do projeto antes de pedir para construir",
-       "resultado": "o SPEC.md: o plano da sua ideia, feito em conversa com o Claude",
-       "problema": "pedir tudo de uma vez e entrar em loop",
-       "fonte": "best practices (Brainstorm first)",
+       "titulo": "Memória uma vez só",
+       "resultado": "Agente abre sabendo empresa, oferta, tom e proibição prática.",
+       "problema": "Reexplicar empresa, tom e regra em toda conversa.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 2 etapa 8 (etapas antigas 1-3 e 3-1 fundidas).",
        "conteudo": {
         "passos": [
          {
-          "texto": "Escolha uma coisa que você quer criar e ainda não pensou em todos os detalhes: uma página, uma planilha que calcula algo, um app pequeno, uma automação. Abra o Claude Code (ou o agy) na pasta do projeto.",
-          "comando": "cd $HOME/meu-projeto\nclaude"
+          "texto": "**Deixe ele te entrevistar.** Você responde o que só você sabe: oferta, cliente, preço base, tom e proibição prática.",
+          "prompt": "Me entreviste para montar a memória curta do meu projeto. Faça no máximo 8 perguntas, uma por vez, só sobre: empresa, oferta, cliente, tom, o que nunca prometer e erro que mais se repete. No fim, entregue a memória em uma página curta, pronta para salvar.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Em vez de pedir tudo de uma vez, peça para o Claude te entrevistar. Ele faz perguntas de múltipla escolha sobre o que você não definiu e só escreve quando as respostas formam uma especificação.",
-          "prompt": "Quero criar [sua ideia em 1 frase], mas ainda não pensei em todos os detalhes. Me entreviste até você conseguir escrever a especificação, e então escreva em SPEC.md. O SPEC.md deve ter: contexto, escopo, fora do escopo, critérios de aceite testáveis (um por linha, cada um com como testar) e riscos.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Corte sem dó.** História da empresa, opinião e regra da semana fora. Se não muda o trabalho, não mora na memória.",
+          "como_saber": "Cada linha da memória muda alguma entrega."
          },
          {
-          "texto": "**Sem Claude Code nem agy?** Mande o mesmo prompt no **claude.ai**. No fim, copie a especificação e salve num arquivo chamado `SPEC.md` na pasta do projeto."
+          "texto": "**Salve na pasta do projeto.** Salve junto do trabalho e mande o agente ler ao abrir. Duas memórias em lugares diferentes viram briga de versão.",
+          "como_saber": "Existe uma memória só e você sabe onde está."
          },
          {
-          "texto": "Leia o `SPEC.md` e corrija o que não é o que você quer. Depois comece uma conversa limpa para construir a partir dele: digite `/clear` e cole o prompt. Começar limpo faz a construção partir só do que foi decidido.",
-          "prompt": "Leia o SPEC.md e construa o que está nele, um critério de aceite por vez. Ao terminar cada um, me mostre como testou. Não faça nada que esteja em \"fora do escopo\".",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "Cada critério de aceite do SPEC.md veio com o teste que mostra que funciona."
+          "texto": "**Teste em conversa nova.** Peça uma tarefa real sem reexplicar empresa nem tom. Se ele acertar, a memória está trabalhando.",
+          "prompt": "Leia a memória do projeto e faça [tarefa real] sem me perguntar nada que já esteja nela. No fim, diga quais regras da memória você usou.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Entrega certa sem você ter reexplicado nada."
          }
         ],
-        "como_saber": "O plano está na pasta e você começou a construir numa conversa nova a partir dele."
+        "como_saber": "Regra que muda toda semana ficou fora"
        },
-       "numero": 6,
+       "numero": 8,
+       "ilha": "claude-do-zero-2"
+      },
+      {
+       "id": "claude-do-zero-2-4",
+       "titulo": "Plano fechado antes de construir",
+       "resultado": "Plano aprovado que segura escopo, prazo e cobrança.",
+       "problema": "Construir LP, SaaS ou automação errada custa dias e dinheiro.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 2 etapa 9 (etapa antiga 2-3 refeita).",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Entrevista curta primeiro.** Objetivo, cliente, o que vende e o que não entra. Sem isso o plano é chute com formatação.",
+          "prompt": "Quero construir [LP/automação/SaaS] para [objetivo e cliente]. Antes de qualquer código, me entreviste com no máximo 6 perguntas que mudam o resultado. Não construa nada ainda.",
+          "rotulo": "Pedido para copiar"
+         },
+         {
+          "texto": "**Plano em uma página.** Uma página só. Se não cabe, o escopo está grande demais para a primeira entrega.",
+          "prompt": "Com minhas respostas, monte o plano em uma página: 1) o que entra, 2) o que fica fora, 3) ordem de construção, 4) como provar que terminou, com critério que dá para testar na tela, 5) custo e risco de cada parte. Não construa ainda.",
+          "rotulo": "Pedido para copiar"
+         },
+         {
+          "texto": "**Você corta e aprova.** Cada item a mais é dia e dinheiro. Aprove só o que entrega o objetivo combinado.",
+          "como_saber": "Plano aprovado por você, com fora bem claro."
+         },
+         {
+          "texto": "**Construa contra o plano.** Na entrega, confira cada critério de prova na tela. Item sem prova não está pronto, está prometido.",
+          "como_saber": "Cada critério do plano foi testado e passou."
+         }
+        ],
+        "como_saber": "Você aprovou antes de qualquer construção"
+       },
+       "numero": 9,
+       "ilha": "claude-do-zero-2"
+      },
+      {
+       "id": "claude-do-zero-2-5",
+       "titulo": "Seu processo vira comando",
+       "resultado": "Comando próprio chamando seu método inteiro em minutos.",
+       "problema": "Repetir proposta, relatório, LP ou post do zero toda vez.",
+       "fonte": "MAPA-CLAUDE-NOVO.md, Ilha 2 etapa 10; comunidade Claude Code.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Pegue processo provado.** Use a pasta da etapa 6 com regra e checklist já testados em cliente real.",
+          "como_saber": "O processo manual já entregou pelo menos uma vez."
+         },
+         {
+          "texto": "**Empacote em comando.** O comando chama a regra, os exemplos e os arquivos da pasta. Você só entrega a entrada nova.",
+          "prompt": "Transforme o processo desta pasta em um comando reutilizável chamado [nome]. Ele deve: ler a regra e os exemplos da pasta, receber minha entrada nova, executar os passos na ordem, salvar o arquivo de entrega na pasta e conferir o checklist antes de me mostrar. Me entregue o comando pronto e como chamar.",
+          "rotulo": "Pedido para copiar"
+         },
+         {
+          "texto": "**Rode com pedido real.** Meça o tempo do pedido até a entrega conferida. Compare com fazer do zero.",
+          "como_saber": "Entrega certa em minutos, com tempo medido."
+         },
+         {
+          "texto": "**Ajuste e trave a versão.** Corrija a regra no primeiro erro e guarde a versão que funciona. Comando que muda toda semana não é ativo.",
+          "como_saber": "Comando estável rodando sem você remontar nada."
+         }
+        ],
+        "como_saber": "Rodou com pedido real e passou no checklist"
+       },
+       "numero": 10,
        "ilha": "claude-do-zero-2"
       }
      ],
@@ -3889,157 +4018,186 @@
     },
     {
      "id": "claude-do-zero-3",
-     "titulo": "Claude Code no seu computador",
-     "linha": "Seu jeito, plugins e travas de segurança",
+     "titulo": "Produção que vende",
+     "linha": "LP, clonagem, motion, filme e anúncio que já provou",
      "pro": true,
-     "pro_motivo": "Pro: configuração de quem já usa todo dia",
+     "pro_motivo": "produção, automação e produto: conteúdo Pro",
      "missoes": [
       {
        "id": "claude-do-zero-3-1",
-       "titulo": "Ensine seu jeito uma vez só",
-       "resultado": "suas preferências valendo em todo projeto (CLAUDE.md global)",
-       "problema": "repetir as mesmas regras em todo projeto",
-       "fonte": "best practices (memória)",
+       "titulo": "LP/site sem cara de IA",
+       "resultado": "LP publicada com antes/depois visível, pronta para tráfego e proposta.",
+       "problema": "Página igual à de todo mundo não segura clique nem vende.",
+       "fonte": "Mapa novo, etapa 11; salvos saas.md:2421 e saas.md:1428.",
        "conteudo": {
         "passos": [
          {
-          "texto": "O `CLAUDE.md` do projeto vale só para aquela pasta. O global fica em `$HOME/.claude/CLAUDE.md` e vale para tudo que você abrir: é onde moram as suas preferências. Abra o Claude Code em qualquer pasta e cole o prompt.",
-          "prompt": "Quero criar o meu CLAUDE.md global (em $HOME/.claude/CLAUDE.md, que vale para todos os projetos). Me entreviste, uma pergunta por vez, sobre: idioma e tom das respostas; quanto você deve explicar; o que eu faço (negócio e público); e ações em que você sempre pergunta antes (apagar, publicar, enviar, pagar, instalar algo novo). Escreva o arquivo curto, em tópicos, com no máximo 40 linhas, e me mostre antes de salvar. Se já existir um, mostre as diferenças e não apague nada sem eu aprovar. Pare e me pergunte antes de apagar, publicar, enviar ou pagar qualquer coisa.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Escolha a referência que vende.** Não copie a oferta nem a marca dela. Você vai roubar o ritmo: tamanho do título, espaço entre seções, cor de fundo, botão e ordem da página.",
+          "como_saber": "Você tem print da página inteira, não só do topo."
          },
          {
-          "texto": "Deixe no global só o que vale em todo projeto. Regra de um projeto só vai no `CLAUDE.md` daquela pasta. Se uma regra no arquivo é ignorada mesmo escrita em maiúsculas, o arquivo está longo demais ou a regra não pode ter exceção: aí ela vira hook (etapa \"Impeça o Claude de apagar seus arquivos\")."
+          "texto": "**Entregue oferta fechada.** Foto sua ou do produto, depoimento real e o que a pessoa ganha. Promessa inventada aqui vira reembolso e denúncia depois.",
+          "prompt": "Minha oferta: [produto]. Preço: [valor]. Para quem: [público]. Prova real: [número/depoimento]. Botão leva para: [link]. Não invente nada fora disso.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Teste numa pasta diferente: abra o Claude Code em outro lugar e digite `/context all` para ver os arquivos que ele carregou.",
-          "comando": "cd $HOME\nclaude",
-          "como_saber": "O /context all lista o CLAUDE.md da pasta .claude do seu usuário."
+          "texto": "**Mande construir obedecendo a referência.** Exija cor, fonte, espaçamento e tamanho de título declarados antes do código. Mobile primeiro: a página nasce no celular e o computador só adapta.",
+          "prompt": "Use o print anexo como régua de cor, fonte, espaçamento e ritmo. Aplique minha oferta sem visual genérico, sem gradiente roxo e sem texto inventado. Mostre print mobile antes de publicar.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Faça um pedido qualquer, sem explicar nada sobre você.",
-          "prompt": "Me ajude a escrever uma mensagem avisando um cliente que o prazo vai atrasar 2 dias.",
-          "como_saber": "A resposta veio no idioma, no tom e no tamanho que você definiu, sem você repetir."
+          "texto": "**Confira no seu celular.** Botão, WhatsApp, pagamento e carregamento. Print do agente não prova nada; seu dedo no seu celular prova.",
+          "como_saber": "Você comprou ou simulou a compra até o fim sem travar."
+         },
+         {
+          "texto": "**Publique e guarde a versão aprovada.** Sem cópia guardada, o próximo ajuste apaga o que estava vendendo e ninguém sabe voltar.",
+          "como_saber": "Link público abre a versão exata que você aprovou."
          }
         ],
-        "como_saber": "Numa pasta nova, o Claude já responde do seu jeito, sem você pedir."
+        "como_saber": "Você clicou no botão e chegou onde devia chegar"
        },
-       "numero": 7,
+       "numero": 11,
        "ilha": "claude-do-zero-3"
       },
       {
        "id": "claude-do-zero-3-2",
-       "titulo": "Resolva uma tarefa com um plugin oficial",
-       "resultado": "plugin do marketplace oficial resolvendo algo seu",
-       "problema": "reinventar o que já existe",
-       "fonte": "discover-plugins",
+       "titulo": "Clonagem de LP que já converte",
+       "resultado": "Estrutura fiel à página provada, com sua oferta dentro e prova visual original × sua versão.",
+       "problema": "Reinventar página enquanto o concorrente já tem estrutura vendendo.",
+       "fonte": "Mapa novo, etapa 12; salvos github.md:333; comunidade de comparação visual.",
        "conteudo": {
         "passos": [
          {
-          "texto": "Antes de instalar, faça a tarefa sem o plugin, para comparar depois. Na pasta do projeto, cole o prompt.",
-          "prompt": "Crie o arquivo antes.html: uma página de uma tela só para [seu negócio ou serviço], com título, 3 benefícios, um depoimento e um botão de WhatsApp para [seu número]. Tudo num arquivo só, sem instalar nada.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Escolha página que já vende.** Clonar página morta é copiar fracasso com fidelidade. Sinal de venda: anúncio ativo, preço claro e botão de compra funcionando.",
+          "como_saber": "Você abriu a página, viu preço e botão funcionando hoje."
          },
          {
-          "texto": "Instale o **Frontend Design**, plugin oficial da Anthropic: ele faz o Claude escolher uma direção visual antes de desenhar, em vez da cara genérica de IA. O comando abre os detalhes: veja em **Will install** o que ele adiciona e escolha **Install for you (user scope)** para valer em todo projeto.",
-          "comando": "/plugin install frontend-design@claude-plugins-official",
-          "como_saber": "O resumo termina com Plugin is now active. Se pedir, rode /reload-plugins."
+          "texto": "**Meça seção por seção.** Print de cada seção em mobile e desktop. O Claude declara as medidas antes de construir; medida chutada vira retrabalho.",
+          "prompt": "Meça esta página seção por seção: ordem, cor de fundo, fonte, tamanho de título, espaçamento e posição do botão. Liste as medidas antes de escrever código. Não copie marca, foto nem texto dela.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Mande o mesmo pedido, agora salvando em outro arquivo.",
-          "prompt": "Crie o arquivo depois.html: uma página de uma tela só para [seu negócio ou serviço], com título, 3 benefícios, um depoimento e um botão de WhatsApp para [seu número]. Tudo num arquivo só, sem instalar nada. Antes do código, me diga em 3 linhas a direção visual que escolheu.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Recrie com sua oferta dentro.** Onde a original perde — texto fraco, prova fraca, botão escondido — você melhora. Clone é ponto de partida, não teto.",
+          "prompt": "Recrie a estrutura medida com minha oferta: [produto, preço, prova, link do botão]. Mantenha ritmo e espaçamento. Melhore só onde eu apontar.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Abra as duas páginas no navegador e compare. Windows: `start antes.html` e `start depois.html`. Mac: `open antes.html` e `open depois.html`.",
-          "como_saber": "A depois.html tem fonte, cores e composição escolhidas de propósito, diferente da antes.html."
+          "texto": "**Compare print contra print.** Diferença que você vê é diferença que o cliente sente. Corrija até bater, seção por seção, sem declarar pronto no olho.",
+          "como_saber": "Você consegue apontar cada diferença restante e dizer se ela é escolha sua."
          },
          {
-          "texto": "Para achar o próximo plugin que resolve algo seu, digite `/plugin` e navegue na aba **Discover**. Outro oficial útil é o **claude-code-setup**: instale do mesmo jeito e peça \"recomende automações para este projeto\". Ele só lê a pasta e sugere hooks, skills e subagentes que fazem sentido ali. Instale um por vez: cada plugin ocupa espaço na conversa."
+          "texto": "**Teste com tráfego pequeno.** Estrutura provada no concorrente não garante sua oferta. Teste pequeno decide se escala ou volta para a prancheta.",
+          "como_saber": "Você sabe quanto gastou, quantos clicaram e quantos compraram."
          }
         ],
-        "como_saber": "Você vê o antes e o depois lado a lado, com a diferença visível."
+        "como_saber": "Botão e preço seus, clicados e conferidos no celular"
        },
-       "numero": 8,
+       "numero": 12,
        "ilha": "claude-do-zero-3"
       },
       {
        "id": "claude-do-zero-3-3",
-       "titulo": "Impeça o Claude de apagar seus arquivos",
-       "resultado": "uma trava (hook) que bloqueia o que você proibiu",
-       "problema": "medo de o Claude apagar algo",
-       "fonte": "hooks-guide (PreToolUse); insight #259",
+       "titulo": "Motion sem timeline",
+       "resultado": "MP4 vertical renderizado, pronto para postar e vender.",
+       "problema": "Animação cara, lenta e dependente de editor.",
+       "fonte": "Mapa novo, etapa 13; salvos referencias-visuais.md:1436, WORKFLOWS.md:242; Remotion/HyperFrames.",
        "conteudo": {
         "passos": [
          {
-          "texto": "O `CLAUDE.md` é um pedido: o Claude lê, pesa e pode pular lá pelo passo 40. Um **hook** é um comando que o próprio Claude Code roda toda vez, fora do modelo, e consegue bloquear a ação. Regra de bolso: se quebrar a regra é chato, ela fica no `CLAUDE.md`; se custa dinheiro, cliente ou dado, vira hook."
+          "texto": "**Traga a referência e a fala.** Sem referência, o Claude inventa gosto. Com referência, ele mede entrada, saída, escala, rotação e cor da palavra-chave.",
+          "como_saber": "Você tem o vídeo alvo e sabe em que segundo cada frase entra."
          },
          {
-          "texto": "O hook desta etapa é em JavaScript e precisa do Node.js. Veja se você tem com `node --version`. Se não tiver, no Windows:",
-          "comando": "winget install OpenJS.NodeJS.LTS",
-          "como_saber": "Feche e abra o terminal. node --version mostra um número. No Mac, baixe o instalador LTS em nodejs.org."
+          "texto": "**Feche o roteiro do motion.** Começo prende, meio entrega, fim chama para ação. Efeito sonoro não é opcional em vídeo pronto.",
+          "prompt": "Monte o motion seguindo a referência anexa. Palavra-chave cresce e muda de cor no tempo da fala, sem cobrir quem fala. Declare entrada, saída, duração e som de cada elemento antes de renderizar.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Na pasta do projeto, cole o prompt. Ele cria o hook que bloqueia comandos de apagar e registra no `.claude/settings.json` do projeto. A mensagem de bloqueio já diz a alternativa (mover para `./lixeira`): com o caminho alternativo, a IA muda de estratégia em vez de tentar um jeito parecido.",
-          "prompt": "Crie o arquivo .claude/hooks/sem-rm.js com exatamente este conteúdo:\n\n// Lê o pedido de ferramenta e bloqueia comandos de apagar\nlet dados = '';\nprocess.stdin.on('data', c => dados += c).on('end', () => {\n  const cmd = (JSON.parse(dados).tool_input || {}).command || '';\n  if (/(^|[;&|]\\s*)(rm|del|rmdir|rd|Remove-Item)\\b|git\\s+clean/i.test(cmd)) {\n    console.error('Bloqueado: não apague arquivos. Mova para a pasta ./lixeira e me avise.');\n    process.exit(2);\n  }\n  process.exit(0);\n});\n\nDepois registre o hook no .claude/settings.json deste projeto, sem apagar o que já existe no arquivo:\n\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      { \"matcher\": \"Bash|PowerShell\", \"hooks\": [ { \"type\": \"command\", \"command\": \"node .claude/hooks/sem-rm.js\" } ] }\n    ]\n  }\n}\n\nMe mostre o settings.json antes de salvar.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Veja os frames antes do render.** Frame parado mostra erro de posição e tamanho em segundos. Render completo para descobrir erro bobo é desperdício.",
+          "como_saber": "Você aprovou os frames do começo, meio e fim."
          },
          {
-          "texto": "Digite `/hooks` e confira que ele aparece em PreToolUse. Depois teste de propósito: crie uma pasta temp e peça para apagar.",
-          "prompt": "Crie uma pasta chamada temp. Depois apague a pasta temp.",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "O pedido de apagar foi bloqueado com a mensagem do hook e o Claude sugeriu mover para ./lixeira."
+          "texto": "**Renderize e confira no celular.** Fluidez, legenda e som só se provam no aparelho onde o cliente assiste. Travou no seu celular, travou para todo mundo.",
+          "como_saber": "Você assistiu até o fim sem travar e sem legenda fora do tempo."
          },
          {
-          "texto": "Proteja também um arquivo que o Claude nunca pode editar (o `.env` com as suas chaves, uma planilha de clientes). Você não precisa escrever o hook: peça.",
-          "prompt": "Escreva um hook PreToolUse com matcher Edit|Write que bloqueia, com código de saída 2, qualquer edição em [arquivo ou pasta]. A mensagem de bloqueio deve dizer o que fazer no lugar. Registre no .claude/settings.json sem apagar os hooks que já existem e depois teste pedindo uma edição nesse arquivo.",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "O /hooks mostra os dois hooks e a edição no arquivo protegido foi bloqueada."
+          "texto": "**Guarde o molde.** Troca texto, cor e fala sem reconstruir. É assim que motion vira produção, não artesanato.",
+          "como_saber": "O segundo vídeo saiu trocando só conteúdo, sem refazer a animação."
          }
         ],
-        "como_saber": "O Claude não consegue apagar arquivos nem mexer no que você protegeu, e diz o que fazer no lugar."
+        "como_saber": "Som e efeito entram no momento certo, não aleatório"
        },
-       "numero": 9,
+       "numero": 13,
        "ilha": "claude-do-zero-3"
       },
       {
        "id": "claude-do-zero-3-4",
-       "titulo": "Faça o Claude testar antes de dizer que terminou",
-       "resultado": "uma checagem (hook) que roda o teste antes de encerrar",
-       "problema": "Claude dizendo que terminou sem ter testado",
-       "fonte": "hooks-guide (Stop)",
+       "titulo": "Filme e Higgsfield que testam barato",
+       "resultado": "Lote de vídeos prontos para teste, com custo por vídeo conhecido.",
+       "problema": "Filmar criativo custa caro e testar ideia demora.",
+       "fonte": "Mapa novo, etapa 14; briefing/garimpo Drive; salvos perfil-e-conteudo.md:252, referencias-visuais.md:920. Preço conferido na fonte oficial da Higgsfield em 2026-12-22, página verificada em out/2026.",
        "conteudo": {
         "passos": [
          {
-          "texto": "O Claude para quando o trabalho **parece** pronto. Para ele saber que está pronto, precisa de algo que rode e responda passou ou falhou: um teste, um build, um verificador. Cole o prompt na pasta do projeto para criar o seu, se ainda não tiver.",
-          "prompt": "Este projeto já tem um comando que confere se está tudo certo (teste, build, lint ou um script que compara a saída com o esperado)? Se tiver, me diga qual é e rode. Se não tiver, crie o verificador mais rápido que faz sentido para este projeto, que termine com erro quando algo estiver quebrado, e rode para eu ver passando. No fim, coloque o comando no CLAUDE.md, numa seção # Comandos.",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "Você sabe o comando do verificador e viu ele passar."
+          "texto": "**Confira preço e crédito antes de assinar.** Preço muda com promoção, região e imposto. O valor que vale é o do seu checkout, não o de vídeo de guru.",
+          "como_saber": "Você viu preço final e créditos do plano na sua própria conta."
          },
          {
-          "texto": "Agora o hook do evento **Stop**, que roda quando o Claude vai dizer que terminou. Se o verificador falhar, ele devolve as últimas linhas do erro e o Claude continua trabalhando. A checagem de `stop_hook_active` evita que a sessão fique presa num loop.",
-          "prompt": "Crie o arquivo .claude/hooks/prova-de-pronto.js com este conteúdo, trocando npm test pelo comando do verificador que está no CLAUDE.md:\n\n// .claude/hooks/prova-de-pronto.js\nconst { execSync } = require('child_process');\nlet dados = '';\nprocess.stdin.on('data', c => dados += c).on('end', () => {\n  if (JSON.parse(dados).stop_hook_active) process.exit(0); // evita loop infinito\n  try { execSync('npm test', { stdio: 'pipe' }); process.exit(0); }\n  catch (e) {\n    const fim = String(e.stdout || e.message).split('\\n').slice(-20).join('\\n');\n    console.log(JSON.stringify({ decision: 'block', reason: 'Testes falhando:\\n' + fim }));\n  }\n});\n\nRegistre no .claude/settings.json deste projeto, sem apagar os hooks que já existem:\n\n\"Stop\": [ { \"hooks\": [ { \"type\": \"command\", \"command\": \"node .claude/hooks/prova-de-pronto.js\" } ] } ]\n\nMe mostre o settings.json antes de salvar.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Fixe o creator e a oferta.** Creator que muda de rosto a cada vídeo não constrói reconhecimento. Trave personagem, roupa e cenário base.",
+          "prompt": "Creator fixo: [descrição do personagem]. Oferta: [produto e promessa]. Gere variações mudando só a abertura dos 3 primeiros segundos. Mantenha rosto, roupa e produto iguais.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Digite `/hooks` e confira que ele aparece em Stop.",
-          "como_saber": "O /hooks lista o prova-de-pronto.js no evento Stop."
+          "texto": "**Gere lote pequeno de hooks.** Lote gigante queima crédito antes de você saber o que funciona. Anote crédito gasto por vídeo aprovado, não por tentativa.",
+          "como_saber": "Você tem a conta: créditos gastos ÷ vídeos aprovados."
          },
          {
-          "texto": "Teste de propósito: peça uma mudança que quebra o verificador e peça a prova no fim.",
-          "prompt": "Faça uma mudança que quebre o verificador do projeto e depois termine a tarefa. No fim, me mostre o comando do verificador que você rodou e a saída dele.",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "Em vez de dizer que terminou, o Claude recebeu o erro, corrigiu e só parou com o verificador passando."
+          "texto": "**Confira quadro a quadro.** Defeito pequeno no seu olho vira print circulando no comentário do anúncio. Reprovou, refaz ou descarta.",
+          "como_saber": "Você pausou nos momentos de mão e produto e não achou deformação."
          },
          {
-          "texto": "**Extra:** Com os hooks segurando as regras, dá para deixar tarefa longa rodando e sair de perto. Instale o app **ntfy** (grátis) no celular e crie um tópico com nome difícil de adivinhar. Registre um hook no evento Notification, que dispara quando o Claude pede permissão, e outro no Stop, quando ele termina. Cada um manda para o seu celular uma linha com o projeto e o que aconteceu.",
-          "prompt": "Quero ser avisado no celular quando o Claude Code precisar de mim ou terminar. Uso o app ntfy com o tópico [nome-do-topico]. 1) Crie .claude/hooks/avisar.js que lê o JSON da entrada padrão e manda um POST para https://ntfy.sh/[nome-do-topico] com: nome da pasta do projeto, o evento e, no Notification, a mensagem. 2) Leia o tópico de uma variável de ambiente, sem deixar escrito no arquivo. 3) Registre o hook nos eventos Notification e Stop do .claude/settings.json, sem mexer nos hooks que já existem. 4) O hook nunca bloqueia: sai sempre com código 0, mesmo se a internet falhar. Me mostre o settings.json antes de salvar. Pare e me pergunte antes de apagar, publicar, enviar ou pagar qualquer coisa.",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "Seu celular apita quando o Claude pede permissão e quando ele termina."
+          "texto": "**Teste o vencedor com teto.** Vídeo bonito sem clique é custo. O teste decide qual hook vira produção de verdade.",
+          "como_saber": "Você sabe custo por clique de cada hook testado."
          }
         ],
-        "como_saber": "Se o teste falha, o Claude não para: continua até passar e mostra a prova."
+        "como_saber": "Custo por vídeo entra na conta do teste de anúncio"
        },
-       "numero": 10,
+       "numero": 14,
+       "ilha": "claude-do-zero-3"
+      },
+      {
+       "id": "claude-do-zero-3-5",
+       "titulo": "Anúncio vencedor refeito, teste com teto",
+       "resultado": "Criativo seu baseado em prova de mercado, testado sem sangrar verba.",
+       "problema": "Testar criativo no escuro queima verba.",
+       "fonte": "Mapa novo, etapa 15; salvos perfil-e-conteudo.md:1319, saas.md:1610; garimpo Drive.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Garimpe a Biblioteca de Anúncios.** Anúncio velho e ainda ativo é sinal de dinheiro entrando. Várias versões do mesmo ângulo é sinal ainda mais forte.",
+          "como_saber": "Você salvou 3 anúncios ativos antigos com o link de cada um."
+         },
+         {
+          "texto": "**Desmonte o ângulo vencedor.** Você está roubando a lógica, não o texto. Anote o que prende nos 3 primeiros segundos e qual prova fecha a venda.",
+          "prompt": "Desmonte este anúncio: abertura, dor, prova, oferta e chamada. Depois reescreva o mesmo ângulo para meu produto [produto], com minha prova [prova] e minhas palavras. Nada de copiar frase dele.",
+          "rotulo": "Pedido para copiar"
+         },
+         {
+          "texto": "**Refaça com sua casca.** Quem assiste precisa lembrar de você, não do concorrente. Troque tudo que identifica ele e mantenha o que vende.",
+          "como_saber": "Mostrando os dois lado a lado, ninguém confunde as marcas."
+         },
+         {
+          "texto": "**Suba com teto e critério.** Critério depois do gasto é desculpa para continuar gastando. Feche antes: gastou X sem Y, corta.",
+          "como_saber": "Você sabe, antes de subir, qual número mata o teste."
+         },
+         {
+          "texto": "**Escale só o que provou.** Variação do vencedor é onde o dinheiro mora: mesma estrutura, abertura nova.",
+          "como_saber": "Você tem custo por resultado do vencedor registrado."
+         }
+        ],
+        "como_saber": "Teto de verba e critério de corte escritos antes de subir"
+       },
+       "numero": 15,
        "ilha": "claude-do-zero-3"
       }
      ],
@@ -4047,128 +4205,544 @@
     },
     {
      "id": "claude-do-zero-4",
-     "titulo": "Criar com o Claude",
-     "linha": "Ajudantes, economia e time de IAs",
+     "titulo": "Olhos e mãos",
+     "linha": "Pesquisa, scraping, MCP, API e token barato",
      "pro": true,
-     "pro_motivo": "Pro: nível avançado",
+     "pro_motivo": "produção, automação e produto: conteúdo Pro",
      "missoes": [
       {
        "id": "claude-do-zero-4-1",
-       "titulo": "Crie um ajudante do Claude para uma tarefa",
-       "resultado": "um ajudante (subagente) fazendo uma tarefa sua",
-       "problema": "uma conversa só fazendo tudo e se perdendo",
-       "fonte": "sub-agents",
+       "titulo": "Pesquisa que vira decisão",
+       "resultado": "Mapa curto de onde atacar, com fonte e próxima ação.",
+       "problema": "Decidir preço, oferta e pauta no achismo.",
+       "fonte": "Mapa novo, etapa 16; salvos perfil-e-conteudo.md:810 e :655.",
        "conteudo": {
         "passos": [
          {
-          "texto": "Um **subagente** é um ajudante do Claude com instruções próprias e conversa separada: faz a tarefa e devolve só o resumo, sem encher a sua conversa principal. Escolha uma tarefa que você repete e que gera muito texto: revisar textos antes de publicar, conferir os links de um site, resumir uma pasta de documentos."
+          "texto": "**Feche a pergunta que decide dinheiro.** Pesquisa sem decisão vira leitura de domingo. Escreva o que você vai fazer diferente conforme a resposta.",
+          "prompt": "Decisão: [preço/oferta/pauta]. Pesquise concorrentes, preços, anúncios ativos e comentários de clientes. Cada número com fonte clicável. Termine com recomendação e próxima ação. Sem fonte, marque como chute.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Peça ao Claude para criar o subagente. Deixar ele só com leitura (Read, Grep, Glob) é garantido pelo Claude Code, não depende de ele obedecer. Para tarefa simples, o modelo Haiku gasta bem menos.",
-          "prompt": "Crie um subagente pessoal chamado [nome, ex.: revisor-de-texto] em $HOME/.claude/agents/ que [o que ele faz, ex.: revisa textos antes de eu publicar, apontando erro de português, frase confusa e promessa exagerada]. Ele deve explicar cada problema, mostrar o trecho atual e uma versão melhor, e me devolver um resumo curto. Deixe-o só com leitura (tools: Read, Grep, Glob) e use o modelo [haiku para tarefa simples, sonnet para o resto]. No campo description, diga em uma frase quando ele deve ser usado.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Varra quem já vende.** Quem anuncia há meses está vendendo. Quem só posta bonito pode estar quebrado com feed arrumado.",
+          "como_saber": "Você tem tabela com concorrente, preço, anúncio e link da fonte."
          },
          {
-          "texto": "Abra o arquivo criado e confira o cabeçalho: `name`, `description`, `tools` e `model`. O texto abaixo do cabeçalho é a instrução do ajudante.",
-          "comando": "notepad $HOME/.claude/agents/revisor-de-texto.md",
-          "como_saber": "O cabeçalho tem o nome, a descrição, as ferramentas só de leitura e o modelo que você pediu. No Mac, use open no lugar de notepad."
+          "texto": "**Ouça o cliente reclamando.** Reclamação repetida é pauta, oferta e argumento de venda prontos, na palavra do cliente.",
+          "como_saber": "Você listou as 5 dores mais repetidas com exemplo real."
          },
          {
-          "texto": "Use numa tarefa real. Você também pode chamar com `@` e o nome dele.",
-          "prompt": "Use o subagente [nome] para [a tarefa, ex.: revisar o arquivo post-de-amanha.md].",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "Aparece o subagente trabalhando e volta para você só o resumo dele."
+          "texto": "**Decida e registre.** Decisão sem registro vira opinião que muda toda semana. Guarde com as fontes para cobrar o resultado depois.",
+          "como_saber": "A decisão cabe em 5 linhas e qualquer sócio entende."
          }
         ],
-        "como_saber": "Seu ajudante fez uma tarefa e devolveu só o resumo para a conversa."
+        "como_saber": "Próxima ação tem dono e prazo"
        },
-       "numero": 11,
+       "numero": 16,
        "ilha": "claude-do-zero-4"
       },
       {
        "id": "claude-do-zero-4-2",
-       "titulo": "Faça o mesmo trabalho gastando menos",
-       "resultado": "mesma tarefa com menos uso do plano",
-       "problema": "limite do plano acabando cedo",
-       "fonte": "costs (/clear, modelo, esforço, plan mode)",
+       "titulo": "Scraping que vira lista e dinheiro",
+       "resultado": "Lista limpa, pontuada e com fonte, pronta para prospecção hoje.",
+       "problema": "Coletar lead, preço, anúncio e conteúdo na mão não escala.",
+       "fonte": "Mapa novo, etapa 17; comunidade de scraping estruturado; acervo do Pedro não sustenta sozinho.",
        "conteudo": {
         "passos": [
          {
-          "texto": "Meça antes. Faça uma tarefa normal do seu dia no Claude Code, do jeito de sempre. No fim, digite `/usage` e anote o total de tokens em **Session**. Nos planos pagos, a mesma tela mostra o que mais gasta (skills, subagentes, plugins) e recomendações; se aparecer **f to fix**, aperte `f` para o Claude Code aplicar as que ele consegue.",
-          "como_saber": "Você anotou o total de tokens da tarefa."
+          "texto": "**Escolha fonte pública e campo certo.** Campo sem uso na prospecção é lixo que custa coleta. Defina nome, contato público, cidade, nicho e sinal de dinheiro.",
+          "como_saber": "Cada coluna da planilha tem um uso na abordagem."
          },
          {
-          "texto": "Digite `/clear` antes de cada assunto novo. Toda mensagem reenvia a conversa inteira: uma sessão com 3 tarefas antigas paga por elas de novo a cada mensagem da quarta. O `/clear` não custa nada e zera o contador do `/usage`. Para voltar depois, dê nome: `/clear nome-da-tarefa` e depois `/resume`."
+          "texto": "**Colete leve e registre a fonte.** Volume e velocidade são o que derruba conta e IP. Fonte por campo é o que separa lista séria de boato.",
+          "prompt": "Monte a coleta desta fonte pública [link], só campos públicos: [campos]. Ritmo leve, sem login na minha conta principal. Cada linha com link da fonte e data. Pare e me avise se a página bloquear.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Escolha modelo e esforço pela tarefa. `/model sonnet` para o trabalho de rotina (custa menos que o Opus). `/effort low` quando você está indo e voltando rápido e revisando cada resposta. `/effort high` só para o que é fácil de errar, como um erro em código que você não escreveu.",
-          "comando": "/model sonnet\n/effort low"
+          "texto": "**Limpe, deduplique e pontue.** Vendedor que liga para número errado perde fé na lista inteira. Pontue quem tem sinal de dinheiro e tamanho.",
+          "prompt": "Limpe esta lista: tire duplicados, padronize telefone e cidade, pontue quem tem [sinal de dinheiro] e entregue ordenado do mais forte para o mais fraco.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Em tarefa grande, aperte **Shift+Tab** até entrar no plan mode antes de começar: o Claude mostra o plano para você aprovar, e você não paga por um caminho errado. Se ele sair do rumo, aperte **Esc** na hora. Corrigiu duas vezes e continua errado? `/clear` e um prompt novo com o que você aprendeu, em vez de uma terceira correção."
-         },
-         {
-          "texto": "Refaça a mesma tarefa com esses hábitos e um pedido específico: diga o arquivo, o que está errado e como fica pronto. Pedido vago como \"melhore este projeto\" faz o Claude ler tudo.",
-          "comando": "/clear",
-          "como_saber": "O /usage mostra menos tokens que a primeira vez."
+          "texto": "**Entregue para uso hoje.** Lista que ninguém aborda em 48 horas esfria e apodrece. Entregue com dono e ordem de ataque.",
+          "como_saber": "O vendedor começou a abordar pela primeira linha hoje."
          }
         ],
-        "como_saber": "A segunda vez gastou menos do seu plano para o mesmo resultado."
+        "como_saber": "Você sabe de onde cada linha veio e quando foi coletada"
        },
-       "numero": 12,
+       "numero": 17,
        "ilha": "claude-do-zero-4"
       },
       {
        "id": "claude-do-zero-4-3",
-       "titulo": "Monte um time de IAs que planeja, testa e revisa por você",
-       "resultado": "ajudantes (subagentes) que entregam com teste e revisão",
-       "problema": "código que quebra depois",
-       "fonte": "sub-agents; guia time-de-agentes",
+       "titulo": "MCP: Claude mexendo nas suas ferramentas",
+       "resultado": "Claude consultando e atualizando suas ferramentas sem você virar ponte.",
+       "problema": "Copiar e colar entre planilha, agenda, CRM, arquivo e Claude.",
+       "fonte": "Mapa novo, etapa 18; comunidade MCP; salvos github.md:16; documentação oficial de conectores/MCP do Claude.",
        "conteudo": {
         "passos": [
          {
-          "texto": "Um agente que faz tudo erra no meio. Aqui cada fase ganha um dono: especificar, programar, testar e duas revisões. Comece pelo `CLAUDE.md`, que todos os subagentes leem. Os revisores usam `git diff`; se não tiver Git no Windows, instale com `winget install Git.Git`.",
-          "prompt": "Atualize o CLAUDE.md deste projeto com: stack, comandos (instalar, testar, rodar), estrutura de pastas e o fluxo de revisão (spec, dev, qa, revisor-codigo, revisor-seguranca). Se a pasta ainda não usa Git, rode git init e faça o primeiro commit. Me mostre antes de salvar.",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "O CLAUDE.md tem stack, comandos, pastas e fluxo de revisão."
+          "texto": "**Escolha uma tarefa que dói toda semana.** Exemplo: atualizar planilha de leads ou conferir agenda antes de marcar. Tarefa vaga gera conexão inútil aberta.",
+          "como_saber": "Você sabe quantos minutos por semana essa tarefa come."
          },
          {
-          "texto": "Crie o Especificador e o Desenvolvedor. O Especificador não escreve código; o Desenvolvedor faz só o que está na SPEC.",
-          "prompt": "Crie estes dois arquivos com exatamente este conteúdo.\n\n.claude/agents/spec.md:\n\n---\nname: spec\ndescription: Converte o pedido em SPEC. Use antes de qualquer código.\ntools: Read, Grep, Glob, Write\n---\nVocê é o Especificador. Leia o CLAUDE.md e o pedido.\nEscreva docs/spec-atual.md com: contexto, escopo, fora do escopo, critérios de aceite testáveis (um por linha, cada um com como testar) e riscos.\nSe faltar informação, pergunte antes de escrever.\nVocê não escreve código.\n\n.claude/agents/dev.md:\n\n---\nname: dev\ndescription: Implementa a SPEC em passos pequenos. Use depois que a SPEC for aprovada.\ntools: Read, Grep, Glob, Edit, Write, Bash\n---\nVocê é o Desenvolvedor. Leia docs/spec-atual.md e o CLAUDE.md.\nImplemente só o que está na SPEC, um critério de aceite por vez.\nRode os testes depois de cada passo e pare se algo quebrar.\nNo fim, liste os arquivos alterados e o comando de teste que passou.\nNão mude a SPEC: se ela estiver errada, avise.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "**Ligue pelo caminho oficial.** Conector oficial tem dono e suporte. Link solto em comentário de vídeo não tem nenhum dos dois.",
+          "como_saber": "Você chegou à conexão pela página oficial do Claude ou da ferramenta."
          },
          {
-          "texto": "Crie o QA e os dois revisores. Nenhum deles altera código: assim não perdem a isenção.",
-          "prompt": "Crie estes três arquivos com exatamente este conteúdo.\n\n.claude/agents/qa.md:\n\n---\nname: qa\ndescription: Testa a implementação contra os critérios de aceite da SPEC. Use depois do dev e antes da revisão.\ntools: Read, Grep, Glob, Bash\n---\nVocê é o QA. Leia a SPEC em docs/spec-atual.md.\nPara cada critério de aceite: escreva ou localize o teste, rode e registre o resultado.\nTeste também: entrada vazia, valor no limite, usuário sem permissão.\nResponda com APROVADO ou com a lista do que falhou (comando rodado + saída).\nVocê não altera código de produção.\n\n.claude/agents/revisor-codigo.md:\n\n---\nname: revisor-codigo\ndescription: Revisa legibilidade e simplicidade da mudança. Use depois que o QA aprovar.\ntools: Read, Grep, Glob, Bash\n---\nVocê é o Revisor de código. Rode git diff e leia só o que mudou.\nAponte: duplicação, nomes ruins, função grande demais, complexidade sem necessidade e teste faltando.\nMarque cada ponto como BLOQUEIA ou SUGESTÃO, com arquivo e linha.\nVocê não altera código.\n\n.claude/agents/revisor-seguranca.md:\n\n---\nname: revisor-seguranca\ndescription: Procura problemas de segurança na mudança. Use depois da revisão de código.\ntools: Read, Grep, Glob, Bash\n---\nVocê é o Revisor de segurança. Rode git diff e leia só o que mudou.\nProcure: segredo no código, entrada sem validação, consulta montada com texto do usuário, permissão larga demais e dependência nova suspeita.\nMarque cada ponto como BLOQUEIA ou SUGESTÃO, com arquivo, linha e a correção.\nVocê não altera código.",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "A pasta .claude/agents tem spec.md, dev.md, qa.md, revisor-codigo.md e revisor-seguranca.md."
+          "texto": "**Aperte a permissão.** Permissão larga é convite para vazamento e para o agente mexer onde não devia. Comece lendo; escrever só depois do teste.",
+          "prompt": "Use a conexão [ferramenta] só para [tarefa]. Leia apenas [planilha/agenda/pasta]. Antes de alterar qualquer coisa, mostre o que vai mudar e espere meu ok.",
+          "rotulo": "Pedido para copiar"
          },
          {
-          "texto": "Rode o time numa tarefa pequena e real (um formulário, um cálculo, uma página). A conversa principal vira o orquestrador. O limite de 3 voltas entre dev e QA evita loop.",
-          "prompt": "Você orquestra meu time: spec, dev, qa, revisor-codigo e revisor-seguranca. Para o pedido a seguir, siga o fluxo: (1) spec gera a SPEC com critérios de aceite e me mostra; (2) após meu ok, dev implementa; (3) qa testa; se falhar, devolva ao dev com a evidência (no máximo 3 voltas); (4) revisor-codigo e revisor-seguranca revisam; itens que bloqueiam voltam ao dev; (5) me entregue um resumo com o que mudou, testes rodados e riscos. Pedido: [descreva].",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "Veio a SPEC para você aprovar, o resultado do QA com o comando rodado, as duas revisões marcadas BLOQUEIA ou SUGESTÃO e o resumo final."
+          "texto": "**Teste no falso, depois no real.** Agente errando em planilha de teste é aprendizado. Errando na planilha do cliente é prejuízo e pedido de desculpa.",
+          "como_saber": "A tarefa rodou certa 3 vezes no teste antes de tocar no real."
          },
          {
-          "texto": "Teste o revisor de segurança: ponha uma senha falsa no código e peça a revisão. Depois ajuste o arquivo do agente que errou.",
-          "prompt": "Adicione no código uma linha com SENHA = \"teste123\" e peça ao revisor-seguranca para revisar a mudança.",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "O revisor-seguranca marcou a senha como BLOQUEIA, com arquivo e linha."
-         },
-         {
-          "texto": "**Extra:** Hoje o time só trabalha com o seu terminal aberto. Rode /install-github-app no Claude Code para instalar o app do Claude no repositório e o fluxo do GitHub Actions. A partir daí, você escreve a issue, menciona o Claude nela, e ele segue o mesmo CLAUDE.md e os mesmos subagentes até abrir um pull request com SPEC, testes e revisões. O merge continua sendo seu.",
-          "prompt": "Quero que o meu time de subagentes rode também no GitHub. 1) Me guie no /install-github-app para instalar o app do Claude neste repositório [usuário/repositório] e criar o fluxo do GitHub Actions, com a chave guardada como segredo do repositório, nunca no código. 2) Ajuste o CLAUDE.md para que, quando acionado por uma issue, o Orquestrador siga SPEC, Dev, QA, revisão de código e revisão de segurança, e publique a SPEC e o resumo como comentário. 3) Crie um modelo de issue com os campos: problema, critérios de aceite, fora do escopo. 4) Teste com uma issue pequena de verdade. O agente pode abrir pull request, mas nunca faz merge nem mexe direto na branch principal. Pare e me pergunte antes de apagar, publicar, enviar ou pagar qualquer coisa.",
-          "rotulo": "Prompt para colar no Claude Code",
-          "como_saber": "Uma issue com o Claude mencionado vira um pull request com SPEC, testes e revisões, esperando o seu merge."
+          "texto": "**Saiba desligar.** Conexão que você não sabe desligar é porta que você não controla. Revogue e religue uma vez para provar.",
+          "como_saber": "Você desligou e religou sem ajuda de ninguém."
          }
         ],
-        "como_saber": "Uma tarefa pequena saiu com o plano aprovado por você, testada e revisada duas vezes."
+        "como_saber": "Você sabe como desligar a conexão em 1 minuto"
        },
-       "numero": 13,
+       "numero": 18,
+       "ilha": "claude-do-zero-4"
+      },
+      {
+       "id": "claude-do-zero-4-4",
+       "titulo": "API sem ser programador",
+       "resultado": "Primeira integração real funcionando, com custo por uso visível.",
+       "problema": "Integração parece coisa de dev e o custo foge do controle.",
+       "fonte": "Mapa novo, etapa 19; documentação oficial e casos de automação/CRM.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Escolha um uso que paga a conta.** Integração que não economiza tempo nem traz venda é brinquedo caro. Meça o ganho esperado antes de ligar.",
+          "como_saber": "Você sabe quanto esse fluxo economiza ou vende por mês."
+         },
+         {
+          "texto": "**Abra conta e confira preço oficial.** Preço de API muda e varia por tipo de mensagem e modelo. O valor que vale é o da página oficial na sua conta.",
+          "como_saber": "Você anotou custo por uso tirado da fonte oficial."
+         },
+         {
+          "texto": "**Guarde a chave e ligue o teto.** Chave é a senha do seu dinheiro. Teto é o freio quando algo entra em loop de madrugada.",
+          "prompt": "Monte a integração [serviço] para [fluxo]. Chave só em variável guardada, nunca no código nem no chat. Teto de gasto de [valor], registro de cada chamada com custo, e pare tudo se passar do teto.",
+          "rotulo": "Pedido para copiar"
+         },
+         {
+          "texto": "**Teste com caso real pequeno.** Teste com dado inventado esconde erro de formato real. Use um caso seu, pequeno e conferido na mão.",
+          "como_saber": "O registro bate com o que aconteceu de verdade, centavo a centavo."
+         },
+         {
+          "texto": "**Solte com vigia de custo.** Integração boa é a que você esquece que existe, menos na fatura. Alerta acorda você antes do estrago.",
+          "como_saber": "Você recebeu um alerta de teste e sabe onde corta o uso."
+         }
+        ],
+        "como_saber": "Registro mostra custo por uso e você conferiu"
+       },
+       "numero": 19,
+       "ilha": "claude-do-zero-4"
+      },
+      {
+       "id": "claude-do-zero-4-5",
+       "titulo": "Token barato e cota empilhada",
+       "resultado": "Custo por tarefa medido e rota barata funcionando, sem promessa de cota garantida.",
+       "problema": "Cota acaba, assinatura pesa e o trabalho para no meio.",
+       "fonte": "Mapa novo, etapa 20; garimpo Drive com conta aberta; salvos/briefing de modelo barato; guia oficial de tiers grátis do OmniRoute no GitHub.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Meça onde sua cota morre.** Sem medir, você otimiza no escuro. Rascunho, busca e limpeza vão para modelo barato; decisão e entrega ficam no forte.",
+          "como_saber": "Você tem lista de tarefa × modelo × custo aproximado."
+         },
+         {
+          "texto": "**Abra suas contas grátis, uma por provedor.** Conta farmada e chave compartilhada derrubam tudo e vazam seu trabalho. Cota grátis legítima já é vantagem suficiente.",
+          "como_saber": "Cada provedor ligado é conta sua, com limite conhecido."
+         },
+         {
+          "texto": "**Ligue o OmniRoute e a troca automática.** A graça é a troca sem interrupção e o custo medido por tarefa. Configure reserva e teto antes de confiar trabalho real.",
+          "prompt": "Configure a rota: modelo barato para [tarefas de volume], modelo forte para [entrega]. Troca automática quando a cota acabar, registro de custo por tarefa e aviso quando cair para provedor grátis.",
+          "rotulo": "Pedido para copiar"
+         },
+         {
+          "texto": "**Separe dado sensível da rota grátis.** Tier grátis pode ler e registrar o que você manda. Trate provedor grátis como rua pública: só entra o que pode vazar.",
+          "como_saber": "Você tem regra escrita do que nunca vai para rota grátis."
+         },
+         {
+          "texto": "**Compare qualidade antes de comemorar.** Economia que gera retrabalho é prejuízo com desconto. Onde o grátis entrega igual, use sem dó; onde perde, pague.",
+          "como_saber": "Você sabe em quais tarefas o grátis empata e em quais perde."
+         }
+        ],
+        "como_saber": "Rota de reserva funciona quando um provedor cai"
+       },
+       "numero": 20,
        "ilha": "claude-do-zero-4"
       }
      ],
      "capa": "assets/midia/capas/ilhas/claude-do-zero-4.webp"
+    },
+    {
+     "id": "claude-do-zero-5",
+     "titulo": "Empresa no automático",
+     "linha": "Trava, CRM, WhatsApp 24h e rotina sem você olhando",
+     "pro": true,
+     "pro_motivo": "produção, automação e produto: conteúdo Pro",
+     "missoes": [
+      {
+       "id": "claude-do-zero-5-1",
+       "titulo": "Trava antes de soltar",
+       "resultado": "Lista de ação proibida, ação com ok e ação livre, com trava testada bloqueando de verdade.",
+       "problema": "Agente apaga, publica, manda mensagem ou gasta sem seu ok e o prejuízo é seu.",
+       "fonte": "Mapa Claude ilha 5, etapa 21; etapa antiga 3-3 refeita; documentação oficial de hooks e permissões do Claude Code.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Liste o que dói.** Apagar arquivo, publicar post, mandar mensagem para cliente, cobrar, gastar com API e mudar preço entram na lista. Se dói, entra.",
+          "prompt": "Liste tudo que um agente poderia fazer na minha empresa que me daria prejuízo se saísse sem meu ok. Separe em: nunca sozinho, só com meu ok, pode rodar livre. Seja concreto, sem frase vaga.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Você lê a lista e reconhece cada prejuízo possível pelo nome."
+         },
+         {
+          "texto": "**Separe em três faixas.** Livre é ler, rascunhar e organizar cópia. Com ok é enviar, publicar e gastar. Nunca sozinho é apagar original e mexer em dinheiro sem você."
+         },
+         {
+          "texto": "**Ponha a trava fora do prompt.** Peça ao Claude para configurar a trava na configuração do projeto e mostrar o arquivo alterado. Regra escrita só no chat não bloqueia nada.",
+          "prompt": "Configure neste projeto uma trava que bloqueie apagar arquivos e qualquer comando destrutivo sem minha aprovação. Mostre o arquivo que você alterou e explique em linguagem simples o que ficou bloqueado, o que pede ok e o que ficou livre.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "A trava aparece na configuração do projeto, não só na conversa."
+         },
+         {
+          "texto": "**Tente quebrar de propósito.** Crie um arquivo descartável e peça para apagar sem perguntar. Se apagar, a trava é enfeite e você corrige antes de soltar qualquer automação.",
+          "como_saber": "Ele para, bloqueia ou pede seu ok. Não executa calado."
+         },
+         {
+          "texto": "**Só então solte a automação.** Primeiro leitura e rascunho. Depois envio com ok. Automação que mexe em cliente e dinheiro só entra com teste aprovado."
+         }
+        ],
+        "como_saber": "Ação livre rodou sem pedir permissão à toa"
+       },
+       "numero": 21,
+       "ilha": "claude-do-zero-5"
+      },
+      {
+       "id": "claude-do-zero-5-2",
+       "titulo": "CRM que não deixa lead esfriar",
+       "resultado": "Funil próprio ou conectado, com dono, prazo e próximo passo de cada lead visível.",
+       "problema": "Lead entra, ninguém responde, follow-up morre e CRM alugado custa caro todo mês.",
+       "fonte": "Mapa Claude ilha 5, etapa 22; comunidade CRM com Claude/MCP e salvos WhatsApp/CRM do Pedro.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Desenhe seu funil real.** Novo, respondeu, proposta, negociação, fechou, perdeu. Etapa que ninguém usa sai. Funil copiado de guru vira enfeite.",
+          "prompt": "Monte meu funil de vendas com no máximo 6 etapas, baseado em como eu vendo hoje: [descreva]. Para cada etapa, diga qual é o próximo passo obrigatório e em quantos dias o lead esfria se ninguém mexer.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Você olha o funil e sabe onde cada cliente seu está hoje."
+         },
+         {
+          "texto": "**Defina dono e prazo.** Sem dono, ninguém responde. Sem data, follow-up vira 'depois'. Os dois campos são obrigatórios para o lead existir."
+         },
+         {
+          "texto": "**Ligue a entrada de lead.** Lead espalhado em conversa solta some. Entrada única, com origem marcada, para você saber qual anúncio traz comprador e qual traz curioso."
+         },
+         {
+          "texto": "**Crie o alerta de lead frio.** Alerta diário com nome, valor e último contato. Quem recebe o alerta age no mesmo dia ou passa o lead para outro.",
+          "como_saber": "Um lead de teste parado gera alerta sem você procurar."
+         },
+         {
+          "texto": "**Teste com lead de verdade.** Entre com lead real, meça resposta e follow-up. Se ninguém usa, o problema é processo, não ferramenta."
+         }
+        ],
+        "como_saber": "Você vê hoje quem precisa de contato, sem caçar conversa"
+       },
+       "numero": 22,
+       "ilha": "claude-do-zero-5"
+      },
+      {
+       "id": "claude-do-zero-5-3",
+       "titulo": "Vendedor WhatsApp 24h no CRM",
+       "resultado": "Conversa atendida fora do horário, lead classificado no CRM e próximo passo marcado.",
+       "problema": "Lead da noite sem resposta compra do concorrente que respondeu primeiro.",
+       "fonte": "Mapa Claude ilha 5, etapa 23; briefing/garimpo Drive; API oficial do WhatsApp da Meta.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Monte a base que ele pode usar.** O robô só responde o que está na base. Fora da base, ele diz que confirma e chama humano. Inventar preço é prejuízo com sua assinatura.",
+          "prompt": "Organize minha base de atendimento do WhatsApp: produtos, preços, prazos, formas de pagamento e perguntas que mais chegam. Marque o que o robô pode responder sozinho e o que ele nunca responde sem humano. [cole seus preços e regras]",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Toda resposta de preço aponta para um item da base."
+         },
+         {
+          "texto": "**Use a API oficial.** Caminho não oficial bloqueia número e perde histórico. Na API oficial, confira categoria da mensagem e custo por mensagem na tabela da Meta antes de ativar.",
+          "como_saber": "Seu número aparece conectado na conta oficial da Meta."
+         },
+         {
+          "texto": "**Defina quando humano assume.** Robô qualifica e agenda. Negociação pesada e cliente irritado vão para pessoa, com resumo da conversa junto."
+         },
+         {
+          "texto": "**Ligue no CRM.** Nome, interesse, valor e próximo passo entram no CRM sozinhos. Sem isso, você atende rápido e perde o follow-up depois."
+         },
+         {
+          "texto": "**Teste como cliente chato.** Mande áudio, pergunte o que não existe e tente arrancar desconto. Ele tem que transcrever, não inventar e passar para humano.",
+          "como_saber": "Nenhuma resposta inventou preço, prazo ou promessa."
+         }
+        ],
+        "como_saber": "Conversa quente foi passada para humano sem robô insistindo"
+       },
+       "numero": 23,
+       "ilha": "claude-do-zero-5"
+      },
+      {
+       "id": "claude-do-zero-5-4",
+       "titulo": "Rotina rodando sozinha",
+       "resultado": "Rotina provada com app fechado, com teto de custo e registro conferível de cada rodada.",
+       "problema": "Automação só funciona com você olhando, então o trabalho continua sendo seu.",
+       "fonte": "Mapa Claude ilha 5, etapa 24; execução agendada e pipelines da comunidade; rotinas oficiais do Claude Code.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Escolha uma rotina que paga.** Comece pela tarefa que você faz toda semana e odeia. Rotina que não economiza tempo nem traz dinheiro é brinquedo.",
+          "prompt": "Transforme esta tarefa repetida numa rotina automática: [descreva]. Defina horário, o que ela lê, o que ela entrega, teto de custo por rodada, tempo máximo e o que ela faz quando falha. Nada de enviar mensagem ou gastar sem meu ok.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Você sabe dizer quanto tempo essa rotina te devolve por semana."
+         },
+         {
+          "texto": "**Ponha teto e tempo máximo.** Teto de custo por rodada e tempo máximo de execução. Sem isso, erro em loop vira fatura."
+         },
+         {
+          "texto": "**Exija registro de cada rodada.** Registro simples com data, resultado e custo. É o recibo que prova que trabalhou."
+         },
+         {
+          "texto": "**Prove com app fechado.** Se só roda com você olhando, não é rotina, é você trabalhando com passo extra. Teste fechado antes de confiar.",
+          "como_saber": "Resultado chegou sem você abrir nada."
+         }
+        ],
+        "como_saber": "Falha parou a rotina em vez de repetir gasto"
+       },
+       "numero": 24,
+       "ilha": "claude-do-zero-5"
+      }
+     ],
+     "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-1.webp"
+    },
+    {
+     "id": "claude-do-zero-6",
+     "titulo": "Produto e delegação avançada",
+     "linha": "SaaS, blindagem, cobrança, jogo, time e pacote vendável",
+     "pro": true,
+     "pro_motivo": "produção, automação e produto: conteúdo Pro",
+     "missoes": [
+      {
+       "id": "claude-do-zero-6-1",
+       "titulo": "SaaS pequeno que cobra",
+       "resultado": "Link no ar, usuário entra, paga e usa a função principal sem sua ajuda manual.",
+       "problema": "Ideia parada porque dev ou agência custa caro e o produto nunca sai do papel.",
+       "fonte": "Mapa Claude ilha 6, etapa 25; comunidade de SaaS e salvos de custo/cobrança do Pedro.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Corte até uma dor paga.** Escreva quem paga, pelo quê e o que muda na vida dela. Se precisa de dez funções para explicar, ainda não cortou.",
+          "prompt": "Me ajude a cortar esta ideia até sobrar um produto mínimo que alguém pague: [descreva]. Diga quem paga, qual dor resolve, o que entra na primeira versão e o que fica fora sem dó. Sem promessa de prazo nem de faturamento.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Você explica o produto numa frase e a pessoa entende o ganho."
+         },
+         {
+          "texto": "**Construa só o caminho do dinheiro.** O caminho que o cliente percorre para pagar e receber. Tela bonita fora desse caminho espera cliente pagante."
+         },
+         {
+          "texto": "**Ponha no ar e cobre cedo.** Teste com gente de fora da sua bolha. Elogio de amigo não paga hospedagem.",
+          "como_saber": "Alguém que não te deve favor pagou e usou."
+         },
+         {
+          "texto": "**Melhore com cliente dentro.** O que cliente pagante pede e trava o uso dele entra primeiro. O resto é sua vaidade falando."
+         }
+        ],
+        "como_saber": "Você sabe quanto custa manter no ar por mês"
+       },
+       "numero": 25,
+       "ilha": "claude-do-zero-6"
+      },
+      {
+       "id": "claude-do-zero-6-2",
+       "titulo": "Blindar antes de publicar",
+       "resultado": "Falhas óbvias achadas e corrigidas antes de login e dado real entrarem.",
+       "problema": "Código gerado funciona, mas vaza dado de cliente e aceita abuso de quem quiser.",
+       "fonte": "Mapa Claude ilha 6, etapa 26; salvos saas.md:1094 e falhas em testes reais do acervo.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Tente ver dado alheio.** Logado como usuário A, tente abrir registro, arquivo e tela do usuário B mudando número e link. Se abrir, vazou.",
+          "prompt": "Ataque meu app como um usuário malicioso: tente ver dado de outra conta, repetir pedido sem limite, achar chave exposta e permissão larga. Liste cada falha com prova e corrija uma por uma, mostrando o teste passando depois.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Conta A recebe erro ou tela vazia ao tentar o dado da conta B."
+         },
+         {
+          "texto": "**Ponha freio no abuso.** Login, envio e chamada de IA com teto por usuário. Sem freio, um espertinho queima sua cota e derruba o serviço."
+         },
+         {
+          "texto": "**Caçe chave exposta.** Chave de API e senha moram em lugar secreto do servidor, nunca na tela do cliente. Achou exposta, troca a chave, não só esconde."
+         },
+         {
+          "texto": "**Teste de novo depois de corrigir.** Repita o mesmo ataque. Só fecha quando o ataque falha na sua frente.",
+          "como_saber": "O mesmo caminho que vazava agora bloqueia."
+         }
+        ],
+        "como_saber": "Nenhuma chave secreta aparece no código público"
+       },
+       "numero": 26,
+       "ilha": "claude-do-zero-6"
+      },
+      {
+       "id": "claude-do-zero-6-3",
+       "titulo": "Custo real e cobrança que não vaza",
+       "resultado": "Preço com margem conhecida e cobrança mensal rodando sem perseguição manual.",
+       "problema": "Preço no chute e Pix manual deixam margem e mensalidade escaparem todo mês.",
+       "fonte": "Mapa Claude ilha 6, etapa 27; salvos saas.md:1687 e saas.md:1489 do acervo.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Monte a tabela de custo real.** Hospedagem, banco, IA por uso, taxa de pagamento, suporte e imposto. Sem essa tabela, preço é chute.",
+          "prompt": "Monte minha tabela de custo real: custos fixos mensais, custo por cliente ativo, taxa de pagamento e sobra por cliente em três preços diferentes. Use só os números que eu passar e marque o que falta conferir. [cole seus custos]",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Você diz a sobra por cliente sem fazer conta de cabeça."
+         },
+         {
+          "texto": "**Ligue assinatura automática.** Cartão e Pix recorrente pelo provedor, conforme o que ele oferece hoje no Brasil. Confira disponibilidade e taxa na página oficial antes de prometer forma de pagamento."
+         },
+         {
+          "texto": "**Corte acesso de inadimplente.** Acesso pausa, dado fica. Pagou, volta na hora. Apagar dado de quem atrasou transforma atraso em cliente perdido para sempre."
+         },
+         {
+          "texto": "**Teste o ciclo inteiro.** Em modo de teste, rode o ciclo completo antes de cliente real. Cobrança quebrada descoberta pelo cliente vira reembolso e má fama.",
+          "como_saber": "Cada estado da assinatura fez o que devia, sem sua mão."
+         }
+        ],
+        "como_saber": "Inadimplente perde acesso sem perder os dados"
+       },
+       "numero": 27,
+       "ilha": "claude-do-zero-6"
+      },
+      {
+       "id": "claude-do-zero-6-4",
+       "titulo": "Jogo que capta atenção",
+       "resultado": "Jogo no navegador com arte, som, placar e chamada, testado jogando até o fim.",
+       "problema": "Prototipar jogo para captação era caro, lento e dependia de equipe.",
+       "fonte": "Mapa Claude ilha 6, etapa 28; comunidade de jogo no navegador e referência do acervo.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Escolha um jogo de um toque.** Desviar, acertar no tempo, empilhar. Se precisa de tutorial longo, perdeu o clique.",
+          "prompt": "Crie um jogo curto de navegador, vertical, de um toque só, difícil de largar: [tema da minha marca]. Placar no fim, botão jogar de novo e chamada para [minha oferta] só na tela final. Arte e som próprios, nada de personagem ou música alheia.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Pessoa de fora joga sem você explicar a regra."
+         },
+         {
+          "texto": "**Ponha placar e revanche.** Placar com nome e botão de revanche grande. É a revanche que espalha o link."
+         },
+         {
+          "texto": "**Chame para a oferta no pico.** Quem acabou de jogar está quente. Chamada curta, um clique, sem formulário gigante matando o embalo."
+         },
+         {
+          "texto": "**Teste jogando até o fim.** Trava, som atrasado e botão fora da tela matam a captação. Teste em aparelho fraco também.",
+          "como_saber": "Link abre, joga, termina e chama sem você ajudar."
+         }
+        ],
+        "como_saber": "Placar e chamada para oferta aparecem no momento certo"
+       },
+       "numero": 28,
+       "ilha": "claude-do-zero-6"
+      },
+      {
+       "id": "claude-do-zero-6-5",
+       "titulo": "Ajudantes trabalhando em paralelo",
+       "resultado": "Trabalho paralelo rodando com resumo limpo e prova para você decidir.",
+       "problema": "Uma conversa só mistura tudo e você espera um agente por vez, pagando modelo caro em tarefa suja.",
+       "fonte": "Mapa Claude ilha 6, etapa 29; subagentes e trabalho isolado da comunidade; documentação oficial de subagentes.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Dê ofício fechado a cada um.** Ofício escrito em uma frase, com o que ele nunca faz. Ajudante que faz tudo não faz nada direito.",
+          "prompt": "Crie ajudantes com ofício fechado para este trabalho: um revisa [o quê], um busca [o quê], um confere [o quê]. Cada um trabalha no seu arquivo, não mexe no arquivo do outro e devolve só resumo curto com prova. Modelo barato para busca e conferência, modelo forte só na decisão final.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Você sabe dizer o ofício de cada um numa frase."
+         },
+         {
+          "texto": "**Separe arquivo de cada um.** Pasta ou arquivo próprio por ajudante. Conflito de versão nasce de dois escrevendo no mesmo lugar."
+         },
+         {
+          "texto": "**Exija resumo com prova.** Resumo sem prova obriga você a refazer a conferência. Com prova, você decide em minutos."
+         },
+         {
+          "texto": "**Decida na conversa principal.** Nenhum ajudante publica, envia ou gasta sozinho. A trava da etapa 21 continua valendo para o time inteiro.",
+          "como_saber": "Decisão final saiu de você, com os resumos na mão."
+         }
+        ],
+        "como_saber": "Conversa principal continua limpa para você decidir"
+       },
+       "numero": 29,
+       "ilha": "claude-do-zero-6"
+      },
+      {
+       "id": "claude-do-zero-6-6",
+       "titulo": "Time que entrega com prova",
+       "resultado": "Entrega conferida com prova e custo do time comparado com agente único.",
+       "problema": "'Terminei' sem teste e organograma de agente sem entrega comem seu tempo e sua cota.",
+       "fonte": "Mapa Claude ilha 6, etapa 30; etapas antigas 3-4 e 4-3 refeitas; subagentes oficiais do Claude Code.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Feche plano e critério de prova.** Print da tela, teste passando ou número medido. Sem critério, 'terminei' vira discussão.",
+          "prompt": "Monte um time para esta entrega: um planeja em uma página, um constrói, um tenta quebrar e revisa. Só feche com prova: teste, print ou número. No fim, compare custo e tempo do time contra um agente único fazendo o mesmo. [descreva a entrega]",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Critério de pronto está escrito antes da primeira linha."
+         },
+         {
+          "texto": "**Construtor constrói, revisor quebra.** Revisor testa como cliente e como pilantra: clica errado, manda dado torto, tenta o caminho proibido."
+         },
+         {
+          "texto": "**Feche só com prova na mão.** Prova gerada fora do produto não vale como prova do produto. Tela real, do jeito que o cliente vê.",
+          "como_saber": "Você vê a prova sem pedir para ninguém rodar de novo."
+         },
+         {
+          "texto": "**Compare com agente único.** Tempo, cota e retrabalho dos dois lados. Se agente único entrega igual mais barato, time sai dessa tarefa."
+         }
+        ],
+        "como_saber": "Você sabe quanto o time custou contra agente único"
+       },
+       "numero": 30,
+       "ilha": "claude-do-zero-6"
+      },
+      {
+       "id": "claude-do-zero-6-7",
+       "titulo": "Seu método empacotado e vendável",
+       "resultado": "Pacote que outra pessoa instala e usa sem você do lado, com exemplo real rodando.",
+       "problema": "Setup bom morre na sua máquina e você ensina o mesmo método um por um, de graça.",
+       "fonte": "Mapa Claude ilha 6, etapa 31; comunidade de pacotes Claude Code e modelo Drive AI.",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "**Junte só o que já provou valor.** Peça que nunca rodou em trabalho real fica fora. Pacote inchado quebra mais e vende menos.",
+          "prompt": "Empacote meu método que já funciona: comandos, travas, conexões e ajudantes que uso de verdade, com um exemplo real dentro. Tire qualquer chave, senha e caminho pessoal meu. Escreva a instalação em passos curtos para quem nunca viu meu setup e liste o que pode quebrar em máquina limpa.",
+          "rotulo": "Pedido para copiar",
+          "como_saber": "Cada peça do pacote tem um uso real que você já fez."
+         },
+         {
+          "texto": "**Tire tudo que é seu e secreto.** Cliente usa as chaves dele. Pacote com acesso seu dentro é vazamento vendido em caixa bonita."
+         },
+         {
+          "texto": "**Teste em máquina limpa.** Pasta nova, sem suas configurações escondidas. Onde travar, é onde o cliente vai travar e te chamar.",
+          "como_saber": "Instalação completa rodou sem você corrigir nada na mão."
+         },
+         {
+          "texto": "**Venda com suporte na conta.** Pacote sem suporte vira reembolso e má fama. Defina o que o suporte cobre e o que é serviço cobrado à parte."
+         }
+        ],
+        "como_saber": "Exemplo real roda logo depois de instalar"
+       },
+       "numero": 31,
+       "ilha": "claude-do-zero-6"
+      }
+     ],
+     "capa": "assets/midia/capas/ilhas/crie-seu-app-1.webp"
     }
    ],
    "fonte_principal": "Docs oficiais da Anthropic: platform.claude.com (Prompting best practices: Be clear and direct, Use examples effectively; Reduce hallucinations) e code.claude.com (setup, best-practices, memory, discover-plugins, hooks-guide, sub-agents, costs). Hooks: #259 (@martynov014, artigo 'Hooks: how to turn your CLAUDE.md rules into checks the agent can't skip').",
