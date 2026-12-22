@@ -118,6 +118,7 @@ const CSS = `<style>
 .cz-head{display:flex;align-items:center;gap:13px}
 .cz-head .av-logo{width:54px;height:54px;flex:none}
 .cz-head b{font-size:1.03rem;display:block}.cz-head small{color:var(--mut);line-height:1.4;display:block}
+.cz-brand{display:flex;align-items:center;gap:10px}.cz-brand .av-logo{width:34px;height:34px}.cz-brand b{font-size:.92rem}.cz-brand span{color:var(--av-mut);font-size:.88rem}
 .cz-note{margin:0;font-size:.9rem;color:var(--mut);line-height:1.55}.cz-note b{color:var(--ink)}
 .cz-browser{border-radius:16px;overflow:hidden;border:1.5px solid var(--ink);background:#fff;box-shadow:0 16px 32px rgba(23,16,43,.14)}
 .cz-browser .bar{display:flex;gap:5px;padding:9px 12px;background:#f1eefb;border-bottom:1px solid var(--linha)}
@@ -413,11 +414,7 @@ const ETAPAS = {
   intro: 'Você mede antes com o <b>/usage</b>, muda três hábitos — conversa limpa a cada assunto, modelo e esforço do tamanho da tarefa, plano aprovado antes de executar — e refaz a mesma tarefa medindo de novo. Economia provada na sua tela, não sensação.',
   cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
     <div class="cz-card cz-in" style="--d:80ms"><b class="t">A mesma tarefa, medida no seu /usage</b>
-      <div class="cz-bars" style="margin-top:13px">
-        <div class="cz-bar-row"><span>1ª vez</span><span class="cz-track empty"><span>anote aqui</span></span></div>
-        <div class="cz-bar-row"><span>2ª vez</span><span class="cz-track empty"><span>compare</span></span></div>
-      </div>
-      <p>Sem número inventado e sem barra fingindo resultado: você anota o total antes e depois da mesma tarefa. Se a segunda não gastar menos, os hábitos não pegaram.</p></div>
+      <p>Anote o total do <b>/usage</b> antes e depois da <b>mesma tarefa</b>. Sem número inventado: a prova é a sua tela.</p></div>
     <div class="cz-chips cz-in" style="--d:420ms"><span class="cz-chip ink">/clear</span><span class="cz-chip">/model sonnet</span><span class="cz-chip">/effort low</span><span class="cz-chip roxo">plan mode</span></div></div>`,
   ganho: 'Seu plano dura mais e rende mais: a mesma entrega gastando menos limite, medido por você na mesma tarefa.',
   custo: 'Economizar é o ponto: <b>R$ 0</b> de custo novo, só mudando o jeito de pedir.',
@@ -453,6 +450,47 @@ const ETAPAS = {
 },
 };
 
+
+// ===== Flow corrigido (auditoria da jornada inteira) =====
+// Página 1: cena conta, legenda curta. Detalhe fica página 2/Materiais.
+const LEGENDA = {
+'claude-do-zero-1-1':'Pegue uma tarefa real de hoje. Quem você é, o que precisa, para que serve e como fica bom. Só isso já muda a resposta.',
+'claude-do-zero-1-2':'Ele pergunta as 3 dúvidas que mais chegam no seu WhatsApp e salva as respostas prontas na sua pasta. Sem copiar e colar.',
+'claude-do-zero-1-3':'Um arquivo curto guarda o que ele não adivinha: seu negócio, seu tom e o que nunca fazer. Conversa nova já nasce sabendo.',
+'claude-do-zero-2-1':'Adjetivo não ensina. Três textos seus que funcionaram ensinam o tom, o tamanho e o formato de uma vez.',
+'claude-do-zero-2-2':'Contrato, preço, regra: ele responde só com frase do seu documento. Não achou, ele cala. Você confere com Ctrl+F.',
+'claude-do-zero-2-3':'Antes de construir, ele entrevista você e escreve o plano. Fora do escopo dito é dinheiro que você não gasta à toa.',
+'claude-do-zero-3-1':'Seu tom e suas travas valem em toda pasta nova. Regra de um cliente só continua no projeto dele.',
+'claude-do-zero-3-2':'Mesma página, antes e depois do plugin oficial. Você vê a diferença e aprende a não construir o que já existe.',
+'claude-do-zero-3-3':'Pedido no arquivo ele pode pular. Trava não: apagar é bloqueado e ele move para a lixeira.',
+'claude-do-zero-3-4':'Ele só diz “terminei” depois que o teste passa. Falhou, ele corrige sozinho e mostra a prova.',
+'claude-do-zero-4-1':'A tarefa chata e longa vai para um ajudante só-leitura. Volta só o resumo, sua conversa fica limpa.',
+'claude-do-zero-4-2':'Conversa nova a cada assunto, modelo do tamanho da tarefa. Você mede antes e depois na mesma tarefa.',
+'claude-do-zero-4-3':'Plano, execução, teste e duas revisões, cada um com dono. Só para entrega que vale o gasto extra.',
+};
+const ROTA_CURTA = {
+ celular:'Claude no app. Etapa de computador: aqui você prepara, executa depois.',
+ pc_gratis:'Antigravity (agy) grátis, cota semanal, na pasta do projeto.',
+ pc_investindo:'Claude Code no Pro: US$ 20/mês, US$ 17 no anual.',
+};
+const PASSO_TEXTO = {
+'claude-do-zero-1-1':['Um e-mail chato, uma proposta, um texto travado. Coisa de hoje, não teste.','Troque os colchetes pelos seus dados. Mantenha o “pergunte se faltar”.','Um colega novo entenderia o pedido? Se não, complete antes de enviar.','Diga o que errou e por quê: “cliente antigo, tom mais próximo”.'],
+'claude-do-zero-1-2':['Windows, PowerShell. Plano grátis não inclui Claude Code.','Mac, Terminal. Confira a versão no fim.','Sem plano pago, o agy faz o mesmo nesta etapa.','Pasta separada do projeto. Nunca a pasta inteira da empresa.','Responda às perguntas. Ele mostra antes de salvar.'],
+'claude-do-zero-1-3':['Ele lê a pasta e cria a base. Só o óbvio, por enquanto.','Aqui entra o ouro: suas decisões e correções repetidas.','No agy o arquivo é AGENTS.md. O Claude Code lê os dois.','Conversa limpa, sem explicar nada. Ele tem que saber.'],
+'claude-do-zero-2-1':['Aquele post ou resposta que voltou com cara de robô. Guarde.','Seus, que funcionaram. Parecidos com o caso, diferentes entre si.','Mesmo pedido, agora com contexto e os 3 exemplos.','Tom, tamanho, formato: aponte o que melhorou.'],
+'claude-do-zero-2-2':['Contrato, tabela de preço, regulamento. Um que importa.','As 3 técnicas oficiais já estão no pedido pronto.','Pergunte o que o documento não diz. Ele tem que calar.','Ctrl+F no original. Palavra por palavra.'],
+'claude-do-zero-2-3':['Página, planilha, automação. Aquela ideia pela metade.','Ele pergunta, você escolhe. Só escreve no fim.','Sem agente? O plano nasce no claude.ai e você salva.','Leia e corrija o plano. Depois, conversa limpa para construir.'],
+'claude-do-zero-3-1':['Idioma, tom, tamanho e quando sempre perguntar antes.','Global é só o que vale sempre. Cliente específico fica no projeto.','Confira se o global carregou de verdade.','Pasta nova, pedido qualquer, sem explicar você.'],
+'claude-do-zero-3-2':['Página do seu negócio, do jeito genérico. Guarde o antes.','Plugin oficial, grátis. Leia o que ele instala.','Mesmo pedido, arquivo novo.','Fonte, cor e composição lado a lado.','Próximo plugin só com tarefa que dói.'],
+'claude-do-zero-3-3':['Arquivo é pedido. Hook é trava executada pela máquina.','O hook usa Node.js. Confira se você tem.','Ele cria a trava e registra. Mensagem já diz a alternativa.','Peça para apagar a pasta temp. Tem que bloquear.','O .env e a planilha de clientes entram na proteção.'],
+'claude-do-zero-3-4':['Teste, build ou checagem que responde passou ou falhou.','Falhou, ele recebe o erro e continua. Não encerra.','A trava tem que aparecer no evento Stop.','Quebre de propósito. Ele corrige antes de parar.'],
+'claude-do-zero-4-1':['Revisar texto, conferir link, resumir pasta. A que enche a conversa.','Só leitura garantida. Simples vai de Haiku, gasta menos.','Nome, descrição, ferramentas e modelo no cabeçalho.','Tarefa real. Volta só o resumo.'],
+'claude-do-zero-4-2':['Tarefa normal, do seu jeito. Anote o total do /usage.','Assunto mudou, conversa limpa. Histórico velho cobra de novo.','Sonnet no rotina, esforço baixo no vai-e-vem.','Tarefa grande: plano aprovado antes de executar.','Mesma tarefa, hábitos novos. Compare o total.'],
+'claude-do-zero-4-3':['O CLAUDE.md que todos os papéis leem primeiro.','Um escreve o plano, o outro só executa o plano.','QA e revisores só leem. Quem corrige é o dev.','Formulário, cálculo ou página pequena e real.','Senha falsa no código. O revisor tem que bloquear.'],
+};
+// Extras fora do fluxo principal (ficam em Materiais): ntfy e GitHub.
+const PASSO_EXTRA = { 'claude-do-zero-3-4':[4], 'claude-do-zero-4-3':[5] };
+
 export const ehClaudeJornada = (jornadaId, missaoId) => jornadaId === 'claude-do-zero' && !!ETAPAS[missaoId];
 
 function telas(j, m, rota) {
@@ -460,7 +498,7 @@ function telas(j, m, rota) {
   const c = m.conteudo || {};
   const CHAT = ['claude-do-zero-1-1', 'claude-do-zero-2-1', 'claude-do-zero-2-2'];
   const SO_CODE = ['claude-do-zero-3-2', 'claude-do-zero-3-3', 'claude-do-zero-3-4', 'claude-do-zero-4-1', 'claude-do-zero-4-3'];
-  let listaPassos = (c.passos || []).map((p, k) => [p, k]);
+  let listaPassos = (c.passos || []).map((p, k) => [p, k]).filter(([, k]) => !(PASSO_EXTRA[m.id] || []).includes(k));
   let avisoRota = '';
   if (m.id === 'claude-do-zero-1-2') {
     listaPassos = rota === 'pc_gratis' ? listaPassos.filter(([, k]) => [2, 3, 4].includes(k))
@@ -482,28 +520,25 @@ function telas(j, m, rota) {
     avisoRota = `<p class="av-dica">${icone('lightbulb')} <b>Na sua rota:</b> tudo abaixo roda no Claude do celular, sem computador.</p>`;
   }
   const passos = listaPassos.map(([p, k]) => `<li class="av-passo"><div>
-      <h3>${esc(g.passos[k] || `Passo ${k + 1}`)}</h3><p class="av-legenda">${md(p.texto)}</p>
+      <h3>${esc(g.passos[k] || `Passo ${k + 1}`)}</h3><p class="av-legenda">${esc((PASSO_TEXTO[m.id] || [])[k] || '')}</p>
       ${p.comando ? `<div class="av-terminal">${esc(p.comando)}</div>${copiar(p.comando, 'o comando')}` : ''}
       ${p.prompt ? `<div class="av-terminal">${esc(p.prompt)}</div>${copiar(p.prompt, 'o pedido')}` : ''}
-      ${p.como_saber ? `<p class="av-legenda"><b>Deu certo quando:</b> ${md(p.como_saber)}</p>` : ''}
     </div></li>`).join('');
   return [
     { rotulo: 'Entender e decidir', titulo: g.t, corpo: `
       ${g.cena}
-      <p class="av-legenda">${g.intro}</p>
-      <h3>Esta etapa: ${esc(m.titulo)}</h3>
-      <p class="av-legenda">No fim, você tem <b>${esc(m.resultado || '')}</b>.</p>
-      <h3>Primeiro, escolha como você vai fazer</h3>
-      <p class="av-legenda">A escolha é pela sua situação de hoje. O limite de cada rota está dito na opção, antes de você começar.</p>
+      <div class="cz-brand">${logo('claude-icon-rounded.svg', 'Claude')}<span><b>No fim:</b> ${esc(m.resultado || '')}</span></div>
+      <p class="av-legenda">${esc(LEGENDA[m.id] || '')}</p>
+      <h3>Como você vai fazer?</h3>
       <div class="av-opcoes" role="group" aria-label="Escolha a sua situação">
-        ${Object.keys(ROTA_NOME).map((r) => `<button type="button" class="av-opcao" data-rota="${r}" aria-pressed="${rota === r}">${logo(ROTA_LOGO[r][0], ROTA_LOGO[r][1])}<span><b>${ROTA_NOME[r]}</b><small>${esc(g.rotas[r])}</small></span><span class="av-selo">${ROTA_SELO[r]}</span></button>`).join('')}
+        ${Object.keys(ROTA_NOME).map((r) => `<button type="button" class="av-opcao" data-rota="${r}" aria-pressed="${rota === r}">${logo(ROTA_LOGO[r][0], ROTA_LOGO[r][1])}<span><b>${ROTA_NOME[r]}</b><small>${esc(ROTA_CURTA[r])}</small></span><span class="av-selo">${ROTA_SELO[r]}</span></button>`).join('')}
       </div>
       <div class="av-fatos" aria-label="Ganho, custo e limite">
         ${fato('Você ganha', g.ganho)}${fato('Quanto custa', g.custo)}${fato('O limite', g.limite)}
       </div>
       <p class="av-dica">${icone('lightbulb')} <b>Dica de dentro:</b> ${g.dica}</p>` },
     { rotulo: 'Executar e conferir', titulo: `Agora é fazer: ${m.titulo}`, corpo: `
-      <p class="av-legenda">Siga os passos na ordem, na rota que você escolheu. Cada comando e pedido tem botão de copiar, e cada passo diz como saber que deu certo.</p>
+      <p class="av-legenda">Na ordem, na sua rota. Copie, cole, confira.</p>
       ${avisoRota}
       ${passos ? `<ol class="av-passos">${passos}</ol>` : ''}
       <div class="av-alerta"><span class="tri">${icone('triangle-alert')}</span><span>${g.erro}</span></div>
@@ -520,6 +555,7 @@ function materiais(j, m) {
       <ul class="av-links">${(LINKS[g.links] || LINKS.prompting).map(([href, t]) => `<li><a href="${href}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>
       ${m.fonte ? `<p class="av-legenda"><b>Fonte desta etapa:</b> ${esc(m.fonte.replace(/;?\s*insight #\d+/i, ''))}</p>` : ''}</section>
     ${copiaveis.length ? `<section class="av-cena"><h2>Para copiar e colar</h2>${copiaveis.map((t) => `<div class="av-terminal">${esc(t)}</div>${copiar(t, 'isto')}`).join('')}</section>` : ''}
+    <section class="av-cena"><h2>Detalhe completo</h2><p class="av-legenda">${esc(LEGENDA[m.id] || '')}</p>${(c.passos || []).map((p, k) => `<p class="av-legenda"><b>${esc(g.passos[k] || `Passo ${k + 1}`)}.</b> ${md(p.texto)}${p.como_saber ? ` <b>Deu certo quando:</b> ${md(p.como_saber)}` : ''}</p>`).join('')}</section>
     <section class="av-cena"><h2>Se travar</h2><p class="av-legenda">${g.erro} Volte à página 1, confira custo e rota, e só avance com o passo anterior conferido.</p></section></div>`;
 }
 
