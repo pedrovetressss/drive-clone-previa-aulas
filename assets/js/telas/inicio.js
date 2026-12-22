@@ -1,0 +1,97 @@
+// Início: os 4 cards grandes das ferramentas ficam no topo para todo mundo
+// (Pedro, 18/12). Abaixo vêm etapa de hoje, temporada e insight, sem atalhos
+// pequenos substituindo os cards. Nada some de rota.
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612220140';
+import * as C from '../conta.js?v=202612220140';
+import * as D from '../dados.js?v=202612220140';
+import * as F from './forbia.js?v=202612220140';
+import { doDia } from './aprenda.js?v=202612220140';
+import { cardTemporadaInicio } from './temporada.js?v=202612220140';
+import { cssDaTela } from '../ui.js?v=202612220140';
+await cssDaTela(import.meta.url);
+
+// Ritmo do quiz (1, 4 ou 8 etapas por semana): a meta é teto de empurrão,
+// nunca trava. O andamento conta as etapas concluídas desde segunda-feira.
+export function ritmoSemana() {
+  const meta = C.E.perfil?.quiz_v3?.ritmo?.missoes_por_semana || null;
+  if (!meta) return null;
+  const hoje = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  hoje.setHours(0, 0, 0, 0);
+  const segunda = new Date(hoje); segunda.setDate(hoje.getDate() - ((hoje.getDay() + 6) % 7));
+  const feitas = Object.entries(C.E.feitosEm || {})
+    .filter(([k, em]) => /^(missao|missao_antiga):/.test(k) && em && new Date(em) >= segunda).length;
+  return { meta, feitas, cumprida: feitas >= meta };
+}
+
+function missaoDoDia(d, nome) {
+  const feitas = C.missoesFeitas();
+  const ritmo = ritmoSemana();
+  // Semana cumprida no ritmo de 1: não empurra outra etapa (adiantar é escolha).
+  if (ritmo?.meta === 1 && ritmo.cumprida) {
+    return `<div class="card seguir-nivel missao-dia semana-cumprida">${img('assets/midia/inicio/etapa-jarvis.webp', null, '')}
+      <span><small class="rotulo">Seu ritmo: 1 etapa por semana</small>
+        <b class="hj-titulo">Semana cumprida ✓</b><small class="hj-jornada">A próxima etapa entra na segunda. Quer adiantar? <a href="${d.href}">Abrir a próxima etapa</a></small>
+        </span></div>`;
+  }
+  const linhaRitmo = !ritmo ? ''
+    : ritmo.meta === 1 ? '<small class="hj-ritmo">Sua etapa desta semana (ritmo: 1 por semana). Feita ela, semana cumprida.</small>'
+    : ritmo.meta === 8 ? `<small class="hj-ritmo">${ritmo.feitas} de 8 etapas desta semana · hoje cabem 2: faça esta e a próxima já aparece.</small>`
+    : `<small class="hj-ritmo">${ritmo.feitas} de ${ritmo.meta} etapas desta semana.</small>`;
+  const selo = d.missao?.precisa_de
+    ? `<small class="hj-selo">${ic('cpu', 'p')} ${esc(d.missao.precisa_de)}${d.missao.alternativa_celular ? ` <span>${esc(d.missao.alternativa_celular.texto)}</span>` : ''}</small>` : '';
+  return `<a class="card seguir-nivel missao-dia" href="${d.href}">${img('assets/midia/inicio/etapa-jarvis.webp', null, '')}
+    <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua etapa de hoje` : 'Sua etapa de hoje'}</small>
+      <b class="hj-titulo">${esc(d.titulo)}</b>
+      <small class="hj-sub">Sua próxima etapa, direto ao ponto.</small></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
+}
+
+function faixaVisitante() {
+  if (!C.visitante()) return '';
+  return `<p class="aviso-quiz faixa-visitante">${ic('info', 'p')}<span>Sem conta, seu progresso pode se perder.</span><a class="btn pequeno" href="#/perfil">Criar conta grátis</a></p>`;
+}
+function linhaRestantes() {
+  if (C.visitante()) return '';
+  const uso = C.E.uso;
+  const rest = uso?.restantes_criacoes ?? (uso ? Math.max(0, (uso.lim_geracoes || 0) - (uso.geracoes || 0)) : null);
+  if (rest === null) return C.pro() ? '' : '<p class="fraco ini-limite">Conta grátis: 3 criações com IA por dia, mais bônus de sequência e da temporada. No Pro, 30 por dia.</p>';
+  const bonus = uso?.bonus ? ` (com +${uso.bonus} de bônus)` : '';
+  return `<p class="fraco ini-limite">${ic('sparkles', 'p')} Hoje restam <b>${rest}</b> ${rest === 1 ? 'criação' : 'criações'} com IA${bonus}.${C.pro() ? '' : ' No Pro são 30 por dia.'}</p>`;
+}
+
+export async function inicio() {
+  const [a, q, dia, jarvis, carrossel, video, temporada] = await Promise.all([
+    D.aprenda(), D.quiz(), F.proximaMissao(), D.jornada('jarvis'), D.jornada('carrosseis'), D.jornada('video-e-motion'),
+    cardTemporadaInicio().catch((erro) => { console.warn('Card da temporada indisponível.', erro); return ''; }),
+  ]);
+  const p = C.E.perfil || {};
+  const ins = doDia(a.cards);
+  const nome = C.visitante() ? '' : primeiroNome(p.nome);
+  const comecou = C.missoesFeitas() > 0 || Boolean(p.onboarding_ok);
+  const cartoes = [
+    { id: 'pagina', titulo: 'Sua página de vendas pronta', texto: 'Descreve seu negócio. A IA monta a página, sem programar.',
+      capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página' },
+    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Carrossel pronto pra postar. Você só aprova.',
+      capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', href: '#/ia/carrossel', cta: 'Montar meus carrosséis' },
+    { id: 'video', titulo: 'Seu vídeo animado pronto', texto: 'Com seu logo, pronto pra postar. Sem editar.', capa: video.capa, href: '#/ia/motion', cta: 'Gerar minha animação' },
+    { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
+      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS' },
+  ];
+  const card = (k, i) => `<a class="ini-b-card k-${k.id}${i ? '' : ' destaque'}" href="${k.href}">
+        ${k.capa ? `<span class="ini-b-capa">${img(k.capa, k.capa640 || null, '')}</span>` : ''}
+        <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
+        <span class="ini-b-pe"><span class="btn acao${i ? ' pequeno' : ''}">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span></a>`;
+  const grade = `<div class="ini-b">${cartoes.map(card).join('')}</div>`;
+  const insight = ins ? `<a class="card hoje-insight discreto" href="#/1-minuto"><span class="hj-ic arte" aria-hidden="true">${img('assets/midia/inicio/insight-salve.webp', null, '')}</span><span><small class="rotulo">${ic('timer', 'p')} Insight · 1 min</small><b>${esc(ins.titulo)}</b><small class="hj-sub">Leitura rápida pra aplicar hoje.</small></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : '';
+  const caminho = `<section class="secao hoje-seguir" aria-label="Seu caminho">
+        ${dia ? missaoDoDia(dia, nome) : ''}
+        ${temporada}
+        ${insight}
+      </section>`;
+  return {
+    titulo: 'Início',
+    html: `${faixaVisitante()}
+      ${!p.onboarding_ok && !C.admin() ? `<p class="aviso-quiz">${ic('info', 'p')}<span>${esc(q.pulou.aviso)}</span><a class="btn pequeno" href="#/quiz">Responder agora</a></p>` : ''}
+      ${grade}${comecou ? `${caminho}${linhaRestantes()}` : `${linhaRestantes()}${caminho}`}
+      ${C.admin() ? '<p class="fraco" style="margin-top:32px">Só o administrador vê: "Casos reais" volta para o Início quando houver caso em <code>data/casos.json</code>.</p>' : ''}`,
+  };
+}
