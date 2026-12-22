@@ -11,7 +11,7 @@ import { fluxoHTML, montarFluxo } from './aula-visual.js?v=202612221445';
 import { ehGrupo2, fluxoGrupo2HTML, montarGrupo2 } from './grupo2.js?v=202612221445';
 import { ehGrupo3, fluxoGrupo3HTML, montarGrupo3 } from './grupo3.js?v=202612221445';
 import { ehGrupo5, fluxoGrupo5HTML, montarGrupo5 } from './grupo5.js?v=202612221445';
-import { ehClaudeJornada, fluxoClaudeHTML, montarClaude } from './claude-jornada.js?v=202612221750';
+import { ehClaudeJornada, fluxoClaudeHTML, montarClaude } from './claude-jornada.js?v=202612221755';
 import { ehGrupo7, faixaGrupo7HTML, fluxoGrupo7HTML, montarGrupo7 } from './grupo7.js?v=202612221445';
 import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612221445';
 

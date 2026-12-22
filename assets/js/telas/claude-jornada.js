@@ -157,6 +157,16 @@ const CSS = `<style>
 .cz-typing i{width:6px;height:6px;border-radius:50%;background:var(--roxo);animation:cz-type 1.2s ease-in-out infinite}
 .cz-typing i:nth-child(2){animation-delay:.15s}.cz-typing i:nth-child(3){animation-delay:.3s}
 @keyframes cz-type{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.cz-file{flex-wrap:wrap}.cz-file b{white-space:nowrap;font-size:.9rem}
+.cz-test{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:11px 14px;font-size:.9rem}
+.cz-test small{display:block;color:var(--mut);font-size:.8rem}
+.cz-timeline{display:grid;gap:0}
+.cz-step{display:flex;gap:12px;align-items:flex-start;padding:11px 2px}
+.cz-step+.cz-step{border-top:1px dashed #cfc7ea}
+.cz-step .dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--lima);display:grid;place-items:center;font-weight:950;font-size:.82rem}
+.cz-step b{display:block}.cz-step small{color:var(--mut);line-height:1.4;display:block}
+.cz-track.empty{background:repeating-linear-gradient(45deg,#efeaff 0 8px,#fff 8px 16px);border:1.5px dashed #b9aef0;display:grid;place-items:center}
+.cz-track.empty span{font-size:.72rem;font-weight:800;color:var(--roxo);letter-spacing:.05em;text-transform:uppercase}
 @media(max-width:480px){.cz-bar-row{grid-template-columns:96px 1fr}.cz-stage{padding:18px 15px}}
 @media(prefers-reduced-motion:reduce){.cz-stage *,.cz-stage *::before{animation:none!important;transition:none!important}}
 </style>`;
@@ -209,7 +219,9 @@ const ETAPAS = {
   cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
     <div class="cz-head cz-in" style="--d:80ms">${logo('claude-icon-rounded.svg', 'Claude Code')}<span><b>meu-projeto/</b><small>o agente trabalha dentro desta pasta, e só nela</small></span></div>
     <div class="cz-bubble ai cz-in" style="--d:220ms"><small>Ele pergunta antes de escrever</small>“Quais são as 3 dúvidas que você mais recebe?” <span class="cz-typing"><i></i><i></i><i></i></span></div>
-    <div class="cz-file cz-in" style="--d:420ms"><span class="ic">${icone('file-text')}</span><span><b>respostas-prontas.md</b><span>1. Prazo de entrega · 2. Pagamento · 3. Troca e garantia — no seu tom, pronto para colar.</span></span><span class="cz-ok">✓ criado na pasta</span></div>
+    <div class="cz-card cz-in" style="--d:420ms"><b class="t" style="font-family:ui-monospace,Menlo,monospace">respostas-prontas.md</b>
+      <p>1. Prazo de entrega · 2. Pagamento · 3. Troca e garantia — cada uma com a resposta curta, no seu tom, pronta para colar.</p>
+      <span class="cz-ok" style="margin-top:10px">✓ criado direto na sua pasta</span></div>
     <p class="cz-note cz-in" style="--d:560ms">Sem copiar e colar do chat: <b>o arquivo nasce onde você trabalha.</b></p></div>`,
   ganho: 'O agente vira mão de obra no seu computador, não só conversa: arquivo entregue onde você trabalha, e as respostas repetidas param de sair da sua cabeça toda vez.',
   custo: 'Claude Code pede <b>plano pago</b> do Claude (Pro: US$ 20/mês, ou US$ 17/mês no anual; no Brasil o checkout mostra em reais). Sem ele, o <b>Antigravity (agy) é grátis</b> com cota semanal e faz o mesmo nesta etapa.',
@@ -344,11 +356,10 @@ const ETAPAS = {
   t: 'Medo de a IA apagar arquivo se resolve com trava, não com torcida.',
   intro: 'O CLAUDE.md é um pedido: ele lê, pesa e pode pular lá pelo passo 40. Um <b>hook</b> é um comando que o próprio Claude Code roda toda vez, fora do modelo, e <b>bloqueia a ação antes de acontecer</b>. Regra de bolso: se quebrar a regra é chato, fica no arquivo; se custa dinheiro, cliente ou dado, vira trava.',
   cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
-    <div class="cz-shield cz-in" style="--d:80ms">${icone('shield')}</div>
-    <div class="cz-bubble me cz-in" style="--d:240ms"><small>Você pede</small>“Crie a pasta temp. Depois apague a pasta temp.”</div>
-    <div class="cz-block cz-in" style="--d:420ms"><span><b>Bloqueado pela trava.</b> Não apague arquivos. Mova para <b>./lixeira</b> e me avise.</span></div>
-    <div class="cz-chips cz-in" style="--d:580ms"><span class="cz-chip ink">PreToolUse</span><span class="cz-chip">rm · del · rmdir</span><span class="cz-chip lima">alternativa: ./lixeira</span></div>
-    <p class="cz-note cz-in" style="--d:700ms">A mensagem de bloqueio já diz o que fazer no lugar — ele muda de estratégia em vez de procurar outro jeito de apagar.</p></div>`,
+    <div class="cz-bubble me cz-in" style="--d:80ms"><small>Você pede</small>“Crie a pasta temp. Depois apague a pasta temp.”</div>
+    <div class="cz-block cz-in" style="--d:260ms"><span><b>Bloqueado pela trava (PreToolUse).</b> Não apague arquivos. Mova para <b>./lixeira</b> e me avise.</span></div>
+    <div class="cz-card cz-in" style="--d:460ms"><b class="t">Claude muda de estratégia</b><p>“Movi para ./lixeira em vez de apagar.”</p><span class="cz-ok" style="margin-top:9px">✓ nada foi perdido</span></div>
+    <div class="cz-chips cz-in" style="--d:600ms"><span class="cz-chip">rm · del · rmdir</span><span class="cz-chip lima">alternativa: ./lixeira</span></div></div>`,
   ganho: 'Você delega sem ficar olhando cada comando: o perigoso está bloqueado por regra executada pela máquina, não pela boa vontade do modelo naquele dia.',
   custo: '<b>R$ 0</b> além da sua rota: hook é configuração do próprio Claude Code. O desta etapa usa Node.js, grátis.',
   limite: 'A trava cobre o que você proibiu; o resto continua livre. E trava não ressuscita arquivo: cópia de segurança continua obrigatória.',
@@ -364,9 +375,11 @@ const ETAPAS = {
   intro: 'O Claude para quando o trabalho <b>parece</b> pronto. Nesta etapa, uma trava no evento <b>Stop</b> roda o verificador do seu projeto antes de ele encerrar: teste falhou, ele recebe o erro e continua trabalhando. Você recebe resultado conferido, não promessa — e ainda pode ser avisado no celular quando ele precisar de você.',
   cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
     <div class="cz-bubble ai cz-in" style="--d:80ms"><small>Claude</small>“Terminei a tarefa.”</div>
-    <div class="cz-block cz-in" style="--d:260ms"><span><b>Verificador rodou antes de ele parar:</b> 2 testes falharam. Ele recebe o erro e continua trabalhando.</span></div>
-    <div class="cz-ring cz-in" style="--d:480ms"><i>✓</i></div>
-    <p class="cz-note cz-in" style="--d:620ms;text-align:center"><b>Agora sim, terminei</b> — com a prova do teste passando na tela, não só a palavra dele.</p></div>`,
+    <p class="cz-note cz-in" style="--d:200ms"><b>A trava do Stop roda o verificador antes de ele parar:</b></p>
+    <div class="cz-test cz-in" style="--d:320ms"><span><b>preço no Pix</b><small>esperado R$ 90, saiu R$ 100</small></span><span class="cz-no">falhou</span></div>
+    <div class="cz-test cz-in" style="--d:440ms"><span><b>botão de WhatsApp</b><small>link sem o número da loja</small></span><span class="cz-no">falhou</span></div>
+    <div class="cz-test cz-in" style="--d:640ms"><span><b>Ele corrige e roda de novo</b><small>preço no Pix ✓ · botão de WhatsApp ✓</small></span><span class="cz-ok">✓ 2 de 2 passaram</span></div>
+    <p class="cz-note cz-in" style="--d:780ms">Agora sim, terminei — <b>com a prova na tela</b>, não só a palavra dele.</p></div>`,
   ganho: 'Fim do “pronto” que quebra na sua mão ou na do cliente: a entrega só fecha com o teste verde mostrado para você.',
   custo: '<b>R$ 0</b> além da sua rota: a checagem usa o teste do seu próprio projeto. O aviso no celular usa o ntfy, grátis.',
   limite: 'Teste fraco aprova entrega fraca. A trava vale o que o seu verificador cobre — é o critério de aceite do SPEC.md que manda no que testar.',
@@ -381,11 +394,10 @@ const ETAPAS = {
   t: 'Uma conversa fazendo tudo se perde. Ajudante focado, não.',
   intro: 'Um <b>subagente</b> é um ajudante com instruções próprias e conversa separada: ele faz a tarefa repetitiva que gera muito texto — revisar, conferir link, resumir pasta — e devolve <b>só o resumo</b> para a sua conversa principal. Só leitura garantida pela ferramenta, e modelo Haiku quando a tarefa é simples.',
   cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
-    <div class="cz-split">
-      <div class="cz-side depois cz-in" style="--d:80ms"><small>Sua conversa principal</small><p>Limpa, só com a decisão. Nada do caminho inteiro para reler.</p><span class="cz-ok">✓ contexto preservado</span></div>
-      <div class="cz-side cz-in" style="--d:260ms"><small>Ajudante · revisor-de-texto</small><p>Leu o post inteiro e apontou 3 problemas, com trecho e versão melhor.</p><span class="cz-chip">só leitura</span> <span class="cz-chip lima">Haiku</span></div>
-    </div>
-    <div class="cz-bubble ai cz-in" style="--d:480ms"><small>Volta para você, só o resumo</small>“1 promessa exagerada, 2 frases confusas. Sugestões prontas.”</div></div>`,
+    <div class="cz-card cz-in" style="--d:80ms"><b class="t">Ajudante revisor-de-texto <span class="cz-chip lima" style="margin-left:4px">só leitura · Haiku</span></b>
+      <p>“<mark style="background:#ffe9e4;border-radius:4px;padding:0 3px">Resultado garantido em 7 dias</mark> para todo mundo que entrar…”</p>
+      <p><b>3 problemas marcados:</b> promessa exagerada, 2 frases confusas — cada um com trecho e versão melhor.</p></div>
+    <div class="cz-bubble ai cz-in" style="--d:420ms"><small>Volta para a conversa principal, só o resumo</small>“1 promessa exagerada, 2 frases confusas. Sugestões prontas.”<br><span class="cz-ok" style="margin-top:8px">✓ sua conversa continua limpa</span></div></div>`,
   ganho: 'Você multiplica mão de obra sem multiplicar bagunça: cada ajudante no seu ofício, conversa principal limpa e limite do plano gasto onde importa.',
   custo: '<b>R$ 0</b> além da sua rota. Ajudante em modelo Haiku gasta bem menos do plano em tarefa simples.',
   limite: 'Ajudante mal briefado devolve resumo bonito de tarefa errada. Tarefa, critério e formato do resumo vão escritos no pedido de criação.',
@@ -402,11 +414,11 @@ const ETAPAS = {
   cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
     <div class="cz-card cz-in" style="--d:80ms"><b class="t">A mesma tarefa, medida no seu /usage</b>
       <div class="cz-bars" style="margin-top:13px">
-        <div class="cz-bar-row"><span>1ª vez · anote</span><span class="cz-track"><i class="full" style="width:100%"></i></span></div>
-        <div class="cz-bar-row"><span>2ª vez · compare</span><span class="cz-track"><i class="less" style="width:100%;--d:450ms"></i></span></div>
+        <div class="cz-bar-row"><span>1ª vez</span><span class="cz-track empty"><span>anote aqui</span></span></div>
+        <div class="cz-bar-row"><span>2ª vez</span><span class="cz-track empty"><span>compare</span></span></div>
       </div>
-      <p>Sem número inventado: a medição é sua, antes e depois. Se a segunda não gastar menos, os hábitos não pegaram.</p></div>
-    <div class="cz-chips cz-in" style="--d:520ms"><span class="cz-chip ink">/clear</span><span class="cz-chip">/model sonnet</span><span class="cz-chip">/effort low</span><span class="cz-chip roxo">plan mode</span></div></div>`,
+      <p>Sem número inventado e sem barra fingindo resultado: você anota o total antes e depois da mesma tarefa. Se a segunda não gastar menos, os hábitos não pegaram.</p></div>
+    <div class="cz-chips cz-in" style="--d:420ms"><span class="cz-chip ink">/clear</span><span class="cz-chip">/model sonnet</span><span class="cz-chip">/effort low</span><span class="cz-chip roxo">plan mode</span></div></div>`,
   ganho: 'Seu plano dura mais e rende mais: a mesma entrega gastando menos limite, medido por você na mesma tarefa.',
   custo: 'Economizar é o ponto: <b>R$ 0</b> de custo novo, só mudando o jeito de pedir.',
   limite: 'Economizar demais em tarefa difícil sai caro em retrabalho. Barato é o modelo certo para a tarefa, não sempre o menor.',
@@ -421,16 +433,14 @@ const ETAPAS = {
   t: 'Time que planeja, testa e revisa entrega o que um só não entrega.',
   intro: 'Cada fase ganha um dono: o <b>Especificador</b> escreve o plano, o <b>Desenvolvedor</b> faz só o que está nele, o <b>QA</b> testa contra os critérios e dois <b>revisores</b> — código e segurança — leem sem alterar nada. Você aprova o plano antes, e o erro é pego por quem revisa, não pelo seu cliente.',
   cena: `<div class="cz-stage"><span class="cz-tag cz-in"><i></i>exemplo encenado · método real</span>
-    <div class="cz-flow">
-      <span class="cz-node cz-in" style="--d:80ms"><b>spec</b><small>plano com critério testável</small></span><span class="cz-arrow">→</span>
-      <span class="cz-node cz-in" style="--d:240ms"><b>dev</b><small>só o que está no plano</small></span><span class="cz-arrow">→</span>
-      <span class="cz-node cz-in" style="--d:400ms"><b>qa</b><small>testa e registra</small></span>
-    </div>
-    <div class="cz-flow">
-      <span class="cz-node rev cz-in" style="--d:540ms"><b>revisor-código</b><small>lê o diff, não altera</small></span>
-      <span class="cz-node rev cz-in" style="--d:660ms"><b>revisor-segurança</b><small>senha no código? bloqueia</small></span>
-    </div>
-    <div class="cz-block cz-in" style="--d:820ms"><span><b>Teste do revisor:</b> senha escrita no código — <b>BLOQUEIA</b>, com arquivo e linha apontados.</span></div></div>`,
+    <div class="cz-card cz-in" style="--d:80ms"><div class="cz-timeline">
+      <div class="cz-step"><span class="dot">1</span><span><b>spec — plano aprovado por você</b><small>critério testável, fora do escopo dito</small></span></div>
+      <div class="cz-step"><span class="dot">2</span><span><b>dev — só o que está no plano</b><small>nada de construir o que ninguém pediu</small></span></div>
+      <div class="cz-step"><span class="dot">3</span><span><b>qa — testa e registra</b><small>cada critério conferido, com evidência</small></span></div>
+    </div></div>
+    <div class="cz-chips cz-in" style="--d:460ms"><span class="cz-chip">revisor-código · lê, não altera</span><span class="cz-chip">revisor-segurança · lê, não altera</span></div>
+    <div class="cz-block cz-in" style="--d:600ms"><span><b>Teste do revisor:</b> senha escrita no código — <b>BLOQUEIA</b>, com arquivo e linha apontados.</span></div>
+    <div class="cz-card cz-in" style="--d:740ms"><b class="t">Entrega</b><p>Página pronta, teste do QA registrado e as duas revisões anexadas.</p><span class="cz-ok" style="margin-top:9px">✓ revisado duas vezes</span></div></div>`,
   ganho: 'Qualidade de equipe na sua máquina: entrega testada e revisada duas vezes, com o plano aprovado por você antes de qualquer código.',
   custo: '<b>R$ 0</b> além da sua rota, mas time gasta mais limite que um agente só. Use onde a entrega vale, não em tudo.',
   limite: 'Time sem plano aprovado multiplica o erro com confiança. A sua aprovação do plano é a trava que não se delega, e o limite de 3 voltas entre dev e QA evita loop.',
