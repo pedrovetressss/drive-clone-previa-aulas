@@ -63,3 +63,6 @@ html[data-tema="claro"] body:not(.lp) .post-abas button[aria-selected="true"] { 
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .post-abas button { color: #d9c6ff; }
 html[data-tema="claro"] body:not(.lp) .post-abas button[aria-selected="true"] { background: var(--drive-violeta); color: #fff; }
 html[data-tema="marca"] body:not(.lp) .post-abas button[aria-selected="true"] { background: var(--drive-violeta); color: #fff; }
+
+/* grupo8: rodape do card com abas, copiar e 2 paginas, integrado ao roxo */
+.insight-pe{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.insight-pe .post-abas{margin-right:auto}

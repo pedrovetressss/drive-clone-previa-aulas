@@ -515,7 +515,7 @@
       },
       {
        "id": "pagina-de-vendas-3-2",
-       "titulo": "Chegue à nota 100",
+       "titulo": "Chegue a 90+ no celular, sem matar a prova",
        "resultado": "a página corrigida até 100 em até 5 rodadas",
        "problema": "entregar página 'mais ou menos'",
        "fonte": "chicote passo 11",
@@ -583,7 +583,7 @@
    "id": "carrosseis",
    "ordem": 3,
    "titulo": "Carrosséis automáticos com IA",
-   "subtitulo": "Monte um time de IA que pesquisa o que bombou, escreve na sua voz e prepara os carrosséis toda manhã: você só aprova.",
+   "subtitulo": "Um carrossel salvável por semana a partir da dor que seu cliente já pergunta: gancho, passo a passo e chamada para o WhatsApp.",
    "capa": "assets/midia/capas/jornadas/conteudo-que-traz-cliente.webp",
    "fonte_principal": "@s4yonnara (#247): last30days-skill, social-media-research-skills, marketingskills, social-media-skills, Whisper, Activepieces, PostSider",
    "negocio": "criativos-carrosseis",
@@ -606,7 +606,7 @@
      "missoes": [
       {
        "id": "carrosseis-1-1",
-       "titulo": "Copie o que já viralizou no seu nicho",
+       "titulo": "Modele a estrutura do que já salvou bem",
        "resultado": "A IA acha os posts mais virais no seu nicho e transforma em carrossel.",
        "problema": "postar sem saber o que o público quer",
        "fonte": "last30days-skill (#247 TREND RESEARCH)",
@@ -727,7 +727,7 @@
     },
     {
      "id": "carrosseis-2",
-     "titulo": "Toda manhã, você só aprova",
+     "titulo": "Arte, rascunho e publicação com seu ok",
      "pro": true,
      "pro_motivo": "Pro: conteúdo toda manhã sem trabalho = horas por semana",
      "missoes": [
@@ -787,7 +787,7 @@
       },
       {
        "id": "carrosseis-2-3",
-       "titulo": "Receba o rascunho pronto toda manhã",
+       "titulo": "Receba o rascunho pronto para aprovar",
        "resultado": "fluxo no Activepieces que entrega as peças do dia",
        "problema": "ter de lembrar e começar do zero todo dia",
        "fonte": "Activepieces (#247 AUTOMATION)",
@@ -2158,7 +2158,7 @@
    "id": "atendimento-whatsapp",
    "ordem": 7,
    "titulo": "Coloque uma IA pra atender seus clientes e marcar reuniões",
-   "subtitulo": "Ela responde no WhatsApp num número secundário, com risco de bloqueio declarado. Para rodar 24h, precisa de servidor.",
+   "subtitulo": "IA na API oficial do WhatsApp respondendo preço, horário e Pix fora do horário, com trava de humano. QR só em número de teste.",
    "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp",
    "fonte_principal": "Matheus Mongarde (@mongarde_), #114: ZapFlow OS, github.com/matheusmongarde/zapflow (README e código lidos em 08/12/2026)",
    "negocio": "atendente-whatsapp",
@@ -2797,8 +2797,8 @@
   {
    "id": "grupo-de-ofertas",
    "ordem": 9,
-   "titulo": "Monte um grupo de ofertas que roda sozinho",
-   "subtitulo": "Um robô no seu computador acha ofertas, troca o link pelo seu e posta com travas e limites para reduzir o risco de bloqueio.",
+   "titulo": "Monte um grupo de ofertas que vende pelo seu link",
+   "subtitulo": "Grupo de quem pediu para entrar, oferta com seu link e envio seu. Comissão só quando compram pelo link — sem promessa de “sem ban”.",
    "capa": "assets/midia/capas/negocios/grupo-de-ofertas.webp",
    "bau_opcoes": [
     "grupo-de-ofertas: Grupo enchendo",
@@ -2808,7 +2808,7 @@
    "ilhas": [
     {
      "id": "grupo-de-ofertas-1",
-     "titulo": "Robô de ofertas",
+     "titulo": "Primeira oferta com seu link",
      "pro": false,
      "pro_motivo": "ilha 1: 100% grátis (Pedro 08/12)",
      "missoes": [
@@ -2883,7 +2883,7 @@
       },
       {
        "id": "grupo-de-ofertas-1-3",
-       "titulo": "Deixe postando sozinho sem tomar ban",
+       "titulo": "Envie você, sem promessa de “sem ban”",
        "resultado": "postagem automática com a trava anti-ban",
        "problema": "número banido",
        "fonte": "pega-oferta v1.2.2",
