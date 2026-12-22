@@ -3,9 +3,9 @@
 // ganho/custo/limite/risco na cara, passos-fonte reais na página 2.
 // Numeros so da fonte da etapa; nada de promessa. Não toca Quiz, ilha 1
 // (jarvis-1-1 aprovada), OmniRoute, card aprovado, oficial nem app-previa.
-import { esc } from '../ui.js?v=202612221300';
-import * as C from '../conta.js?v=202612221300';
-import { rotaDoPerfil } from './aula-visual.js?v=202612221300';
+import { esc } from '../ui.js?v=202612221400';
+import * as C from '../conta.js?v=202612221400';
+import { rotaDoPerfil } from './aula-visual.js?v=202612221400';
 
 const A = '../assets/midia/aula-visual/';
 const icone = (n) => `<img class="g2-icone" src="${A}icones/${n}.svg" alt="" aria-hidden="true">`;
@@ -109,11 +109,10 @@ const CSS = `<style>
 .g3-linha-tempo{display:grid;gap:7px}.g3-trilha{display:flex;gap:4px}.g3-trilha i{height:26px;border-radius:6px;background:#5b3df0;flex:1}.g3-trilha i.corte{background:#e6e2f2;flex:.35}.g3-trilha i.som{background:#c6f542}.g3-trilha i.leg{background:#17102b}
 .g3-split{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3-split span{border:2px solid #17102b;border-radius:14px;padding:12px;min-height:92px;display:grid;place-content:center;text-align:center;font-weight:900;line-height:1.3}.g3-split span:first-child{background:#17102b;color:#fff}.g3-split span:last-child{background:#f2f9e2}
 .g3-onda{display:flex;gap:3px;align-items:center;justify-content:center;height:52px}.g3-onda i{width:5px;border-radius:99px;background:#5b3df0}.g3-onda i:nth-child(odd){height:20px}.g3-onda i:nth-child(even){height:40px}.g3-onda i:nth-child(5){height:52px}
-</style>
 .g5-fileira{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .g5-chip{border:2px solid #17102b;border-radius:99px;padding:8px 14px;font-weight:900;background:#f2f9e2}
 .g5-chip:nth-child(2){background:#fff8d6}.g5-chip:nth-child(3){background:#17102b;color:#c6f542}
-`;
+</style>`;
 
 const MAT = {
   jarvis: [['https://github.com/matheustillimt-tech/jarvis', 'JARVIS — repositório da fonte'], ['https://claude.ai/', 'Claude — conta e plano'], ['https://antigravity.google/', 'Antigravity — agente grátis com cota semanal']],
@@ -213,6 +212,7 @@ export function montarGrupo5(raiz, j, m, sinal) {
   function desenhar() {
     const ts = telas(j, m, rota);
     el.querySelector('[data-av-barra]').style.width = `${(i + 1) / ts.length * 100}%`;
+    el.dataset.pagina = aba === 'passos' ? String(i + 1) : 'aba';
     el.querySelector('.av-barra').setAttribute('aria-valuenow', String(i + 1));
     el.querySelector('[data-av-conta]').textContent = aba === 'passos' ? `Página ${i + 1} de ${ts.length} \u00b7 ${ts[i].rotulo}` : '';
     el.querySelector('[data-av-voltar]').disabled = aba !== 'passos' || i === 0;

@@ -1,15 +1,15 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612221300';
-import * as C from '../conta.js?v=202612221300';
-import * as D from '../dados.js?v=202612221300';
-import * as F from './forbia.js?v=202612221300';
-import { cssDaTela } from '../ui.js?v=202612221300';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612221300';
-import { abasNegocios } from './abas-negocios.js?v=202612221300';
-import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612221300';
-import { textoBiblioteca } from '../busca.js?v=202612221300';
-import { fluxoGrupo4HTML, montarGrupo4 } from './grupo4.js?v=202612221300';
-import { DESTAQUES, fluxoFerramentaHTML, fluxoGuiaHTML, montarFerramenta, montarGuia, seloBiblioteca } from './grupo6.js?v=202612221300';
+import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612221400';
+import * as C from '../conta.js?v=202612221400';
+import * as D from '../dados.js?v=202612221400';
+import * as F from './forbia.js?v=202612221400';
+import { cssDaTela } from '../ui.js?v=202612221400';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612221400';
+import { abasNegocios } from './abas-negocios.js?v=202612221400';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612221400';
+import { textoBiblioteca } from '../busca.js?v=202612221400';
+import { fluxoGrupo4HTML, montarGrupo4 } from './grupo4.js?v=202612221400';
+import { DESTAQUES, fluxoFerramentaHTML, fluxoGuiaHTML, montarFerramenta, montarGuia, seloBiblioteca } from './grupo6.js?v=202612221400';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -23,9 +23,7 @@ export async function projetos() {
     html: `${abasNegocios('projetos')}
       <header class="card largo explicacao"><div class="midia">${img('assets/midia/capas/telas/projetos-prontos.webp', 'assets/midia/capas/telas/projetos-prontos-640.webp', 'Robô Drive montando um sistema pronto', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="subtitulo">${esc(p.linha)}</p></div></header>
-      <div class="grade">${p.itens.map((x) => `<div>${F.card({
-        href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.linha,
-        meta: [x.presente ? F.metaItem('gift', 'Presente do baú') : '', F.metaItem('layout-grid', `${x.categoria} · ${x.nivel}`)], pe: 'Ver', feito: C.feito('projeto', x.slug), salvar: { tipo: 'projeto', ref: x.slug } })}</div>`).join('')}</div>`,
+      ${(() => { const novos = p.itens.filter((x) => ['shapeiro', 'rito', 'carteirada'].includes(x.slug)); const resto = p.itens.filter((x) => !novos.includes(x)); const cartao = (x, novo) => `<div>${F.card({ href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.linha, meta: [novo ? F.metaItem('sparkles', 'Novo · do Mongard (MIT)') : '', x.presente ? F.metaItem('gift', 'Presente do baú') : '', F.metaItem('layout-grid', `${x.categoria} · ${x.nivel}`)], pe: 'Ver', feito: C.feito('projeto', x.slug), salvar: { tipo: 'projeto', ref: x.slug } })}</div>`; return `<section aria-label="Programas novos do Mongard"><h2 style="margin:4px 0 6px">Novos: os programas do Mongard</h2><p class="subtitulo" style="margin-bottom:14px">Shapeiro, Rito e Carteirada entraram agora, abertos em MIT com crédito ao autor.</p><div class="grade">${novos.map((x) => cartao(x, true)).join('')}</div></section><h2 style="margin:26px 0 14px">Todos os projetos</h2><div class="grade">${resto.map((x) => cartao(x, false)).join('')}</div>`; })()}`,
   };
 }
 

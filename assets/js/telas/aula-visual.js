@@ -1,8 +1,8 @@
 // Aula visual (clone de teste, 22/12/2026): 2 páginas por método.
 // Página 1 entende e decide; página 2 executa e confere. Card branco,
 // workflow visual com logo real, legenda humana completa e detalhe executável.
-import { esc, ic } from '../ui.js?v=202612221300';
-import * as C from '../conta.js?v=202612221300';
+import { esc, ic } from '../ui.js?v=202612221400';
+import * as C from '../conta.js?v=202612221400';
 
 const A = '../assets/midia/aula-visual/';
 const logo = (f, alt, cls = '') => `<img class="av-logo ${cls}" src="${A}${f}" alt="${esc(alt)}" loading="lazy">`;
@@ -320,6 +320,7 @@ export function montarFluxo(raiz, tipo, sinal) {
   function desenhar() {
     const ts = telas();
     el.querySelector('[data-av-barra]').style.width = `${(i + 1) / ts.length * 100}%`;
+    el.dataset.pagina = aba === 'passos' ? String(i + 1) : 'aba';
     el.querySelector('.av-barra').setAttribute('aria-valuenow', String(i + 1));
     el.querySelector('[data-av-conta]').textContent = aba === 'passos' ? `Página ${i + 1} de ${ts.length} · ${ts[i].rotulo}` : '';
     el.querySelector('[data-av-voltar]').disabled = aba !== 'passos' || i === 0;
@@ -350,7 +351,7 @@ export function montarFluxo(raiz, tipo, sinal) {
         C.lembrar(`aula-visual-${tipo}-feita`, true);
         corpo.innerHTML = `<article class="av-cena"><h2>Etapa concluída. ${icone('party-popper')}</h2>
           <p class="av-legenda">${tipo === 'omni' ? 'Você montou a cota empilhada e sabe conferir quanto sobrou, sem chute. Daqui para frente, sua ferramenta usa o grátis de todos os provedores sozinha.' : 'Você colocou um agente para trabalhar na sua pasta, na rota da sua situação, e conferiu o resultado antes de usar. Esse é o jeito de trabalhar daqui para frente.'}</p>
-          ${tipo === 'ilha1' ? `<p class="av-dica">${icone('lightbulb')} <a href="#/omniroute">Agora junte a cota grátis de vários provedores e passe de 30 milhões de tokens sem pagar</a>.</p>` : `<p class="av-dica">${icone('lightbulb')} <a href="#/jornada/jarvis/2">Segue para a próxima etapa do JARVIS</a>.</p>`}</article>`;
+          ${tipo === 'ilha1' ? `<p class="av-dica">${icone('lightbulb')} <a href="#/jornada/jarvis/4">Agora junte a cota grátis de vários provedores e passe de 30 milhões de tokens sem pagar</a>.</p>` : `<p class="av-dica">${icone('lightbulb')} <a href="#/jornada/jarvis/5">Segue para a próxima etapa do JARVIS</a>.</p>`}</article>`;
         el.querySelector('[data-av-barra]').style.width = '100%';
         el.querySelector('[data-av-conta]').textContent = `Página ${ts.length} de ${ts.length} · concluída`;
       }

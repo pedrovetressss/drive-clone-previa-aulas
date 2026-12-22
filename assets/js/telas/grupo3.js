@@ -3,9 +3,9 @@
 // custo/limite/risco na cara, passos-fonte reais na página 2.
 // Números só da fonte da etapa ou do dado de Negócios; nada de promessa.
 // Não toca Quiz, ilha 1, OmniRoute, card aprovado, oficial nem app-previa.
-import { esc } from '../ui.js?v=202612221300';
-import * as C from '../conta.js?v=202612221300';
-import { rotaDoPerfil } from './aula-visual.js?v=202612221300';
+import { esc } from '../ui.js?v=202612221400';
+import * as C from '../conta.js?v=202612221400';
+import { rotaDoPerfil } from './aula-visual.js?v=202612221400';
 
 const A = '../assets/midia/aula-visual/';
 const logo = (f, alt) => `<img class="g2-logo" src="${A}${f}" alt="${esc(alt)}" loading="lazy">`;
@@ -302,6 +302,7 @@ export function montarGrupo3(raiz, j, m, sinal) {
   function desenhar() {
     const ts = telas(j, m, rota);
     el.querySelector('[data-av-barra]').style.width = `${(i + 1) / ts.length * 100}%`;
+    el.dataset.pagina = aba === 'passos' ? String(i + 1) : 'aba';
     el.querySelector('.av-barra').setAttribute('aria-valuenow', String(i + 1));
     el.querySelector('[data-av-conta]').textContent = aba === 'passos' ? `Página ${i + 1} de ${ts.length} · ${ts[i].rotulo}` : '';
     el.querySelector('[data-av-voltar]').disabled = aba !== 'passos' || i === 0;

@@ -131,6 +131,46 @@
      "capa": "assets/midia/capas/ilhas/jarvis-1.webp"
     },
     {
+     "id": "jarvis-tokens",
+     "titulo": "30 milhões de tokens de graça",
+     "pro": false,
+     "pro_motivo": "ilha do OmniRoute: grátis, vantagem competitiva agressiva (Pedro 22/12)",
+     "capa": "assets/midia/aula-visual/omniroute-logo.png",
+     "missoes": [
+      {
+       "id": "jarvis-tokens-1",
+       "titulo": "Junte a cota grátis de vários provedores com o OmniRoute",
+       "resultado": "sua ferramenta usa o grátis de todos os provedores e troca sozinha quando um acaba, passando de 30 milhões de tokens por mês sem pagar",
+       "problema": "a cota grátis de um provedor só acaba no meio do trabalho",
+       "precisa_de": "Precisa de computador. No celular, entenda a conta aqui e monte quando estiver no computador.",
+       "fonte": "github.com/cheaper-inference/OmniRoute (projeto oficial); cotas conferidas no garimpo de 22/12/2026",
+       "conteudo": {
+        "passos": [
+         {
+          "texto": "Instale o OmniRoute no seu computador e abra o painel dele.",
+          "como_saber": "O painel abre e mostra a lista de provedores vazia."
+         },
+         {
+          "texto": "Crie a chave grátis em cada provedor e cole em Providers, uma por uma.",
+          "como_saber": "Cada provedor aparece ligado no painel."
+         },
+         {
+          "texto": "Aponte sua ferramenta para o endereço local do OmniRoute, com o modelo em auto.",
+          "como_saber": "A ferramenta responde e o painel mostra qual provedor atendeu."
+         },
+         {
+          "texto": "Confira em Free tiers quanto sobrou hoje e deixe a chave do painel obrigatória.",
+          "como_saber": "Você vê o saldo de cada provedor e ninguém de fora usa sua cota."
+         }
+        ],
+        "como_saber": "Sua ferramenta trabalha sem travar no limite de um provedor só, e você sabe conferir quanto sobrou."
+       },
+       "numero": 4,
+       "ilha": "jarvis-tokens"
+      }
+     ]
+    },
+    {
      "id": "jarvis-2",
      "titulo": "JARVIS no seu dia",
      "pro": false,
@@ -153,7 +193,7 @@
          }
         ]
        },
-       "numero": 4,
+       "numero": 5,
        "ilha": "jarvis-2"
       },
       {
@@ -175,7 +215,7 @@
          }
         ]
        },
-       "numero": 5,
+       "numero": 6,
        "ilha": "jarvis-2"
       }
      ],
@@ -207,7 +247,7 @@
          }
         ]
        },
-       "numero": 6,
+       "numero": 7,
        "ilha": "jarvis-3"
       },
       {
@@ -230,7 +270,7 @@
          }
         ]
        },
-       "numero": 7,
+       "numero": 8,
        "ilha": "jarvis-3"
       },
       {
@@ -253,7 +293,7 @@
          }
         ]
        },
-       "numero": 8,
+       "numero": 9,
        "ilha": "jarvis-3"
       },
       {
@@ -275,7 +315,7 @@
          }
         ]
        },
-       "numero": 9,
+       "numero": 10,
        "ilha": "jarvis-3"
       }
      ],

@@ -2158,3 +2158,10 @@ html[data-tema="marca"]:has(body:not(.lp)), html:not([data-tema]):has(body:not(.
   body:not(.lp) .conteudo { max-width: 1120px; padding: var(--esp-32) var(--esp-40) 104px; }
   body:not(.lp) .cab h1 { font-size: clamp(2rem, 1.6rem + 1vw, 2.5rem); }
 }
+
+/* Correcao 6 pontos (Pedro 22/12): concluir so na pagina 2; sem quebra de cor */
+section.av[data-pagina="1"] + .deu-certo, section.av[data-pagina="aba"] + .deu-certo { display: none; }
+.deu-certo .acoes { align-items: center; }
+html { background: #160a2e; }
+html[data-tema="claro"] { background: #f2f2f5; }
+section.av[data-pagina="2"]:has(+ .deu-certo) [data-av-avancar] { display: none; }

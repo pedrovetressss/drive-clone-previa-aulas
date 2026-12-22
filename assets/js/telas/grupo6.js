@@ -5,9 +5,9 @@
 // dito na cara. Numeros e passos so do dado da fonte (biblioteca.json /
 // guias.json). Nao toca Quiz, ilha 1, OmniRoute, card aprovado, grupos
 // 2-5, oficial nem app-previa.
-import { esc, enderecoSeguro } from '../ui.js?v=202612221300';
-import * as C from '../conta.js?v=202612221300';
-import { rotaDoPerfil } from './aula-visual.js?v=202612221300';
+import { esc, enderecoSeguro } from '../ui.js?v=202612221400';
+import * as C from '../conta.js?v=202612221400';
+import { rotaDoPerfil } from './aula-visual.js?v=202612221400';
 
 const A = '../assets/midia/aula-visual/';
 const icone = (n) => `<img class="g2-icone" src="${A}icones/${n}.svg" alt="" aria-hidden="true">`;
@@ -326,6 +326,7 @@ function montar(raiz, id, telasFn, materiaisFn, fimHTML, sinal) {
   function desenhar() {
     const ts = telasFn(rota);
     el.querySelector('[data-av-barra]').style.width = `${(i + 1) / ts.length * 100}%`;
+    el.dataset.pagina = aba === 'passos' ? String(i + 1) : 'aba';
     el.querySelector('.av-barra').setAttribute('aria-valuenow', String(i + 1));
     el.querySelector('[data-av-conta]').textContent = aba === 'passos' ? `Página ${i + 1} de ${ts.length} \u00b7 ${ts[i].rotulo}` : '';
     el.querySelector('[data-av-voltar]').disabled = aba !== 'passos' || i === 0;
