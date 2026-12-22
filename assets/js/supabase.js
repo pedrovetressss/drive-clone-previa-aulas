@@ -17,7 +17,15 @@ export const sb = {
     signOut: async () => ({ error: null }), updateUser: async () => ({ data: { user }, error: null }),
     resetPasswordForEmail: async () => ({ data: {}, error: null }),
   },
-  from: () => chain,
+  from: (tabela) => {
+    if (tabela !== 'profiles') return chain;
+    const perfil = { plano: 'pro', nivel: 5, nome: 'Prévia' };
+    const c = { select: () => c, eq: () => c, order: () => c,
+      single: async () => ({ data: perfil, error: null }),
+      maybeSingle: async () => ({ data: perfil, error: null }),
+      then: (f) => f({ data: [perfil], error: null }) };
+    return c;
+  },
   rpc: async (nome) => ({ data: nome === 'salvar_quiz_v3' ? { ok: true } : nome === 'conteudo_fechado_v3' ? { permitido: true } : [], error: null }),
   functions: { invoke: async () => ({ data: null, error: null }) },
   channel: () => ({ on: function () { return this; }, subscribe: function () { return this; } }),
