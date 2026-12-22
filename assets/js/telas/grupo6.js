@@ -5,9 +5,9 @@
 // dito na cara. Numeros e passos so do dado da fonte (biblioteca.json /
 // guias.json). Nao toca Quiz, ilha 1, OmniRoute, card aprovado, grupos
 // 2-5, oficial nem app-previa.
-import { esc, enderecoSeguro } from '../ui.js?v=202612221500';
-import * as C from '../conta.js?v=202612221500';
-import { rotaDoPerfil } from './aula-visual.js?v=202612221500';
+import { esc, enderecoSeguro } from '../ui.js?v=202612221620';
+import * as C from '../conta.js?v=202612221620';
+import { rotaDoPerfil } from './aula-visual.js?v=202612221620';
 
 const A = '../assets/midia/aula-visual/';
 const icone = (n) => `<img class="g2-icone" src="${A}icones/${n}.svg" alt="" aria-hidden="true">`;
