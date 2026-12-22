@@ -1,10 +1,10 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612220500';
-import * as D from '../dados.js?v=202612220500';
-import { estrelas, botaoSalvar } from './forbia.js?v=202612220500';
-import { cssDaTela } from '../ui.js?v=202612220500';
-import { abasNegocios } from './abas-negocios.js?v=202612220500';
+import { esc, ic, img, $$ } from '../ui.js?v=202612220545';
+import * as D from '../dados.js?v=202612220545';
+import { estrelas, botaoSalvar } from './forbia.js?v=202612220545';
+import { cssDaTela } from '../ui.js?v=202612220545';
+import { abasNegocios } from './abas-negocios.js?v=202612220545';
 await cssDaTela(import.meta.url);
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
@@ -16,13 +16,15 @@ const cab = (rotulo, n, total) => `<div class="post-cab"><span>${rotulo}</span><
 const canto = (c) => `<div class="post-canto">${estrelas()}${botaoSalvar({ tipo: 'insight', ref: c.id, titulo: c.titulo || c.termo, href: `#/1-minuto?i=${c.id}` })}</div>`;
 export function cardInsight(c, n = 1, total = 1) {
   if (c.visual === 'omniroute') {
-    return `<article class="card insight-post" id="i-${esc(c.id)}">${canto(c)}<div class="post" style="background:#fff;color:#17102b">
+    return `<article class="card insight-post" id="i-${esc(c.id)}">${canto(c)}<div class="post">
       ${cab('Método · vantagem competitiva agressiva', n, total)}
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-size:3rem;font-weight:950;letter-spacing:-.04em">30M</span>
       <img src="../assets/midia/aula-visual/omniroute-logo.png" alt="OmniRoute" style="width:72px;height:72px;object-fit:contain"></div>
-      <h3 class="post-titulo" style="color:#17102b">${esc(c.titulo)}</h3>
-      <p style="color:#5c5570">${esc(c.frase)}</p>
-      <p><a class="btn acao" href="#/omniroute">Abrir o método${ic('arrow-right')}</a></p>
+      <h3 class="post-titulo">${esc(c.titulo)}</h3>
+      <p class="post-frase">${esc(c.frase)}</p>
+    </div>
+    <div class="insight-pe">
+      <a class="btn acao" href="#/omniroute">Abrir o método${ic('arrow-right')}</a>
     </div></article>`;
   }
   if (c.base) {
