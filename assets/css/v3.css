@@ -2165,3 +2165,4 @@ section.av[data-pagina="1"] + .deu-certo, section.av[data-pagina="aba"] + .deu-c
 html { background: #160a2e; }
 html[data-tema="claro"] { background: #f2f2f5; }
 section.av[data-pagina="2"]:has(+ .deu-certo) [data-av-avancar] { display: none; }
+section.av[data-pagina="1"] + .deu-certo + .travei, section.av[data-pagina="aba"] + .deu-certo + .travei { display: none; }
