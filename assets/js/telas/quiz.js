@@ -1,10 +1,10 @@
 // As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
 // e a linha "Isso muda". O resultado sai dos dados (níveis, jornadas, projetos, guias, negócios, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612220140';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612220140';
-import * as C from '../conta.js?v=202612220140';
-import * as D from '../dados.js?v=202612220140';
-import { cssDaTela } from '../ui.js?v=202612220140';
+import { MARCA, marcaHTML } from '../marca.js?v=202612220500';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612220500';
+import * as C from '../conta.js?v=202612220500';
+import * as D from '../dados.js?v=202612220500';
+import { cssDaTela } from '../ui.js?v=202612220500';
 await cssDaTela(import.meta.url);
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
@@ -45,9 +45,9 @@ export async function plano(r) {
     // a indicação igual ao primeiro passo não aparece duas vezes no resultado
     indicacao: indicacao && passo && indicacao.href === passo.href ? null : indicacao,
     ritmo: o5?.ritmo || null,
-    rota: r.p6 === 'celular' ? { id: 'celular', texto: 'Sua ferramenta: Muse ou Gemini app, por voz no celular. Ele não controla computador, e isso fica dito antes.' }
-      : r.p6 === 'pc' && r.p7 === 'investir' ? { id: 'pc_investindo', texto: 'Sua ferramenta: Claude Code no computador, plano pago da Anthropic. Informação, não venda.' }
-      : r.p6 === 'pc' ? { id: 'pc_gratis', texto: 'Sua ferramenta: Antigravity no computador, de graça com a sua conta Google.' } : null,
+    rota: r.p6 === 'celular' ? { id: 'celular', texto: 'Sua ferramenta é o Gemini app no celular: você conversa por voz e sai com o texto pronto para usar. O limite, dito antes: ele não mexe nos arquivos de um computador.' }
+      : r.p6 === 'pc' && r.p7 === 'investir' ? { id: 'pc_investindo', texto: 'Sua ferramenta é o Claude Code no computador, com o plano pago da Anthropic. A Drive não vende a ferramenta, só te mostra o caminho — e a rota grátis continua aberta se você quiser trocar.' }
+      : r.p6 === 'pc' ? { id: 'pc_gratis', texto: 'Sua ferramenta é o Antigravity no computador: um agente que trabalha nos seus arquivos, de graça, com a sua conta Google. O plano grátis tem teto semanal, e a etapa te mostra como conferir.' } : null,
     respostaP4: o4?.texto || null,
     objetivo: o2?.texto || null,
   };
