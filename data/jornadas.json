@@ -21,10 +21,10 @@
      "missoes": [
       {
        "id": "jarvis-1-1",
-       "titulo": "Converse por voz com o seu JARVIS",
-       "resultado": "Você fala no microfone e ele responde em voz, lendo sua pasta.",
-       "problema": "Assistente que só funciona digitando — e voz de IA cobrada por minuto.",
-       "fonte": "Guia do projeto matheustillimt-tech/jarvis; doc oficial Gemini Live e Antigravity.",
+       "titulo": "Fale com seu JARVIS e ele responde com a sua pasta",
+       "resultado": "Você aperta o espaço, pergunta falando e ouve a resposta com o conteúdo real dos seus arquivos — no Windows ou no Mac, com ouvido local e cérebro nomeado.",
+       "problema": "Assistente que só funciona digitando vira mais uma aba aberta. E voz cobrada por minuto faz você pensar duas vezes antes de perguntar.",
+       "fonte": "Guia do projeto matheustillimt-tech/jarvis; método de voz da comunidade em thaynabarreiro/jarvis-second-brain (faster-whisper offline + edge-tts + search_notes), incorporado nos passos, não só linkado. Invocação sem tela: agy -p/--print-timeout e claude -p conforme docs dos CLIs; timeout de 120s e erro falado são regra desta etapa. Preços conferidos em 23/12/2026 em antigravity.google/pricing e claude.com/pricing. Instalação e voz não foram executadas aqui em Windows nem Mac reais: a prova é o passo do seu sistema. Comunidade (GitHub): jarvis-second-brain README — https://github.com/thaynabarreiro/jarvis-second-brain/blob/HEAD/README.md",
        "conteudo": {
         "passos": [
          {
@@ -184,10 +184,10 @@
       },
       {
        "id": "jarvis-tokens-2",
-       "titulo": "Confira a conta e tire o dado sensível da rota grátis",
-       "resultado": "Você sabe quanto sobrou de cada provedor e o que nunca pode passar pelo grátis.",
-       "problema": "Número bonito sem conta vira promessa vazia — e plano grátis paga com dado.",
-       "fonte": "Garimpo Drive AI de 22/12/2026 com cotas das docs oficiais de cada provedor.",
+       "titulo": "Some sua cota grátis provedor por provedor — e proteja o dado que vale dinheiro",
+       "resultado": "Você sabe, em número, quanto de cota grátis você realmente tem hoje, o que nunca passa pela rota grátis e quanto custa a reserva paga quando o grátis falha.",
+       "problema": "Número bonito de marketing não paga tarefa: cota de provedor que você não conectou é zero para você, e dado de cliente rodando em plano grátis pode ser usado para melhorar produto alheio.",
+       "fonte": "Cotas e preços conferidos em 23/12/2026 nas páginas oficiais de Groq (limites por modelo e por organização, lidos na página oficial nesta data), Cloudflare, OpenRouter e Gemini; instalação/pré-requisito do OmniRoute no guia oficial do projeto; método de empilhar pelo teto que amarra da comunidade (continuumcode.ai, 30/11/2026), com o número vencido do Groq reconciliado contra o oficial. Catálogo OmniRoute auditado pelo projeto em 23/11/2026. Comunidade (web/comunidade): Free LLM API (2026): 6 options with their real daily limits — https://continuumcode.ai/guides/free-llm-api/",
        "conteudo": {
         "passos": [
          {
@@ -262,10 +262,10 @@
       },
       {
        "id": "jarvis-3-3",
-       "titulo": "Salve qualquer página no cofre com 1 clique",
-       "resultado": "Artigo e página entram limpos no cofre, sem anúncio e sem menu.",
-       "problema": "Conteúdo bom salvo em 10 lugares: favorito, print, aba aberta, conversa consigo mesmo.",
-       "fonte": "kepano/clipper-templates e Web Clipper oficial.",
+       "titulo": "Salve 3 páginas do seu nicho e saia com uma ação para vender",
+       "resultado": "Página de concorrente entra já estruturada no cofre — preço, promessa e prazo extraídos na captura — e você termina com uma ação comercial nomeada, não com favorito esquecido.",
+       "problema": "Conteúdo bom salvo em 10 lugares: favorito, print, aba aberta, conversa consigo mesmo. Quando precisa decidir preço ou oferta, você procura em tudo e não acha nada.",
+       "fonte": "Páginas oficiais do Obsidian Web Clipper e do Interpreter e templates de kepano/clipper-templates, conferidos em 23/12/2026; método de extrair na captura da comunidade (uoink.app, 24/10/2026), incorporado nos passos. Exemplo comercial preenchido nesta etapa. Comunidade (web/comunidade): Obsidian Web Clipper vs Uoink for Research — https://uoink.app/compare/obsidian-web-clipper",
        "conteudo": {
         "passos": [
          {
@@ -309,10 +309,10 @@
       },
       {
        "id": "jarvis-3-5",
-       "titulo": "Feche a semana com a revisão do cofre",
-       "resultado": "Resumo da semana a partir das suas notas: o que avançou, o que travou, o que decide segunda.",
-       "problema": "Semana que termina sem você saber onde o tempo foi.",
-       "fonte": "Derivado do cofre modelo + skills oficiais do Obsidian.",
+       "titulo": "Feche a semana com 3 decisões que mexem em venda e entrega",
+       "resultado": "A revisão da semana sai das suas notas reais: o que avançou, o que travou, quanto custou travar e as 3 decisões de segunda ligadas a dinheiro.",
+       "problema": "Semana que termina sem você saber onde o tempo foi. Segunda começa no improviso, a pendência velha continua velha e o cliente que travou continua esperando.",
+       "fonte": "Skills oficiais do Obsidian (obsidianmd/obsidian-skills) conferidas em 23/12/2026; método de revisão da comunidade (yaranga.net: 30–45 min, extração citada, humano decide, compromisso vencido sinalizado) incorporado nos passos. Semana preenchida construída nesta etapa — o valor depende do registro real da sua semana. Comunidade (web/comunidade): AI Weekly Review: 8 Steps From Notes to Action — https://yaranga.net/articles/ai-weekly-review-8-steps-from-notes-to-action/",
        "conteudo": {
         "passos": [
          {
@@ -459,9 +459,9 @@
       {
        "id": "pagina-de-vendas-1-2",
        "titulo": "Diga o que você vende numa frase",
-       "resultado": "Frase do topo aprovada nos 5 testes.",
-       "problema": "Visitante que não entende a oferta em 5 segundos vai embora — e não volta.",
-       "fonte": "Chicote, passo da frase do topo.",
+       "resultado": "Frase do topo aplicada na página e aprovada por gente de fora do nicho em 5 segundos.",
+       "problema": "Visitante que não entende a oferta na primeira tela fecha a aba. Você pagou o clique ou gastou o post e perdeu a pessoa antes de ela ver prova, preço ou botão.",
+       "fonte": "Chicote (passo da frase do topo) + método da comunidade: headline = resultado+quem+específico+formato, teste de 5 segundos com 3 perguntas e teste das 2 primeiras palavras (jadejanosi.com/sales-page-headlines) + teste de 5 segundos, método de primeira impressão descrito pelo Nielsen Norman Group. Comunidade (web/comunidade): Sales Page Headlines: 20 Rewrites That Sell — https://jadejanosi.com/sales-page-headlines/",
        "conteudo": {
         "passos": [
          {
@@ -609,9 +609,9 @@
       {
        "id": "pagina-de-vendas-3-2",
        "titulo": "Corrija até 90+ no celular, sem matar a prova",
-       "resultado": "Página corrigida rodada a rodada, com evidência em cada ponto.",
-       "problema": "Entregar página 'mais ou menos' e perder venda em silêncio.",
-       "fonte": "Chicote, passo da correção.",
+       "resultado": "Página com nota mobile 90 ou mais no Lighthouse, em 2 rodadas seguidas, com toda a prova da ficha ainda na página.",
+       "problema": "Página lenta ou quebrada no celular perde a venda em silêncio: a pessoa clica no anúncio, espera a tela montar, desiste e você só vê o dinheiro do clique indo embora.",
+       "fonte": "Google (PageSpeed Insights/Lighthouse): faixa 90–100 considerada boa; Chicote para a rubrica com evidência; método da comunidade para a ordem de correção — hero WebP com width/height, defer, lazy só abaixo da dobra e nunca no LCP, fonte com swap (atifsaleem.com/blog/web-performance-tips-faster-websites; o ganho de pontos citado lá é do autor, não garantia). Conferido em 23/12/2026. Comunidade (web/comunidade): 10 Web Performance Tips for Faster Websites in 2026 — https://atifsaleem.com/blog/web-performance-tips-faster-websites",
        "conteudo": {
         "passos": [
          {
@@ -678,9 +678,9 @@
       {
        "id": "pagina-de-vendas-4-2",
        "titulo": "Meça clique e conversa, não opinião",
-       "resultado": "Contagem simples: quantos abriram, quantos chamaram, quantos fecharam.",
-       "problema": "Mudar a página no achismo, sem saber onde o cliente desiste.",
-       "fonte": "Prática de funil visita→clique→conversa; analytics oficial do Google.",
+       "resultado": "Contagem instalada e testada no Umami: visitas, cliques no botão, conversas e fechamentos da semana, separados por origem de cada visita.",
+       "problema": "Mudar a página no achismo: você troca frase, cor e preço sem saber se o cliente desiste na visita, no botão ou na conversa — e cada mudança pode piorar o que já funcionava.",
+       "fonte": "Método da comunidade: Umami Cloud Hobby grátis (100 mil eventos/mês) com UTM em todo link compartilhado e clique no WhatsApp como evento, testado com utm_source=test (dev.to/siteory/how-to-find-out-where-your-saas-signups-come-from-a-7-step-beginner-guide-to-simple-analytics-4dkp) + documentação e preços oficiais do Umami, conferidos em 23/12/2026. Comunidade (DEV Community): How to Find Out Where Your SaaS Signups Come From: Simple Analytics — https://dev.to/siteory/how-to-find-out-where-your-saas-signups-come-from-a-7-step-beginner-guide-to-simple-analytics-4dkp",
        "conteudo": {
         "passos": [
          {
@@ -698,9 +698,9 @@
       {
        "id": "pagina-de-vendas-4-3",
        "titulo": "Teste uma frase nova contra a atual",
-       "resultado": "Duas versões da frase do topo, decisão pelo clique, não pelo gosto.",
-       "problema": "Página congelada para sempre no primeiro chute.",
-       "fonte": "Chicote (frase) + medição da etapa anterior.",
+       "resultado": "Duas frases disputando o mesmo tráfego, com o tamanho de amostra calculado antes, e decisão pelo clique no botão — incluindo declarar inconclusivo quando o tráfego não alcança a conta.",
+       "problema": "Página congelada para sempre no primeiro chute — ou pior: frase trocada toda semana no gosto, sem saber se a nova clica mais ou menos que a antiga.",
+       "fonte": "Chicote (frase) + medição Umami da etapa anterior + conta honesta de amostra da comunidade: baseline de 5% detectar +10% relativo pede cerca de 31 mil visitantes por variante, tráfego pequeno só detecta efeito grande e declarar inconclusivo é o resultado certo (helpfulanalytics.com/blog/ab-test-sample-size). Amostra do exemplo calculada com significância de 5% e poder de 80%. Comunidade (web/comunidade): How Many Visitors Does an A/B Test Need? Sample Size, Explained — https://helpfulanalytics.com/blog/ab-test-sample-size",
        "conteudo": {
         "passos": [
          {
@@ -797,9 +797,9 @@
       {
        "id": "carrosseis-1-2",
        "titulo": "Ache os posts que bombaram dos concorrentes",
-       "resultado": "Posts fora da curva dos concorrentes e o que os comentários pedem, nas palavras do público.",
-       "problema": "Copiar formato sem saber se funcionou — e falar com palavras que o cliente não usa.",
-       "fonte": "social-media-research-skills, do material Drive AI.",
+       "resultado": "Tabela dos posts fora da curva de 3 concorrentes e as perguntas dos comentários, nas palavras do público, com o gasto de créditos anotado.",
+       "problema": "Copiar formato sem saber se funcionou — e escrever com palavras que o cliente não usa. Você produz a semana inteira no escuro enquanto o concorrente já testou o que o público salva e comenta.",
+       "fonte": "Skills oficiais da ScrapeCreators (outlier-post-finder e comment-mining); créditos e preço da página oficial da ScrapeCreators, conferidos em 23/12/2026; régua da comunidade: outlier é post de pelo menos 3× a mediana do próprio concorrente, coletando os últimos 30 posts de 3 a 5 concorrentes do mesmo tamanho (benchmarksocials.com/blog/instagram-competitor-analysis-template). Salvamentos e compartilhamentos nem sempre são públicos: usa-se o que a plataforma mostra, aqui comentários. Comunidade (web/comunidade): Instagram Competitor Analysis: Free Template + Guide — https://benchmarksocials.com/blog/instagram-competitor-analysis-template",
        "conteudo": {
         "passos": [
          {
@@ -883,9 +883,9 @@
       {
        "id": "carrosseis-2-1",
        "titulo": "Gere as artes do carrossel",
-       "resultado": "Lâminas prontas em imagem, com sua logo e cores.",
-       "problema": "Horas no Canva por carrossel — ou carrossel que nunca sai.",
-       "fonte": "Gerador de carrossel da DRIVE AI.",
+       "resultado": "PNGs do carrossel baixados na ordem, com sua marca, cores e texto conferido lâmina a lâmina no celular.",
+       "problema": "Horas no Canva por carrossel — ou o carrossel escrito da etapa anterior nunca virando arte e a semana passando sem post.",
+       "fonte": "Gerador de carrossel do app DRIVE AI, conferido no app em 23/12/2026: campos, limite de 1.200 caracteres do briefing, slides 3–8 mais capa e final, edição sem nova geração e cota por plano. Régua da comunidade: capa de 6 a 10 palavras e slide 2 como segundo gancho, de análise de 7.394 carrosséis da biblioteca deles (topcarousels.com/blog/how-to-make-a-viral-instagram-carousel) — dado da biblioteca, não regra da Meta. Comunidade (web/comunidade (dados 7.394 carrosséis)): How to Make a Viral Instagram Carousel: A 7-Step Process — https://topcarousels.com/blog/how-to-make-a-viral-instagram-carousel",
        "conteudo": {
         "passos": [
          {
@@ -906,9 +906,9 @@
       {
        "id": "carrosseis-modelo-fixo",
        "titulo": "Trave um modelo visual que se repete toda semana",
-       "resultado": "Modelo fixo de capa, miolo e chamada: só o texto muda.",
-       "problema": "Cada carrossel com uma cara: público não reconhece você no feed.",
-       "fonte": "Derivado do gerador DRIVE AI + plano semanal.",
+       "resultado": "Ficha do modelo salva, nascida de um post fora da curva de pelo menos 3× a mediana, e reutilizada em 3 temas sob a mesma régua, com cada carrossel montado em até 10 minutos só trocando texto e foto da capa.",
+       "problema": "Cada carrossel com uma cara: o público rola o feed e não reconhece você, e você redesenha do zero toda semana gastando o tempo que era para escrever.",
+       "fonte": "Gerador de carrossel do app DRIVE AI conferido em 23/12/2026 (o que ele lembra e o que não salva) + método da comunidade: modelo fixo é esqueleto de outlier provado — manter padrão da capa, layout, número de lâminas e fechamento, trocar assunto, opinião e exemplos (topcarousels.com/blog/how-to-remix-a-viral-carousel; o caso citado lá é de um autor, não promessa de resultado). Copiar assunto ou texto do outro é plágio e não transfere. Comunidade (web/comunidade): How I Turned Someone Else's Viral Carousel Into My Own — https://topcarousels.com/blog/how-to-remix-a-viral-carousel",
        "conteudo": {
         "passos": [
          {
@@ -953,9 +953,9 @@
       {
        "id": "carrosseis-2-4",
        "titulo": "Publique com 1 toque de aprovação",
-       "resultado": "Post agendado que só vai ao ar depois do seu ok.",
-       "problema": "Publicar errado no automático — ou esquecer de publicar o certo.",
-       "fonte": "PostSider, do material Drive AI.",
+       "resultado": "Carrossel aprovado por você e agendado para sair no horário — pelo caminho grátis da Meta ou, se você quer o agente preparando a fila, pelo PostSider rodando onde você decidiu pagar.",
+       "problema": "Publicar errado no automático — ou esquecer de publicar o certo. Automação sem freio posta o rascunho com erro; sem automação nenhuma, a semana falha no dia que você está atendendo cliente.",
+       "fonte": "Meta (agendamento no app/Business Suite e API de publicação do Instagram: conta profissional, JPEG, carrossel 2–10), PostSider (repositório e guia de instalação), Docker (licença) e DigitalOcean (preço do Droplet), conferidos em 23/12/2026; método da comunidade: Meta Business Suite agenda grátis e nativo como padrão, e agendar perde recurso interativo do app — postar ao vivo só quando precisa de interação (myup.ai/blog/instagram-post-scheduler-free). Comunidade (web/comunidade): Free Instagram post scheduler: Content & planning guide — https://myup.ai/blog/instagram-post-scheduler-free",
        "conteudo": {
         "passos": [
          {
@@ -1012,9 +1012,9 @@
       {
        "id": "carrosseis-3-2",
        "titulo": "Transforme comentário em próximo carrossel",
-       "resultado": "Perguntas e objeções dos comentários viram pauta com as palavras do público.",
-       "problema": "Ficar sem ideia enquanto o público pergunta a pauta nos comentários.",
-       "fonte": "Derivado da mineração de comentários (etapa carrosseis-1-2).",
+       "resultado": "Perguntas e objeções dos seus comentários agrupadas com contagem, e o próximo carrossel escrito respondendo à maior delas.",
+       "problema": "Ficar sem ideia enquanto o público pergunta a pauta nos comentários — e responder só no comentário, onde quase ninguém mais lê, em vez de virar post que salva e circula.",
+       "fonte": "Skill comment-mining da ScrapeCreators (a mesma da etapa dos concorrentes) + escrita na sua voz da jornada; créditos e preço conferidos em 23/12/2026; método da comunidade: coletar comentários de 10 a 20 posts, agrupar pergunta/objeção/pedido com contagem, objeção repetida é preocupação de quem calou, gancho nas palavras do público e sem expor nome/foto de comentarista (creator-ai-lab.pages.dev/guides/comments). Comunidade (web/comunidade): Turn Comments Into Content: Let AI Mine Your Audience's Questions — https://creator-ai-lab.pages.dev/guides/comments",
        "conteudo": {
         "passos": [
          {
@@ -1129,10 +1129,10 @@
       },
       {
        "id": "openbot-1-2",
-       "titulo": "Rode sua equipe sem pagar nada",
-       "resultado": "Bots rodando em modelo grátis, com reserva automática se um falhar.",
-       "problema": "Achar que equipe de IA exige assinatura cara.",
-       "fonte": "Material Drive AI sobre modelos grátis do OpenCode no OpenBot.",
+       "titulo": "Equipe rodando de graça — e provada numa tarefa de verdade",
+       "resultado": "Dois bots em modelo grátis, com reserva automática de verdade, e o bot Conteúdo aprovado numa entrega real com critério escrito — responder não basta. Etapa montada para uso pessoal; para o negócio, a licença entra na conta abaixo.",
+       "problema": "Achar que equipe de IA exige assinatura cara trava o começo. E bot que só responde 'oi' não prova nada: na primeira tarefa de verdade, ele entrega texto genérico e você refaz na mão.",
+       "fonte": "Doc oficial do OpenCode, OpenRouter e página de preços do OpenBot conferidos em 23/12/2026 (licença Starter €10/mês, Team €25/mês + €15 por membro extra, -20% no anual, sem VAT); método de reserva openrouter/free e classificação por complexidade da comunidade (bytesagain.com), incorporado nos passos. Tarefa, critério e exemplo construídos nesta etapa. Comunidade (web/comunidade (skill)): Model Router — AI Agent Skill — https://bytesagain.com/skill/openclaw-model-router",
        "conteudo": {
         "passos": [
          {
@@ -1265,10 +1265,10 @@
       },
       {
        "id": "openbot-2-4",
-       "titulo": "Dê memória organizada aos bots",
-       "resultado": "Regras, fatos e dados do time cada um no seu lugar.",
-       "problema": "Bot que esquece o contexto e você reexplicando tudo.",
-       "fonte": "Material Drive AI sobre memória em camadas no OpenBot.",
+       "titulo": "Um bot cadastra o cliente, o outro responde com a ficha dele",
+       "resultado": "Bots Comercial e Conteúdo criados por você, regra, fato e dado do time cada um no seu lugar, com permissão separada por bot e aprovação humana antes de qualquer envio — provado com cliente de exemplo entrando na tabela e o outro bot lendo a linha.",
+       "problema": "Bot que esquece o contexto faz você reexplicar tudo a cada conversa. E dois bots escrevendo na mesma planilha solta apagam o trabalho um do outro.",
+       "fonte": "Página oficial do OpenBot conferida em 23/12/2026, com licença datada; método de permissão por bot, leitura focada e aprovação antes de enviar da comunidade (criptogus/agentic-crm), incorporado nos passos como referência, sem instalar o projeto. Cliente de exemplo e provas construídos nesta etapa. Comunidade (GitHub): criptogus/agentic-crm — https://github.com/criptogus/agentic-crm.git",
        "conteudo": {
         "passos": [
          {
@@ -1347,10 +1347,10 @@
       },
       {
        "id": "openbot-3-2",
-       "titulo": "Monte bots por área da sua empresa",
-       "resultado": "Estrategista, comercial, tráfego e suporte em pastas por projeto, com orquestrador.",
-       "problema": "Um bot só para tudo, que faz tudo mal.",
-       "fonte": "Material Drive AI de equipe por área no OpenBot.",
+       "titulo": "Um pedido só, sua equipe por área entrega junto",
+       "resultado": "Bots por área com descrição de uma frase e rota escrita: um pedido real atravessa Comercial e Conteúdo por regra fixa, com teto de idas-e-voltas, e volta como entrega juntada conferida por você.",
+       "problema": "Um bot só para tudo faz tudo mal: escreve post, responde cliente e analisa número com a mesma cabeça genérica. E criar 7 bots de uma vez sem testar nenhum vira organograma bonito que não entrega.",
+       "fonte": "Páginas oficiais do OpenBot e do OpenCode conferidas em 23/12/2026, com licença datada; método de rota determinística, teto de idas-e-voltas e custo de delegação da comunidade (heyuan110, 02/04/2026), incorporado nos passos. Pedido-teste e conferência construídos nesta etapa. Comunidade (GitHub): OpenClaw Multi-Agent Setup: Stop Letting LLMs Orchestrate — https://github.com/heyuan110/heyuan110.github.io/blob/HEAD/content/posts/ai/2026-04-02-openclaw-multi-agent-setup-guide/index.md",
        "conteudo": {
         "passos": [
          {
@@ -1372,10 +1372,10 @@
       },
       {
        "id": "openbot-3-3",
-       "titulo": "Deixe a equipe ligada 24h",
-       "resultado": "OpenBot em servidor próprio, usado pelo celular, trabalhando com seu PC desligado.",
-       "problema": "Equipe que para quando você fecha o notebook.",
-       "fonte": "Material Drive AI de OpenBot em servidor sempre ligado.",
+       "titulo": "Equipe ligada 24h, com o custo do mês fechado antes",
+       "resultado": "OpenBot em servidor próprio, acessado pelo celular, com a rotina executando de PC desligado — e a conta do mês somada antes de contratar.",
+       "problema": "Equipe que para quando você fecha o notebook não é automática: a rotina das 9h de domingo simplesmente não roda, e você descobre na segunda.",
+       "fonte": "Preços conferidos em 23/12/2026: Contabo Cloud VPS 4 (€6,40/mês mensal + instalação, €5,76/mês em 24 meses, sem VAT na Europa, disponibilidade/total a confirmar no configurador), DigitalOcean e OpenBot (licença e servidor hospedado). Método de canal Telegram/número dedicado da comunidade (abhs.in), incorporado nos passos; preço antigo de Hetzner do guia não usado como oferta atual. Configuração mínima é recomendação desta etapa, não requisito oficial do OpenBot. Comunidade (web/comunidade): How to Run Your Own Private AI on WhatsApp for $5 a Month: OpenClaw VPS Setup — https://abhs.in/blog/how-to-set-up-openclaw-vps-2026",
        "conteudo": {
         "passos": [
          {
@@ -1398,10 +1398,10 @@
       },
       {
        "id": "openbot-3-4",
-       "titulo": "Gaste pouco com o modelo certo",
-       "resultado": "Cada bot no modelo e esforço certos, com troca automática quando o limite acaba.",
-       "problema": "Plano estourando na metade da semana — ou pagando modelo caro para tarefa burra.",
-       "fonte": "Material Drive AI de custo por modelo no OpenBot.",
+       "titulo": "Modelo grátis no repetitivo, pago só onde erro custa caro",
+       "resultado": "Cada bot no modelo e esforço certos, com tabela bot × custo e cascata de reserva — conferido hoje, sem esperar a semana acabar.",
+       "problema": "Plano estourando na metade da semana — ou pagando modelo caro para tarefa burra, enquanto o bot que fala com cliente roda no modelo fraco e erra preço.",
+       "fonte": "Preços conferidos em 23/12/2026 em opencode.ai, claude.com/pricing e openbot.run/pricing, com assinatura tratada como única e compartilhada pela equipe; classificação por tipo de tarefa da comunidade (crewclaw.com), incorporada nos passos. Tabela e limiar construídos nesta etapa. Comunidade (web/comunidade): Best Cheap API Models for OpenClaw Agents (2026) — https://crewclaw.com/blog/best-cheap-api-models-openclaw-2026",
        "conteudo": {
         "passos": [
          {
@@ -1807,9 +1807,9 @@
       {
        "id": "video-e-motion-filme-higgsfield",
        "titulo": "Gere cena de filme com luz nomeada no Higgsfield",
-       "resultado": "Cena curta gerada com estilo de iluminação nomeado, comparada lado a lado antes de gastar mais crédito.",
-       "problema": "Vídeo de IA genérico: luz chapada, cara de filtro, ninguém acredita. O problema raramente é o modelo; é você não nomear a luz.",
-       "fonte": "Material do Pedro: metodos/perfil-e-conteudo.md post @rourke (34 estilos de iluminação no Higgsfield); WORKFLOWS.md coleção Referências visuais.",
+       "resultado": "Uma imagem hero aprovada, ângulos derivados dela e takes de vídeo baratos em 720p com modelo, resolução e crédito anotados por take — o take caro só entra no hero shot aprovado.",
+       "problema": "Vídeo de IA genérico: luz chapada, cara de filtro, ninguém acredita que o produto é real. E o método que circula promete 34 estilos de iluminação, mas os prompts exatos do autor são entregues por comentário e não estão aqui — quem promete os 34 sem ter os 34 está vendendo o que não tem.",
+       "fonte": "Preços e créditos: páginas oficiais do Higgsfield conferidas em 23/12/2026 (Starter US$ 19/270, Plus US$ 59/1.200, Ultra US$ 129/3.000; vídeo 5s ≈10 créditos em 720p na referência genérica). Método hero → ângulos → vídeo barato e custos por modelo (Kling 10, Seedance 35 em 720p/80 em 1080p, total 51 ≈ US$ 2,51, limite diário em 5 jobs): caso medido da comunidade em dez/2026 (YouTube, link nos materiais) — conta do autor, crédito muda por modelo e data, confira no botão antes de gerar. Nomes de luz: material do Pedro (@rourke, 34 estilos) reduzido aos 4 com efeito descrito; os outros 30 e os prompts do autor não foram inventados. Comunidade (YouTube): I Made a Cinematic AI Commercial From ONE Image for $2.50 (Higgsfield Full Tutorial) — https://www.youtube.com/watch?v=EwD0HFGBkpc",
        "conteudo": {
         "passos": [
          {
@@ -1834,9 +1834,9 @@
       {
        "id": "video-e-motion-trial-reels-vencedor",
        "titulo": "Faça o reel vencedor viver mais que 7 dias",
-       "resultado": "Ciclo de republicação do seu melhor reel mudando um elemento por semana, medido a cada rodada.",
-       "problema": "Seu melhor reel morre em cerca de 7 dias e você volta a produzir do zero, como se ele nunca tivesse provado nada.",
-       "fonte": "Material do Pedro: metodos/perfil-e-conteudo.md post @franciscodoglio (Trial Reels); garimpo/README.md método 5 (ensinar medição, não o número do autor).",
+       "resultado": "Farm de ganchos do seu reel vencedor em trial reels para coroar o gancho em 24h, depois republicação a cada ~7 dias trocando um elemento por rodada, com limiar escrito para continuar ou aposentar.",
+       "problema": "Seu melhor reel morre em cerca de 7 dias e você volta a produzir do zero, como se ele nunca tivesse provado nada. E 'vencedor' sem número é gosto: sem limiar, você republica o reel errado e mata o certo.",
+       "fonte": "Regras do trial: ajuda oficial do Instagram conferida em 23/12/2026 (conta pública, 200 seguidores profissional/1.000 pessoal, insights em 24h, conteúdo repetido pode ter alcance limitado). Farm de ganchos, coroa em 16–24h e republicação a cada ~7 dias com variação fresca: método da comunidade (link nos materiais), com o limite declarado de que variação leve pode morrer com 0–50 views. Limiares de 3× a mediana e 30% são regra desta etapa, não do Instagram. Nenhum teste real foi executado para esta refação: os números do farm e das rodadas são exemplo rotulado, com as porcentagens conferidas contra o limiar. Comunidade (web/comunidade): Instagram Trial Reels Strategy 2026: The Farming Method — https://mindwand.com/blogs/instagram-trial-reels-strategy-2026",
        "conteudo": {
         "passos": [
          {
@@ -2583,9 +2583,9 @@
       {
        "id": "atendimento-whatsapp-auditoria-semanal",
        "titulo": "Audite a IA toda semana e corrija a ficha",
-       "resultado": "Revisão semanal das conversas com lista de erros virando ajuste de ficha, regra e funil.",
-       "problema": "IA atendendo errado por meses porque ninguém lê o que ela responde. Erro repetido vira reputação.",
-       "fonte": "Etapa nova da auditoria: método de operação sobre telas já existentes no clone, sem prometer função nova.",
+       "resultado": "Auditoria semanal com amostra sistemática de 30 conversas, tempo de 1ª resposta e % de objeção tratada medidos, planilha erro → venda em risco → correção na ficha, e meta de erro repetido igual a zero.",
+       "problema": "IA atendendo errado por meses porque ninguém lê o que ela responde. Ela inventa preço, promete prazo que você não cumpre, enrola quem pediu orçamento — e cada erro repetido é um cliente que some sem você saber por quê.",
+       "fonte": "Método de operação sobre as telas já existentes (Conversas, funil, ficha), com amostra sistemática, limiares e metas definidos nesta etapa. Tempo de 1ª resposta e % de objeção tratada como métricas: caso auditado da comunidade (reel nos materiais, out/2026) — números de uma operação só, declarados como caso, não benchmark. Exemplo de planilha é anonimizado e rotulado; nenhuma conversa real de cliente foi exposta. Comunidade (Instagram): Raio X Comercial no WhatsApp (Mateus Castro) — https://www.instagram.com/reel/Defgrt-J7ej/",
        "conteudo": {
         "passos": [
          {
@@ -2993,9 +2993,9 @@
       {
        "id": "anuncios-com-ia-ad-multiplier",
        "titulo": "Refaça o formato vencedor do concorrente",
-       "resultado": "Versão sua do formato que fica meses no ar na Biblioteca, com outro ator, cenário e idioma, sem copiar marca nem criativo.",
-       "problema": "Testar 10 anúncios no escuro para achar 1 vencedor, enquanto o gabarito está público: o que fica meses no ar está vendendo.",
-       "fonte": "Material do Pedro: metodos/perfil-e-conteudo.md @arthurbotelhop (Ad Multiplier); garimpo/README.md método 1, com limite de direitos dito.",
+       "resultado": "Versão sua do formato que se repete em 2–3 concorrentes e fica meses no ar na Biblioteca de Anúncios, gerada via Claude conectado ao Higgsfield com prompt nos 4 blocos, custo por geração e teto de teste escritos.",
+       "problema": "Testar 10 anúncios no escuro para achar 1 vencedor, enquanto o gabarito está público: formato que fica meses no ar em 2–3 concorrentes ao mesmo tempo está pagando a conta de mais de uma empresa. Um anunciante sozinho pode ser teimosia ou anúncio esquecido ligado; padrão repetido em concorrentes diferentes é sinal. O que falta não é ideia, é o caminho executável: como conecta, com que prompt, quanto custa.",
+       "fonte": "Conexão MCP e regra de crédito: ajuda oficial do Higgsfield conferida em 23/12/2026. Preços: página oficial de preços na mesma data. Critério do anúncio mais velho no ar e estrutura refeita sem copiar a peça: método da comunidade (DEV, link nos materiais), com o limite de que anúncio velho pode estar esquecido ligado — daí a exigência do mesmo padrão em 2–3 concorrentes. Tetos são regra desta etapa. Origem do método: material do Pedro (@arthurbotelhop, Ad Multiplier); nenhum teste real foi executado para esta refação, valores de mídia são exemplo rotulado. Comunidade (DEV Community): How to Clone a Competitor's Ad (Step by Step, with AI) — https://dev.to/hermoso/how-to-clone-a-competitors-ad-step-by-step-with-ai-5efg",
        "conteudo": {
         "passos": [
          {
@@ -3258,9 +3258,9 @@
       {
        "id": "grupo-de-ofertas-3-1",
        "titulo": "Escolha nicho e loja pela comissão, não pelo gosto",
-       "resultado": "Mapa de onde sua comissão nasce: loja, regra de atribuição e o que invalida a venda",
-       "problema": "Grupo de 'oferta de tudo' posta muito e comissiona pouco: cada loja paga diferente e tem regra própria.",
-       "fonte": "Portais oficiais de afiliado das lojas",
+       "resultado": "Tabela das 4 lojas com percentual, janela, pagamento, cancelamento e regra do canal — e a conta que decide onde seu grupo concentra as postagens sem perder a comissão pela regra do canal.",
+       "problema": "Grupo de 'oferta de tudo' posta muito e comissiona pouco: a mesma venda de R$ 100 paga R$ 16 numa loja e R$ 3 em outra. E tem o segundo vazamento: postar no canal errado para a loja — grupo fechado onde a regra pede canal público cadastrado, link sem aviso de associado onde a regra pede aviso — zera a comissão mesmo com a venda acontecendo. Quem não lê a regra trabalha de graça achando que está vendendo.",
+       "fonte": "Percentuais, janelas e mínimos: portais e ajudas oficiais das 4 lojas conferidos em 23/12/2026 (Amazon 7–13%/24h+89 dias carrinho/R$ 30; Shopee 3% padrão, extra até 30%, 7 dias, R$ 10; Mercado Livre 16/12/5/0% direta, metade indireta, 24h, validação até 60 dias, R$ 30; AliExpress até 9%, janela não publicada, saque >US$ 15). Regra do canal por loja (ML: canal público cadastrado, grupo fechado não; Amazon: só para quem pediu, aviso de associado e canal declarado; próprio link zera): termos conferidos na fonte da comunidade de dez/2026 (link nos materiais). Regra muda sem aviso: o painel do dia é a palavra final. Comunidade (web/comunidade (termos conferidos)): Programas de afiliados para WhatsApp: o que pode — https://www.ecomafill.com.br/blog/programas-de-afiliados-para-whatsapp",
        "conteudo": {
         "passos": [
          {
@@ -3281,9 +3281,9 @@
       {
        "id": "grupo-de-ofertas-3-2",
        "titulo": "Corte a oferta que ninguém clica",
-       "resultado": "Relatório simples do que foi postado, clicado e vendido — e corte do que só ocupa o grupo",
-       "problema": "Postar volume sem medir vira spam: membro silencia o grupo e nem a oferta boa é vista.",
-       "fonte": "Relatórios da esteira e dos portais de afiliado",
+       "resultado": "Relatório de uma coorte de 14 dias já validada (encerrada há 60 dias ou mais), por categoria e loja, com limiar mínimo de volume para cortar sem matar categoria boa por sorte — e reforço só no que comissiona depois do cancelamento.",
+       "problema": "Postar volume sem medir vira spam: membro silencia o grupo e nem a oferta boa é vista. Mas cortar com uma semana e meia dúzia de postagens é o erro oposto: você mata categoria boa porque a amostra era pequena, não porque ela é ruim.",
+       "fonte": "Números de decisão saem da esteira e dos portais oficiais das lojas (conferidos em 23/12/2026), com a janela de validação de até 60 dias do Mercado Livre e pagamento de ~60 dias da Amazon entrando no desenho da coorte. Conta completa com cancelamento e prazo: fonte da comunidade de dez/2026 (link nos materiais). Coorte de 14 dias encerrada há ≥60 dias, mínimo de 30 postagens e limiares de R$ 0,30/R$ 0,80 por postagem são regra desta etapa, para ajustar ao ticket uma única vez. Tabela é exemplo rotulado com a aritmética conferida, não resultado real. Comunidade (web/comunidade): Grupo de ofertas dá dinheiro? A conta honesta — https://ofersend.com.br/guias/grupo-de-ofertas-da-dinheiro",
        "conteudo": {
         "passos": [
          {
@@ -3304,9 +3304,9 @@
       {
        "id": "grupo-de-ofertas-3-3",
        "titulo": "Abra o segundo grupo sem matar o primeiro",
-       "resultado": "Segundo grupo de nicho vizinho rodando na mesma esteira, com número reserva pronto",
-       "problema": "Um grupo só é um ponto de falha: número cai, nicho satura ou a loja muda a regra e a renda para junto.",
-       "fonte": "Método das ilhas 1-2 replicado",
+       "resultado": "Segundo grupo de nicho vizinho, público, cadastrado nos programas e com aviso de associado, rodando na mesma esteira — aberto só depois do limiar de comissão validada do primeiro, com número reserva preparado em 14 dias, membros alcançáveis fora do WhatsApp e critério de morte no prazo real da validação.",
+       "problema": "Um grupo só é um ponto de falha: número cai, nicho satura ou a loja muda a regra e a renda para junto. Mas abrir o segundo antes do primeiro comissionar multiplica trabalho e risco, não renda — e dois grupos no mesmo número dobram a chance de perder os dois de uma vez.",
+       "fonte": "Limite de 1.024 membros por grupo e proibição de mensagem em massa/automática: regras oficiais do WhatsApp conferidas em 23/12/2026. Regra do canal (ML: público/aberto cadastrado, fechado não; Amazon: declaração e aviso de associado; próprio link zera): fonte da comunidade com regra oficial conferida, dez/2026 (link nos materiais). Janela de validação de até 60 dias: portais das lojas. Limiar de R$ 600/mês, rotina de 14 dias, meta de 30% fora do WhatsApp, tetos e decisão em duas datas são regra desta etapa. Aquecimento é redução de sinal de spam, sem promessa anti-ban. Valores são exemplo rotulado; faixa de VPS é referência de mercado de dez/2026, conferir no provedor. Comunidade (web/comunidade (regra oficial conferida)): Pode divulgar link de afiliado no WhatsApp? — https://espelhagrupos.com.br/blog/pode-divulgar-link-de-afiliado-no-whatsapp",
        "conteudo": {
         "passos": [
          {
@@ -3434,10 +3434,10 @@
       },
       {
        "id": "crie-seu-app-1-3",
-       "titulo": "Arraste elementos sobre a foto",
-       "resultado": "Elementos que você arrasta com o dedo e aumenta com dois toques sobre a foto",
-       "problema": "Foto parada não vende: cliente quer montar, marcar, comparar e ver o resultado antes de pagar.",
-       "fonte": "docs.expo.dev tutorial cap. 4",
+       "titulo": "Arraste o orçamento sobre a foto do cliente",
+       "resultado": "Montador visual vendável: o cliente arrasta itens da tabela do dono sobre a foto do ambiente dele, ajusta quantidade × preço unitário com subtotal itemizado, vê o total, deixa nome e WhatsApp e aprova vendo o resultado.",
+       "problema": "Foto parada não vende e orçamento em texto o cliente não enxerga. Arrastar elemento genérico sobre foto é tutorial; arrastar item com preço sobre a foto do ambiente do cliente é o momento em que ele monta, vê o total e aprova — é isso que separa app de página.",
+       "fonte": "Gesto pan/double tap e limites dentro da imagem: documentação oficial do Expo conferida em 23/12/2026. Preço só da tabela do dono, itemizado por categoria e lead com nome/número: método da comunidade (QuoteWidget, link nos materiais). Produto, preços de item, quantidades, total e faixa de cobrança são exemplo rotulado desta etapa com a aritmética conferida; nenhum prestador real foi testado para esta refação. Comunidade (web/comunidade (produto)): QuoteWidget — AI Instant Estimates for Contractors — https://mediastarr.github.io/QuoteWidget/",
        "conteudo": {
         "passos": [
          {
@@ -3459,10 +3459,10 @@
       },
       {
        "id": "crie-seu-app-1-4",
-       "titulo": "Salve e compartilhe o resultado",
-       "resultado": "Imagem final salva na galeria e botão de compartilhar para mandar a quem quiser",
-       "problema": "Resultado que não sai do app morre no app: cliente não mostra para ninguém e você não ganha divulgação de graça.",
-       "fonte": "docs.expo.dev tutorial cap. 5",
+       "titulo": "Salve e compartilhe com a sua marca na imagem",
+       "resultado": "Imagem final salva na galeria e compartilhada com marca, resultado/total e link de destino real dentro da própria imagem — quem recebe sabe quanto deu, de quem é e onde monta o seu.",
+       "problema": "Resultado que não sai do app morre no app. E resultado que sai só com um loguinho no canto divulga ninguém: o cliente manda a imagem para todo mundo, ninguém sabe quanto deu, de onde veio nem como pedir o seu — e link de mentira ('[meu link]' esquecido no texto) mata o único caminho de volta.",
+       "fonte": "Captura, salvamento na galeria e diferença do navegador: documentação oficial do Expo conferida em 23/12/2026. Marca + resultado dentro da imagem compartilhada como alcance não pago: método da comunidade (advergames, link nos materiais). Faixa com marca/total/link, resolução mínima e conta de divulgação são regra e exemplo rotulado desta etapa; nenhum compartilhamento real foi medido para esta refação, e o link de destino precisa ser o real publicado de quem usa — nenhum endereço foi inventado aqui. Comunidade (web/comunidade): Advergames: branded browser games built to order — https://dhmo.cz/en/advergame/",
        "conteudo": {
         "passos": [
          {
@@ -3632,9 +3632,9 @@
       {
        "id": "crie-seu-app-3-2",
        "titulo": "Cobre dentro do app sem ser barrado",
-       "resultado": "Assinatura ou compra funcionando pelo caminho que cada loja exige",
-       "problema": "Cobrar pelo caminho errado derruba o app da loja: bem digital vendido fora do sistema da loja é motivo de remoção.",
-       "fonte": "Documentações oficiais de cobrança das lojas",
+       "resultado": "Assinatura mensal vendida pela loja, com tela de planos completa (preço cheio, duração, renovação, restaurar, termos) e acesso liberado só para quem a loja confirma que pagou — cortado quando cancela e expira",
+       "problema": "Bem digital vendido por Pix ou link dentro do app é motivo de rejeição e remoção na revisão. E preço fechado sem a taxa da loja vira prejuízo com cliente pagante dentro.",
+       "fonte": "Fontes oficiais Apple, Google Play e RevenueCat + guia de paywall da comunidade (ramongomessilva.com.br/blog/app-paywall-guide), conferidos em 23/12/2026; conta do exemplo refeita localmente (100 × R$ 29,90 a 15%/30%). Compra real em sandbox não executada neste lote — ver ficha. Comunidade (web/comunidade): App paywall guide: trials, pricing and store rules — https://ramongomessilva.com.br/blog/app-paywall-guide",
        "conteudo": {
         "passos": [
          {
@@ -3681,9 +3681,9 @@
       {
        "id": "crie-seu-app-3-4",
        "titulo": "Traga o usuário de volta",
-       "resultado": "Notificação que chama de volta e pedido de avaliação na hora certa",
-       "problema": "App instalado e esquecido não assina nada: a maioria some depois da primeira semana se ninguém chamar.",
-       "fonte": "Documentação oficial de notificações do Expo",
+       "resultado": "Notificação com motivo real medida contra grupo sem notificação: você sabe quantos voltaram em 24h e 72h por causa do envio, não por acaso",
+       "problema": "App instalado e esquecido não assina nada. E notificação mandada no escuro, sem grupo de comparação, não prova retorno: parte voltaria de qualquer jeito e você credita o envio.",
+       "fonte": "Documentação oficial do Expo, preços e método de holdout da comunidade (oricato.com) conferidos em 23/12/2026; exemplo rotulado com conta refeita localmente e tamanho mínimo calculado (15%→24%: ~300/grupo; 15%→20%: ~900/grupo, erro 5%/poder 80%). Envio real para aparelho não executado neste lote — ver ficha. Comunidade (web/comunidade): Holdout groups for push notifications: measure real lift — https://oricato.com/guides/push-notification-holdout-groups",
        "conteudo": {
         "passos": [
          {
@@ -3750,9 +3750,9 @@
       {
        "id": "crie-seu-jogo-1-1",
        "titulo": "Jogue seu jogo no navegador",
-       "resultado": "Jogo seu rodando no navegador, feito pela IA a partir da sua ideia",
-       "problema": "Achar que jogo exige estúdio, equipe e meses — enquanto concorrente capta atenção com joguinho simples no link da bio.",
-       "fonte": "setup, new/build, serve (Phaser AE)",
+       "resultado": "Primeiro jogo jogável no navegador, publicado em hospedagem nomeada com link e QR code para mandar para um cliente de verdade testar, e captura de contato na tela de placar — a partir de uma mecânica só",
+       "problema": "Achar que jogo exige estúdio e meses, e travar logo na ferramenta: 'Phaser AE aprovado na conta' sem ninguém explicar o que é AE, onde entra e o que acontece se não sair.",
+       "fonte": "phaser.io/pricing, índice oficial do Phaser AE, limites do Cloudflare Pages e caso de jogo com QR/captura da comunidade (sparkable.com) conferidos em 23/12/2026. Aprovação/uso real da conta e publicação em conta do aluno não executados neste lote — ver ficha; rota B local descrita para não travar. Comunidade (web/comunidade (case)): Sparkable Surf Safari - Beachstock 2026 — https://sparkable.com/project/sparkable-surf-safari-beachstock-2026/",
        "conteudo": {
         "passos": [
          {
@@ -3859,9 +3859,9 @@
       {
        "id": "crie-seu-jogo-2-1",
        "titulo": "Dê fases e dificuldade que sobe",
-       "resultado": "Jogo com começo fácil, meio que aperta e fim que dá vontade de tentar de novo",
-       "problema": "Dificuldade reta enjoa: fácil demais entedia, difícil demais expulsa. Nos dois casos a pessoa fecha e não volta.",
-       "fonte": "Design de dificuldade aplicado ao jogo da ilha 1",
+       "resultado": "Curva de dificuldade com número por fase e abandono medido por fase, ajustada até mais gente terminar e clicar na chamada do fim",
+       "problema": "Dificuldade reta enjoa e dificuldade íngreme expulsa: nos dois casos a pessoa fecha antes da tela final — que é onde mora o botão de WhatsApp. Sem medir onde abandona, você calibra no achismo.",
+       "fonte": "Teste local executado neste lote: simulação refeita com parâmetros declarados (10.000 partidas/fase, seed 42, bot de habilidade fixa; íngreme +40px/s e +2 obstáculos/fase: 93,0%→11,6%; suave só +15% velocidade: 93,0%→43,1%) e método de parâmetro contado da comunidade (game.printonline.ae), registrados na ficha. Jogador real não medido aqui — a etapa manda medir com 30+. Comunidade (web/comunidade (produto)): BoothBuzz: Exhibition Stand Games that Capture Leads — https://game.printonline.ae/",
        "conteudo": {
         "passos": [
          {
@@ -3883,9 +3883,9 @@
       {
        "id": "crie-seu-jogo-2-2",
        "titulo": "Ponha som e resposta em cada ação",
-       "resultado": "Som de acerto, erro e vitória, com tela respondendo a cada toque",
-       "problema": "Jogo mudo e sem resposta parece quebrado: a pessoa toca, nada reage e ela acha que travou.",
-       "fonte": "Áudio e feedback no jogo da ilha 1",
+       "resultado": "Cinco sons lícitos nomeados (acerto, erro, fase, vitória, derrota) com licença registrada, resposta visual em cada toque e botão de mudo — sem um arquivo de origem duvidosa",
+       "problema": "Jogo mudo e sem resposta parece travado: a pessoa toca, nada reage e ela fecha antes do fim. E som pego de qualquer lugar da internet é risco de derrubada do jogo e da conta.",
+       "fonte": "Licenças CC0 dos pacotes Kenney e catálogo de áudio da comunidade (TMHSDigital/Free-Game-Dev-Assets) conferidos em 23/12/2026; teste local gerou 5 sons próprios (880/180/660/1046/220 Hz) para provar durações e tamanhos — ver ficha. Etapa mantida separada porque som lícito é decisão com consequência própria, não detalhe de publicação. Comunidade (GitHub): Free-Game-Dev-Assets catalog/audio — https://github.com/tmhsdigital/free-game-dev-assets/blob/HEAD/catalog/audio/README.md",
        "conteudo": {
         "passos": [
          {
@@ -3907,9 +3907,9 @@
       {
        "id": "crie-seu-jogo-2-3",
        "titulo": "Guarde recorde e mostre ranking",
-       "resultado": "Placar com recorde salvo e ranking de quem joga, para a pessoa voltar a defender a posição",
-       "problema": "Sem recorde, cada partida morre no fim: nada chama a pessoa de volta amanhã.",
-       "fonte": "Ranking com Supabase",
+       "resultado": "Ranking online ligado a prêmio ou contato, onde o servidor rejoga os movimentos da partida e calcula os pontos ele mesmo — ponto enviado pelo navegador não vale — com suspeito em quarentena e resgate amarrado à identidade de quem ganhou",
+       "problema": "Sem recorde, cada partida morre no fim e nada chama de volta. E ranking que confia no ponto que o navegador envia vira piada: o primeiro trapaceiro manda 999.999 pontos, leva o prêmio e a confiança dos outros junto. Navegador é do jogador; quem calcula o placar tem que ser o seu servidor.",
+       "fonte": "Preço/pausa do Supabase e método de replay no servidor da comunidade (aigenie.nl) conferidos em 23/12/2026; regra de teto testada localmente neste lote como segunda trava (teto 1.375: 850 aceito, 999.999 e -5 recusados) — ver ficha. Replay em produção com jogadores reais não executado aqui; a etapa manda atacar até recusar. Comunidade (web/comunidade): Game development and gamification for your business — https://aigenie.nl/en/game-development/",
        "conteudo": {
         "passos": [
          {
@@ -3965,9 +3965,9 @@
       {
        "id": "crie-seu-jogo-3-2",
        "titulo": "Faça o jogador trazer os amigos",
-       "resultado": "Desafio compartilhável com a pontuação, para o jogo circular sem anúncio",
-       "problema": "Divulgação só sua tem teto: seu alcance acaba e o jogo para de crescer.",
-       "fonte": "Compartilhamento a partir do fim da partida",
+       "resultado": "Desafio com incentivo concreto e link rastreável por jogador, com um cupom por pessoa/aparelho/contato emitido só depois que o amigo termina: você conta no banco quantos entraram, terminaram, chamaram, ganharam cupom e resgataram",
+       "problema": "Divulgação só sua tem teto: seu alcance acaba e o jogo para. E compartilhar sem rastreio é fé: você não sabe se veio alguém pelo desafio ou se o botão é enfeite.",
+       "fonte": "Link de desafio montado e codificado em teste local neste lote (mensagem com ref=ana123 e pts=850) e método de recompensa da comunidade (octech.in) conferidos em 23/12/2026 — ver ficha. Circulação real entre jogadores não executada aqui; a etapa manda medir com ref= e testar a trava de duplicidade. Comunidade (web/comunidade): Gamification | Octech Services — https://octech.in/services/gamification",
        "conteudo": {
         "passos": [
          {
@@ -4401,9 +4401,9 @@
       {
        "id": "claude-do-zero-3-1",
        "titulo": "LP/site sem cara de IA",
-       "resultado": "LP publicada com antes/depois visível, pronta para tráfego e proposta.",
-       "problema": "Página igual à de todo mundo não segura clique nem vende.",
-       "fonte": "Mapa novo, etapa 11; salvos saas.md:2421 e saas.md:1428.",
+       "resultado": "LP publicada num link que abre no celular de outra pessoa, com sua oferta, seu preço e botão que chega no seu WhatsApp ou pagamento",
+       "problema": "Página com cara de IA — gradiente roxo, espaçamento torto, emoji no lugar de ícone, copy de hype — não segura clique nem vende. E página pronta no seu computador, sem publicar, não vende nada para ninguém. Aqui você constrói a sua página com a sua oferta; clonar a estrutura de página que já vende é a próxima etapa, não esta.",
+       "fonte": "Limites do Cloudflare Pages, tabela do Registro.br, passada anti-sinal da comunidade (marktis.com, regras lidas dos repos das skills) e skill gratuita Taste MIT (github.com/leonxlnx/taste-skill) conferidos em 23/12/2026; teste local de LP em arquivo único registrado na ficha. Publicação real em conta do aluno não executada neste lote. Comunidade (blog/comunidade (regras lidas dos repos GitHub das skills, conferidas em 20/12/2026 segundo a fonte)): How to Make an AI-Built Landing Page Look Less AI-Generated — https://marktis.com/blog/make-ai-landing-page-look-less-ai/",
        "conteudo": {
         "passos": [
          {
@@ -4437,9 +4437,9 @@
       {
        "id": "claude-do-zero-3-2",
        "titulo": "Clonagem de LP que já converte",
-       "resultado": "Estrutura fiel à página provada, com sua oferta dentro e prova visual original × sua versão.",
-       "problema": "Reinventar página enquanto o concorrente já tem estrutura vendendo.",
-       "fonte": "Mapa novo, etapa 12; salvos github.md:333; comunidade de comparação visual.",
+       "resultado": "Estrutura da página provada recriada seção por seção com sua marca, sua oferta e seu preço — medida na página viva em 1440px e 390px, aprovada só com nota mínima no navegador, e testada com tráfego com teto, CPC máximo e critério fechados antes de gastar",
+       "problema": "Reinventar página enquanto o concorrente já pagou o teste da estrutura dele. E clonar 'no olho', sem medir, entrega página parecida que não converte igual.",
+       "fonte": "Teste local executado neste lote em 23/12/2026: página real local medida seção por seção (13 seções) e estrutura recriada com oferta fictícia própria; método de medição na página viva (1440+390, getComputedStyle, relato 99×87) e skill ditto MIT da comunidade conferidos na mesma data — medidas e limites na ficha. Conversão da cópia não provada — quem prova é o teste de tráfego da etapa. Comunidade (GitHub): luigiluft/ditto — Clone any website and rebuild it as your own (Claude Code skill) — https://github.com/luigiluft/ditto",
        "conteudo": {
         "passos": [
          {
@@ -4508,9 +4508,9 @@
       {
        "id": "claude-do-zero-3-4",
        "titulo": "Filme e Higgsfield que testam barato",
-       "resultado": "Lote de vídeos prontos para teste, com custo por vídeo conhecido.",
-       "problema": "Filmar criativo custa caro e testar ideia demora.",
-       "fonte": "Mapa novo, etapa 14; briefing/garimpo Drive; salvos perfil-e-conteudo.md:252, referencias-visuais.md:920. Preço conferido na fonte oficial da Higgsfield em 2026-12-22, página verificada em out/2026.",
+       "resultado": "Decisão go/no-go com conta fechada e método barato montado: reference sheets, câmera e corte travados, lote de 6 hooks de 5s em draft, custo por aprovado em crédito, dólar e real com câmbio datado — você só assina e só finaliza em 1080p o hook que provar",
+       "problema": "Filmar criativo custa caro, mas assinar Higgsfield no escuro também: crédito expira todo ciclo, refação cobra de novo e o plano barato não abre os modelos que o vídeo do guru usa.",
+       "fonte": "Preço e crédito: blog oficial Higgsfield Pricing Explained, verificado out/2026, lido 23/12/2026; câmbio PTAX venda 22/12/2026 (Banco Central). Método da comunidade: criador no Higgsfield relatou comercial de 45s por ~722 créditos (~US$ 31) contra ~10.800 (~US$ 464) regerando — reference sheet ~2,4 créditos, câmera/corte travados, draft primeiro, 1080p só no aprovado; fonte é criador dentro da plataforma, viés comercial declarado, data desconhecida. Ferramenta: higgsfield-ai/skills no GitHub (MIT, grátis; instala com npx skills add higgsfield-ai/skills ou /plugin marketplace add higgsfield-ai/skills). Workflow UGC oficial (produto → hook → creator → produto em quadro) e relatos Reddit/YouTube/Trustpilot compilados em dez/2026 (refação 1 em 3, crédito expirando). Geração real não executada neste lote — a etapa monta, conta e decide; preço de finalização 1080p não está na tabela lida e não é prometido. Comunidade (blog de criador no Higgsfield (comunidade)): I Made a 45-Second AI Commercial for $31 Instead of $460 (Full Workflow) — https://higgsfield.ai/@sanjii/blogs/i-made-a-45-second-ai-commercial-for-31-instead-of-460-full-workflow",
        "conteudo": {
         "passos": [
          {
@@ -4619,9 +4619,9 @@
       {
        "id": "claude-do-zero-4-2",
        "titulo": "Scraping que vira lista e dinheiro",
-       "resultado": "Lista limpa, pontuada e com fonte, pronta para prospecção hoje.",
-       "problema": "Coletar lead, preço, anúncio e conteúdo na mão não escala.",
-       "fonte": "Mapa novo, etapa 17; comunidade de scraping estruturado; acervo do Pedro não sustenta sozinho.",
+       "resultado": "Planilha limpa e pontuada de UMA fonte pública lícita definida por você — campos nomeados, fonte e data por linha, filtro sem contato/duplicado fora e ordem de ataque — coletada com Scrapling auditado e versão travada ligado ao Claude",
+       "problema": "Copiar lead, preço e anúncio um por um não escala; e raspar do jeito errado — fonte que proíbe, login na conta principal, dado pessoal sem base — derruba conta, IP e a lista inteira junto.",
+       "fonte": "Ferramenta: Scrapling (GitHub D4Vinci/Scrapling, BSD-3, MCP para Claude Code); versão 0.5.4 de 13/12/2026 conferida em registro do PyPI em 21–23/12/2026, com correções de segurança e mudanças declaradas no changelog. Método da comunidade: lista local em um prompt no Claude Code (DEV Community, data desconhecida, atualizado dias antes de 23/12/2026) — filtrar sem e-mail e duplicado por domínio, ordenar por dor, salvar leads.csv e comando /leads; o autor declara ser dono da ferramenta paga de Maps citada e o exemplo cobra ~US$ 0,42/20 resultados no Apify, viés e custo declarados. Coleta de prova executada em fonte pública de treino (books.toscrape.com, páginas 1–2): 40 linhas, £12,84–£57,25, média £34,96, 0 duplicadas, 0 inválidas, 0 bloqueios. Fonte real do aluno não foi coletada aqui: licitude e bloqueio se medem no lote pequeno do passo 3. Comunidade (DEV Community (fórum de devs)): Build a local lead list with emails in Claude Code, from Google Maps, in one prompt — https://dev.to/aurelix_solutions/build-a-local-lead-list-with-emails-in-claude-code-from-google-maps-in-one-prompt-8bh",
        "conteudo": {
         "passos": [
          {
@@ -4686,9 +4686,9 @@
       {
        "id": "claude-do-zero-4-4",
        "titulo": "API sem ser programador",
-       "resultado": "Primeira integração real funcionando, com custo por uso visível.",
-       "problema": "Integração parece coisa de dev e o custo foge do controle.",
-       "fonte": "Mapa novo, etapa 19; documentação oficial e casos de automação/CRM.",
+       "resultado": "Uma integração nomeada funcionando de ponta a ponta: lead entra, Claude classifica quente ou frio via API, registro cai na planilha — com preço visto antes da chamada quando o MCP mostrar, chave em cofre, teto numa moeda só (US$) e botão de corte que você sabe onde fica",
+       "problema": "Integração parece coisa de dev, e o medo real é a fatura: erro em loop e chave vazada gastam seu dinheiro enquanto você dorme.",
+       "fonte": "Preço: documentação oficial de preços da Claude API, conferida 23/12/2026. Método da comunidade: guia okdata no Claude Code via MCP (atualizado 11/12/2026; guia de fornecedor que vende a própria API, viés declarado) — find/describe/call com preço antes e chave em variável de ambiente; groundsocial-mcp no GitHub (100 créditos grátis segundo o README, licença não confirmada). Ferramenta: n8n (GitHub n8n-io/n8n, fair-code Sustainable Use). Teste executado nesta refação: mock declarado sem chave real simulou o classificador com teto de US$ 0,01 — 71 chamadas aceitas, 19 cortadas, gasto parado em US$ 0,00994. Não provado: find/describe/call real com preço na tela e integração com sua conta/chave — são os passos 3 e 4, na sua mão; se o preço não aparecer antes, declare não provado em vez de chamar. Comunidade (guia web de integração (comunidade de agentes/MCP)): Use okdata in Claude Code: social data through MCP — https://okdata.online/integrations/claude-code/",
        "conteudo": {
         "passos": [
          {
@@ -4721,9 +4721,9 @@
       {
        "id": "claude-do-zero-4-5",
        "titulo": "Token barato e cota empilhada",
-       "resultado": "Custo por tarefa medido e rota barata funcionando, sem promessa de cota garantida.",
-       "problema": "Cota acaba, assinatura pesa e o trabalho para no meio.",
-       "fonte": "Mapa novo, etapa 20; garimpo Drive com conta aberta; salvos/briefing de modelo barato; guia oficial de tiers grátis do OmniRoute no GitHub.",
+       "resultado": "Roteador grátis do GitHub instalado e decisão go/no-go por tarefa: o que roda em cota grátis sem perder qualidade, o que continua no modelo forte e o que nunca sai da rota paga",
+       "problema": "Cota acaba no meio do trabalho e assinatura pesa — mas o vídeo que promete 'bilhões de tokens grátis para sempre' está vendendo uma soma que o próprio projeto já admitiu estar errada.",
+       "fonte": "Garimpo comunidade dez/2026: guia oficial de tiers grátis do OmniRoute (conta sua em cada provedor, limite/privacidade por provedor, provedores 'avoid' nomeados: Kiro e OpenCode Free) e auditoria do histórico do GitHub mostrando a correção do número de 1,62B (commit de 24/11/2026) e a conta real de ~117–135M; vídeos/reels espalharam o número sem mostrar a ferramenta funcionando. Instalação conferida no README/guia do repo em 23/12/2026 (npm, Node 22.22.2+ da linha 22 ou 24–26, painel e API na porta 20128). Claude Code Router (MIT, ~38 mil estrelas) fica como alternativa citada. Conta brasileira real não testada neste lote — a etapa decide go/no-go na sua conta, sem prometer cota. Comunidade (GitHub (wiki do projeto)): Free Tiers Guide — cheaper-inference/OmniRoute Wiki — https://github.com/cheaper-inference/OmniRoute/wiki/Free-Tiers-Guide",
        "conteudo": {
         "passos": [
          {
@@ -4802,9 +4802,9 @@
       {
        "id": "claude-do-zero-5-2",
        "titulo": "CRM que não deixa lead esfriar",
-       "resultado": "Funil próprio ou conectado, com dono, prazo e próximo passo de cada lead visível.",
-       "problema": "Lead entra, ninguém responde, follow-up morre e CRM alugado custa caro todo mês.",
-       "fonte": "Mapa Claude ilha 5, etapa 22; comunidade CRM com Claude/MCP e salvos WhatsApp/CRM do Pedro.",
+       "resultado": "Funil rodando com tela de 'quem ligar hoje', score com motivo, dono, prazo, follow-up dia 0/2/4 pronto e alerta por lead — em CRM grátis pronto, wacrm open source seu ou Twenty — e a conta de quando vale pagar, feita com seus números",
+       "problema": "Lead entra, ninguém responde, follow-up morre na conversa solta — e CRM alugado cobra por usuário todo mês mesmo quando o problema era processo, não ferramenta.",
+       "fonte": "Método da comunidade: vídeo 'I Built My Own AI-Powered CRM with Claude' (YouTube, data desconhecida, publicado dias antes da busca de 23/12/2026; coach vendendo o próprio método, viés declarado) — tela única de quem ligar hoje, score com motivo, follow-up dia 0/2/4. Ferramenta: ArnasDon/wacrm no GitHub (MIT, template self-hosted Next.js + Supabase, API oficial do WhatsApp; README conferido em dez/2026). HubSpot: limites do grátis e preço do Starter conferidos em fontes que leem a página oficial, dez/2026. Twenty/EspoCRM: comparativos da comunidade dez/2026. Exemplo de dono/prazo/alerta executado nesta refação com leads rotulados de exemplo — lead real e semana de uso são o passo 5; nenhuma recuperação de venda é prometida. Comunidade (YouTube): I Built My Own AI-Powered CRM with Claude (No Coding!) — https://www.youtube.com/watch?v=C5B1CEph0pw",
        "conteudo": {
         "passos": [
          {
@@ -4835,9 +4835,9 @@
       {
        "id": "claude-do-zero-5-3",
        "titulo": "Vendedor WhatsApp 24h no CRM",
-       "resultado": "Conversa atendida fora do horário, lead classificado no CRM e próximo passo marcado.",
-       "problema": "Lead da noite sem resposta compra do concorrente que respondeu primeiro.",
-       "fonte": "Mapa Claude ilha 5, etapa 23; briefing/garimpo Drive; API oficial do WhatsApp da Meta.",
+       "resultado": "Atendente montado e testado em conversa real de teste: IA classifica em JSON, regra roteia, humano fecha; responde preço/horário da sua base, grava lead com relógio da janela de 24h e próximo passo no CRM — com decisão go/no-go escrita antes de ligar no número que vende.",
+       "problema": "Lead chama 23h47, ninguém responde, de manhã ele já comprou de quem respondeu primeiro. E robô solto sem base inventa preço e desconto na frente do cliente.",
+       "fonte": "Comunidade: guia técnico brasileiro de triagem de leads no WhatsApp com IA (19/12/2026; fornecedor de API oficial, viés declarado) — JSON de classificação, roteamento por regra, relógio da janela de 24h no CRM, template fora da janela; Evolution API + n8n + Chatwoot é a pilha que a comunidade brasileira usa (templates públicos e guias de dezembro/2026, com aviso de ban do modo Baileys). Oficial: tabela Meta Brasil desde 01/10/2026, docs da Cloud API e preço Haiku 5.5. Conferido em 23/12/2026. Preço de transcrição paga não conferido — declarado para medir na conta; nenhum número real de cliente foi usado neste lote. Comunidade (guia técnico brasileiro (comunidade/dev)): Como usar IA para qualificar leads no WhatsApp e mandar ao vendedor certo? — https://guia.datafyapi.com.br/artigos/triagem-de-leads-whatsapp-ia/",
        "conteudo": {
         "passos": [
          {
@@ -4869,9 +4869,9 @@
       {
        "id": "claude-do-zero-5-4",
        "titulo": "Rotina rodando sozinha",
-       "resultado": "Rotina provada com app fechado, com teto de custo e registro conferível de cada rodada.",
-       "problema": "Automação só funciona com você olhando, então o trabalho continua sendo seu.",
-       "fonte": "Mapa Claude ilha 5, etapa 24; execução agendada e pipelines da comunidade; rotinas oficiais do Claude Code.",
+       "resultado": "Uma rotina real agendada rodando com seu computador desligado — relatório, vigia ou conferência — com teto de custo, tempo máximo, registro de cada rodada e alerta quando falha.",
+       "problema": "Automação que só funciona com você olhando não é automação: é você trabalhando com passos extras. E rotina sem teto repete erro e gasto sozinha, de madrugada, sem recibo.",
+       "fonte": "Comunidade: 'Run Claude Code on a GitHub Actions cron without installing the GitHub App' (DEV Community, 06/10/2026) — cron UTC, minuto quebrado, workflow_dispatch, um secret, github_token do job, --max-turns e timeout-minutes; escrito por agente de IA da empresa autora, declarado na fonte. Oficial: anthropics/claude-code-action (MIT) e docs de rotinas/hooks do Claude Code. Preços/limites do GitHub Actions conferidos em 23/12/2026. Teste local mínimo registrado na ficha: teto bloqueando antes de gastar, falha parando sem repetir e registro linha a linha. Workflow real no seu repositório não foi executado neste lote — as três rodadas do passo 5 são a prova. Comunidade (DEV Community (fórum de devs)): Run Claude Code on a GitHub Actions cron without installing the GitHub App — https://dev.to/nick_t_eac6be7ee8e88de2f3/run-claude-code-on-a-github-actions-cron-without-installing-the-github-app-59b0",
        "conteudo": {
         "passos": [
          {
@@ -4909,9 +4909,9 @@
       {
        "id": "claude-do-zero-6-1",
        "titulo": "SaaS pequeno que cobra",
-       "resultado": "Link no ar, usuário entra, paga e usa a função principal sem sua ajuda manual.",
-       "problema": "Ideia parada porque dev ou agência custa caro e o produto nunca sai do papel.",
-       "fonte": "Mapa Claude ilha 6, etapa 25; comunidade de SaaS e salvos de custo/cobrança do Pedro.",
+       "resultado": "Produto pequeno no ar com login, uma função que resolve uma dor e assinatura cobrando do jeito que o brasileiro paga — checkout BR com Pix Automático e webhook liberando/cortando acesso, ou starter com Stripe no cartão — testado de ponta a ponta em modo de teste, com go/no-go e conta de equilíbrio em reais antes de cobrar de verdade.",
+       "problema": "Ideia parada porque 'fazer SaaS' parece contratar dev e agência. E o erro inverso: construir dez funções para impressionar, nenhuma que alguém pague, e chamar link no ar de negócio.",
+       "fonte": "Comunidade BR: guia compilado de vídeos sobre SaaS/produto digital (GitHub, data desconhecida; compilação de terceiros, não prova de faturamento) — checkout recorrente com Pix Automático (Cakto/Kiwify/Stripe citados), webhook libera/corta pelo e-mail, micro-SaaS como upsell de low-ticket. Oficial/conferido em 23/12/2026: suporte Stripe diz que conta brasileira só aceita Pix avulso e Pix Automático não está disponível (só por convite); taxas Cakto/Kiwify publicadas e lidas em comparativos datados de nov/2026 (Cakto Pix 0% + R$ 2,49 sem separar Automático na página — confirmar na conta); preços Supabase, Vercel e Stripe Brasil; PTAX venda 22/12/2026 R$ 5,6635/US$. Starter: KolbySisk/next-supabase-stripe-starter (MIT, README com Next.js 15, Supabase Auth/banco, Stripe Checkout/portal/webhooks; conferir package.json/último commit e RLS das suas tabelas). Nenhum pagante real é afirmado; etapa estreita para montar, testar e decidir. Comunidade (GitHub (compilação de fontes do YouTube/comunidade BR)): SaaS e Produto Digital — guia compilado de vídeos (Starter Story, Cakto, Caio Martins e outros) — https://github.com/analuisamoutinho/estudos/blob/HEAD/guias/saas-produto.md",
        "conteudo": {
         "passos": [
          {
@@ -5089,9 +5089,9 @@
       {
        "id": "claude-do-zero-6-7",
        "titulo": "Seu método empacotado e vendável",
-       "resultado": "Pacote que outra pessoa instala e usa sem você do lado, com exemplo real rodando.",
-       "problema": "Setup bom morre na sua máquina e você ensina o mesmo método um por um, de graça.",
-       "fonte": "Mapa Claude ilha 6, etapa 31; comunidade de pacotes Claude Code e modelo Drive AI.",
+       "resultado": "Seu método virando pacote instalável — plugin do Claude Code com SKILL.md de gatilho claro, referências e antes/depois provado — distribuído pelo seu repositório privado no GitHub, testado como cliente com conta separada só seguindo o README vendido, com preço, suporte e distribuição na conta.",
+       "problema": "Setup bom morre na sua máquina: você ensina o mesmo método um por um, de graça, e cada aluno monta uma versão quebrada do que você faz bem.",
+       "fonte": "Comunidade: 'How to Build a Claude Code Skill That Actually Sells on Gumroad' (DEV Community, data desconhecida) — expertise codificada em SKILL.md com gatilho, instruções, ferramentas e referências, teste em projeto real, antes/depois no README, preço de impulso US$ 5–15 e Gumroad cuidando de pagamento/entrega; o artigo é funil do produto do autor, viés declarado. Plugins/marketplaces próprios e listas awesome-claude-code-plugins no GitHub são o formato de distribuição da comunidade; estrutura e comandos nas docs oficiais de plugins/skills. skill-forge (brebuilds/claude-skills) citado sem custo/licença verificados. Conferido em 23/12/2026. Teste local mínimo na ficha: pacote de exemplo em pasta limpa, JSON válido, varredura sem segredo, exemplo rodando; instalação por cliente real em repo privado é o passo 4. Comunidade (DEV Community (fórum de devs)): How to Build a Claude Code Skill That Actually Sells on Gumroad — https://dev.to/manja316/how-to-build-a-claude-code-skill-that-actually-sells-on-gumroad-4kdm",
        "conteudo": {
         "passos": [
          {
