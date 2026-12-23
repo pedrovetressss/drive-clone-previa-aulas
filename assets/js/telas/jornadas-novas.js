@@ -1,8 +1,8 @@
 // Jornadas refeitas no flow alinhado: cena visual integrada, legenda curta,
 // essencial na tela (problema, ganho, como faz, custo, limite). Sem status interno.
-import { esc } from '../ui.js?v=202612230600';
-import * as C from '../conta.js?v=202612230600';
-import * as D from '../dados.js?v=202612230600';
+import { esc } from '../ui.js?v=202612230700';
+import * as C from '../conta.js?v=202612230700';
+import * as D from '../dados.js?v=202612230700';
 const A = '../assets/midia/aula-visual/';
 let cache = null;
 export async function carregarJornadasNovas() {
@@ -487,6 +487,13 @@ const CSS = `<style>
 .jm-trat-escuro .jm-grafico{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff;width:100%}
 .jm-trat-escuro .jm-grafico span{color:#fff}
 .jm-marcas span{font-weight:700}
+
+/* Design real: barra do app/ferramenta dentro da cena, com logo original. */
+.jm-real{width:min(100%,300px);display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:14px;background:#fff;border:1px solid #e3e3ea;box-shadow:0 8px 20px rgba(23,16,43,.08);color:var(--ink)}
+.jm-real span{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:.86rem}
+.jm-real img{width:24px;height:24px;object-fit:contain}
+.jm-real i{width:7px;height:7px;border-radius:50%;background:var(--cena);opacity:.55}
+.jm-trat-escuro .jm-real{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
 </style>`;
 function telas(m) {
   const passo = (p, k) => `<li class="jn-passo"><details><summary>${esc(p.titulo)}</summary><p class="jn-legenda">${esc(p.texto)}</p>${p.copiar ? `<div class="jn-terminal">${esc(p.copiar)}</div>${copiar(p.copiar)}` : ''}</details></li>`;
