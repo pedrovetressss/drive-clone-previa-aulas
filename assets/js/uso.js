@@ -3,7 +3,7 @@
 // Os eventos vão em lote, sem travar a tela. Se o envio falhar, o lote volta
 // para a fila (com teto) e a falha fica registrada — antes sumia em silêncio
 // e a leitura de uso ficava menor que a real sem ninguém saber (item 54).
-import { sb } from './supabase.js?v=202612222130';
+import { sb } from './supabase.js?v=202612222155';
 
 const fila = [];
 let timer = null;
