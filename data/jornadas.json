@@ -3409,8 +3409,8 @@
       },
       {
        "id": "crie-seu-app-1-2",
-       "titulo": "Faça o app usar a foto do cliente",
-       "resultado": "App com abas e botão que abre a galeria e mostra a foto escolhida em tela cheia",
+       "titulo": "Foto do cliente vira pedido de orçamento no WhatsApp",
+       "resultado": "Cliente escolhe a foto, preenche o que muda o preço e envia foto + resumo pelo WhatsApp",
        "problema": "App que só mostra texto não resolve nada de ninguém: cliente quer mandar a foto dele, do produto ou do serviço.",
        "fonte": "docs.expo.dev tutorial cap. 3",
        "conteudo": {

@@ -7,9 +7,9 @@
 // padrão daqui entram só quando o servidor não entrega conteúdo (caso da prévia mockada).
 // Não toca Quiz, ilha 1, OmniRoute, card aprovado, grupos 2/3, parede grátis/Pro,
 // oficial nem app-previa.
-import { esc } from '../ui.js?v=202612230145';
-import * as C from '../conta.js?v=202612230145';
-import { rotaDoPerfil } from './aula-visual.js?v=202612230145';
+import { esc } from '../ui.js?v=202612230210';
+import * as C from '../conta.js?v=202612230210';
+import { rotaDoPerfil } from './aula-visual.js?v=202612230210';
 
 const A = '../assets/midia/aula-visual/';
 const logo = (f, alt) => `<img class="g2-logo" src="${A}${f}" alt="${esc(alt)}" loading="lazy">`;
