@@ -380,7 +380,7 @@
        "ilha": "jarvis-4"
       }
      ],
-     "capa": "assets/midia/capas/jornadas/jarvis-robo.svg"
+     "capa": "assets/midia/capas/ilhas/jarvis-4.webp"
     }
    ],
    "fonte_principal": "matheustillimt-tech/jarvis (criador); kepano/kepano-obsidian e obsidianmd/obsidian-skills (CEO do Obsidian, #261, #174); Antigravity CLI (doc oficial do Google)",
@@ -719,7 +719,7 @@
        "ilha": "pagina-de-vendas-4"
       }
      ],
-     "capa": "assets/midia/capas/jornadas/vender-mais.webp"
+     "capa": "assets/midia/capas/ilhas/pagina-de-vendas-4.webp"
     }
    ],
    "bau": [
@@ -1055,7 +1055,7 @@
        "ilha": "carrosseis-3"
       }
      ],
-     "capa": "assets/midia/capas/jornadas/conteudo-que-traz-cliente.webp"
+     "capa": "assets/midia/capas/ilhas/carrosseis-3.webp"
     }
    ],
    "bau": [
@@ -1858,7 +1858,7 @@
        "ilha": "video-e-motion-4"
       }
      ],
-     "capa": "assets/midia/capas/guias/motion-com-ia-vocabulario-arte.webp"
+     "capa": "assets/midia/capas/ilhas/video-e-motion-4.webp"
     }
    ],
    "fonte_principal": "@flxrnc, The Fable 5.2 Motion Playbook (#136); @ogabezim, vídeo 3D no Blender (#60) + EL4CTEO/blender-skills (#271); gabrielgreco1/skills, diretor-de-edicao e motion-designer (#8); @magdiel_rb (#123); dicionário de efeitos de @douglasjanuario (#280)",
@@ -2607,7 +2607,7 @@
        "ilha": "atendimento-whatsapp-3"
       }
      ],
-     "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp"
+     "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-3.webp"
     }
    ],
    "bau": [
@@ -3018,7 +3018,7 @@
        "ilha": "anuncios-com-ia-4"
       }
      ],
-     "capa": "assets/midia/capas/jornadas/anuncios-com-ia.webp"
+     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-4.webp"
     }
    ],
    "fonte_principal": "Ilha 1: MCP oficial da Meta (mcp.facebook.com/ads; developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server: get started, tools de reporting, ad creation, activity logs, rules). Ilhas 2 e 3: @codyschneider #15 e #16, skills static-ads e ugc-video de github.com/graphed-inc/marketing-skills (SKILL.md, generate.sh, make_ugc.py, fix_words.py, spoken.py, resize-grain.sh, prompts/seedance.txt).",
@@ -3325,7 +3325,7 @@
        "ilha": "grupo-de-ofertas-3"
       }
      ],
-     "capa": "assets/midia/capas/negocios/grupo-de-ofertas.webp"
+     "capa": "assets/midia/capas/ilhas/grupo-de-ofertas-3.webp"
     }
    ],
    "fonte_principal": "Matheus Mongarde (@mongarde_, #111): github.com/matheusmongarde/pega-oferta (README e histórico de versões até a 1.4.0). Tráfego: @williammelor (#167), passos 1 a 6.",
@@ -3704,7 +3704,7 @@
        "ilha": "crie-seu-app-3"
       }
      ],
-     "capa": "assets/midia/capas/jornadas/seu-software.webp"
+     "capa": "assets/midia/capas/ilhas/crie-seu-app-3.webp"
     }
    ],
    "bau": [
@@ -3930,7 +3930,7 @@
        "ilha": "crie-seu-jogo-2"
       }
      ],
-     "capa": "assets/midia/capas/jornadas/crie-seu-jogo.webp"
+     "capa": "assets/midia/capas/ilhas/crie-seu-jogo-2.webp"
     },
     {
      "id": "crie-seu-jogo-3",
@@ -4011,7 +4011,7 @@
        "ilha": "crie-seu-jogo-3"
       }
      ],
-     "capa": "assets/midia/capas/jornadas/crie-seu-jogo.webp"
+     "capa": "assets/midia/capas/ilhas/crie-seu-jogo-3.webp"
     }
    ],
    "bau": [
@@ -4897,7 +4897,7 @@
        "ilha": "claude-do-zero-5"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-1.webp"
+     "capa": "assets/midia/capas/ilhas/claude-do-zero-5.webp"
     },
     {
      "id": "claude-do-zero-6",
@@ -5117,7 +5117,7 @@
        "ilha": "claude-do-zero-6"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/crie-seu-app-1.webp"
+     "capa": "assets/midia/capas/ilhas/claude-do-zero-6.webp"
     }
    ],
    "fonte_principal": "Docs oficiais da Anthropic: platform.claude.com (Prompting best practices: Be clear and direct, Use examples effectively; Reduce hallucinations) e code.claude.com (setup, best-practices, memory, discover-plugins, hooks-guide, sub-agents, costs). Hooks: #259 (@martynov014, artigo 'Hooks: how to turn your CLAUDE.md rules into checks the agent can't skip').",
