@@ -1,19 +1,20 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612222030';
-import * as C from '../conta.js?v=202612222030';
-import * as D from '../dados.js?v=202612222030';
-import * as F from './forbia.js?v=202612222030';
-import { cssDaTela } from '../ui.js?v=202612222030';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612222110';
+import * as C from '../conta.js?v=202612222110';
+import * as D from '../dados.js?v=202612222110';
+import * as F from './forbia.js?v=202612222110';
+import { cssDaTela } from '../ui.js?v=202612222110';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612222030';
-import { fluxoHTML, montarFluxo } from './aula-visual.js?v=202612222030';
-import { ehGrupo2, fluxoGrupo2HTML, montarGrupo2 } from './grupo2.js?v=202612222030';
-import { ehGrupo3, fluxoGrupo3HTML, montarGrupo3 } from './grupo3.js?v=202612222030';
-import { ehGrupo5, fluxoGrupo5HTML, montarGrupo5 } from './grupo5.js?v=202612222030';
-import { ehClaudeJornada, fluxoClaudeHTML, montarClaude } from './claude-jornada.js?v=202612222045';
-import { ehGrupo7, faixaGrupo7HTML, fluxoGrupo7HTML, montarGrupo7 } from './grupo7.js?v=202612222030';
-import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612222030';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612222110';
+import { fluxoHTML, montarFluxo } from './aula-visual.js?v=202612222110';
+import { ehGrupo2, fluxoGrupo2HTML, montarGrupo2 } from './grupo2.js?v=202612222110';
+import { ehGrupo3, fluxoGrupo3HTML, montarGrupo3 } from './grupo3.js?v=202612222110';
+import { ehGrupo5, fluxoGrupo5HTML, montarGrupo5 } from './grupo5.js?v=202612222110';
+import { ehClaudeJornada, fluxoClaudeHTML, montarClaude } from './claude-jornada.js?v=202612222110';
+import { carregarJornadasNovas, fluxoJornadaNovaHTML, montarJornadaNova } from './jornadas-novas.js?v=202612222110';
+import { ehGrupo7, faixaGrupo7HTML, fluxoGrupo7HTML, montarGrupo7 } from './grupo7.js?v=202612222110';
+import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612222110';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -186,11 +187,11 @@ function marcadorMarco() {
 }
 document.addEventListener('click', (e) => {
   const prova = e.target.closest('[data-bau-prova]');
-  if (prova) { import('./bau.js?v=202612222030').then((m) => m.explicarPendenteProva()); return; }
+  if (prova) { import('./bau.js?v=202612222110').then((m) => m.explicarPendenteProva()); return; }
   const bc = e.target.closest('[data-bau-classe]');
-  if (bc) { import('./bau.js?v=202612222030').then((m) => m.mostrarBauClasse(bc.dataset.bauClasse, { marco: bc.dataset.bauMarco || null })); return; }
+  if (bc) { import('./bau.js?v=202612222110').then((m) => m.mostrarBauClasse(bc.dataset.bauClasse, { marco: bc.dataset.bauMarco || null })); return; }
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612222030').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612222110').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
@@ -485,7 +486,7 @@ export async function missao(id, n) {
   // O estudo baixa engenharia.json (303 KB) e o "depois" baixa jornadas.json: os dois começam agora, juntos,
   // em vez de um esperar o outro no fim. Antes, o estudo só começava depois que os passos já estavam prontos.
   const engP = ehGrupo7(j.id) && !fechado ? D.engenharia() : Promise.resolve(null);
-  const estudoP = m.estudo && !fechado && !ehGrupo7(j.id) ? estudoDa(m) : Promise.resolve('');
+  const estudoP = m.estudo && !fechado ? estudoDa(m) : Promise.resolve('');
   const passosFeitos = new Set((C.lembrado('passos') || {})[m.id] || []);
   const iconePasso = (p) => p.prompt ? 'copy' : p.comando ? 'terminal' : /abra|acesse|entre em|site|clique/i.test(p.texto) ? 'external-link' : /arquivo|pasta|salve|crie o/i.test(p.texto) ? 'file-text' : /confira|teste|veja se|compare/i.test(p.texto) ? 'circle-check' : 'play';
   const acaoPasso = (p) => { const s = String(p.texto || '').replace(/\*\*/g, '').split(/(?<=[.!?])\s+/)[0]; return s.length > 140 ? `${s.slice(0, 137)}…` : s; };
@@ -503,6 +504,7 @@ export async function missao(id, n) {
     ${F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` })}`;
   const estudo = await estudoP;
   const eng = await engP;
+  const specNova = (!fechado && j.id !== 'claude-do-zero' && !['jarvis-1-1','jarvis-tokens-1'].includes(m.id)) ? (await carregarJornadasNovas()).get(m.id) : null;
   return {
     titulo: `${m.titulo} · ${j.titulo}`,
     html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite(fechado)}
@@ -512,8 +514,8 @@ export async function missao(id, n) {
         acoes: `${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       ${F.seloPrecisa(m)}
       <div class="indice-movel"></div>
-      ${estudo}
-      ${ehGrupo7(j.id) && !fechado && eng ? fluxoGrupo7HTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : ehClaudeJornada(j.id, m.id) && !fechado ? fluxoClaudeHTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : ehGrupo5(j.id, m.id) && !fechado ? fluxoGrupo5HTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : ehGrupo3(j.id) && !fechado ? fluxoGrupo3HTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : ehGrupo2(j.id) && !fechado ? fluxoGrupo2HTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : m.id === 'jarvis-tokens-1' && !fechado ? fluxoHTML('omni') + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : m.id === 'jarvis-1-1' && !fechado ? fluxoHTML('ilha1') + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : F.bloco('passo_a_passo', fechado ? F.porta(fechado) : passos, estudo && !(c.passos || []).length ? 'Fechar a etapa' : undefined)}
+      ${specNova ? '' : estudo}
+      ${specNova ? fluxoJornadaNovaHTML(j, m) + (estudo || '') + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : ehGrupo7(j.id) && !fechado && eng ? fluxoGrupo7HTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : ehClaudeJornada(j.id, m.id) && !fechado ? fluxoClaudeHTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : ehGrupo5(j.id, m.id) && !fechado ? fluxoGrupo5HTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : ehGrupo3(j.id) && !fechado ? fluxoGrupo3HTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : ehGrupo2(j.id) && !fechado ? fluxoGrupo2HTML(j, m) + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : m.id === 'jarvis-tokens-1' && !fechado ? fluxoHTML('omni') + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : m.id === 'jarvis-1-1' && !fechado ? fluxoHTML('ilha1') + F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: { href: `#/jornada/${j.id}`, rotulo: 'Voltar ao mapa', titulo: seg ? `etapa ${seg.numero}, ${seg.titulo}, pulsando no mapa` : 'jornada concluída' }, voltarMapa: `#/jornada/${j.id}` }) : F.bloco('passo_a_passo', fechado ? F.porta(fechado) : passos, estudo && !(c.passos || []).length ? 'Fechar a etapa' : undefined)}
       ${j.credito ? `<p class="fb-aviso">${esc(j.credito)}.</p>` : F.aviso()}
       <nav class="acoes" style="justify-content:space-between;margin-top:32px" aria-label="Etapas">
         ${ant ? `<a class="btn fantasma" href="${hrefMissao(j, ant)}">${ic('arrow-left')}Etapa ${ant.numero}</a>` : '<span></span>'}
@@ -523,11 +525,12 @@ export async function missao(id, n) {
       F.montarIndice(el, sinal);
       if (m.id === 'jarvis-1-1') montarFluxo(el, 'ilha1', sinal);
       if (m.id === 'jarvis-tokens-1') montarFluxo(el, 'omni', sinal);
-      if (ehGrupo2(j.id)) montarGrupo2(el, j, m, sinal);
-      if (ehGrupo3(j.id)) montarGrupo3(el, j, m, sinal);
+      if (specNova) montarJornadaNova(el, j, m, specNova, sinal);
+      else if (ehGrupo2(j.id)) montarGrupo2(el, j, m, sinal);
+      if (!specNova && ehGrupo3(j.id)) montarGrupo3(el, j, m, sinal);
       if (ehClaudeJornada(j.id, m.id)) montarClaude(el, j, m, sinal);
-      else if (ehGrupo5(j.id, m.id)) montarGrupo5(el, j, m, sinal);
-      if (ehGrupo7(j.id) && eng) montarGrupo7(el, j, m, eng, sinal);
+      else if (!specNova && ehGrupo5(j.id, m.id)) montarGrupo5(el, j, m, sinal);
+      if (!specNova && ehGrupo7(j.id) && eng) montarGrupo7(el, j, m, eng, sinal);
       el.addEventListener('change', (e) => {
         const cx = e.target.closest('[data-passo-feito]'); if (!cx) return;
         const todos = C.lembrado('passos') || {}; const feitos = new Set(todos[m.id] || []);

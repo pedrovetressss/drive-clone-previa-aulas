@@ -1,8 +1,8 @@
 // Aula visual (clone de teste, 22/12/2026): 2 páginas por método.
 // Página 1 entende e decide; página 2 executa e confere. Card branco,
 // workflow visual com logo real, legenda humana completa e detalhe executável.
-import { esc, ic } from '../ui.js?v=202612222030';
-import * as C from '../conta.js?v=202612222030';
+import { esc, ic } from '../ui.js?v=202612222110';
+import * as C from '../conta.js?v=202612222110';
 
 const A = '../assets/midia/aula-visual/';
 const logo = (f, alt, cls = '') => `<img class="av-logo ${cls}" src="${A}${f}" alt="${esc(alt)}" loading="lazy">`;
@@ -202,7 +202,7 @@ function fluxoIlha1(rota) {
     { rotulo: 'Executar e conferir', titulo: `Agora é fazer: ${r.ferramenta}`, corpo: `
       <p class="av-legenda">Siga os passos na ordem. Cada um diz o que fazer, onde colar e como saber que deu certo. Se travar, o erro mais comum está no fim da página, com a saída.</p>
       ${execucaoIlha1(rota)}
-      <p class="av-dica">${icone('lightbulb')} Terminou esta etapa? A próxima vantagem é <a href="#/omniroute">juntar a cota grátis de vários provedores e passar de 30 milhões de tokens sem pagar</a>.</p>` },
+      <p class="av-dica">${icone('lightbulb')} Terminou esta etapa? A próxima vantagem é <a href="#/omniroute">juntar a cota grátis de vários provedores num endereço só e medir quanto a sua conta entrega</a>.</p>` },
   ];
 }
 
@@ -210,7 +210,7 @@ function fluxoOmni() {
   const barra = (nome, pct, valor) => `<div class="av-linha-barra"><span>${nome}</span><span class="av-trilho"><i style="width:${pct}%"></i></span><b>${valor}</b></div>`;
   return [
     { rotulo: 'Entender e decidir', titulo: 'Junte o grátis de cinco provedores e pare de travar no limite.', corpo: `
-      <div class="av-fluxo"><span class="av-numero">30M</span>${seta}${logo('omniroute-logo.png', 'OmniRoute', 'grande')}${seta}<span class="av-pasta">${icone('wrench', 'grande')}</span></div>
+      <div class="av-fluxo"><span class="av-numero">30M</span>${seta}${logo('omniroute-logo.svg', 'OmniRoute', 'grande')}${seta}<span class="av-pasta">${icone('wrench', 'grande')}</span></div>
       <p class="av-legenda">Token é o pedaço de texto que a IA lê e escreve — é assim que ela cobra e limita o uso. Cada provedor libera uma cota grátis por dia, e sozinha ela acaba rápido. O <b>OmniRoute</b> é um programa gratuito que roda no seu computador, junta a cota de todos eles num endereço só e <b>troca sozinho para o próximo provedor quando um acaba</b>. Sua ferramenta continua trabalhando e você não fica trocando de conta na mão.</p>
       <h3>A conta, com as cartas na mesa</h3>
       <div class="av-barras">
@@ -351,7 +351,7 @@ export function montarFluxo(raiz, tipo, sinal) {
         C.lembrar(`aula-visual-${tipo}-feita`, true);
         corpo.innerHTML = `<article class="av-cena"><h2>Etapa concluída. ${icone('party-popper')}</h2>
           <p class="av-legenda">${tipo === 'omni' ? 'Você montou a cota empilhada e sabe conferir quanto sobrou, sem chute. Daqui para frente, sua ferramenta usa o grátis de todos os provedores sozinha.' : 'Você colocou um agente para trabalhar na sua pasta, na rota da sua situação, e conferiu o resultado antes de usar. Esse é o jeito de trabalhar daqui para frente.'}</p>
-          ${tipo === 'ilha1' ? `<p class="av-dica">${icone('lightbulb')} <a href="#/jornada/jarvis/4">Agora junte a cota grátis de vários provedores e passe de 30 milhões de tokens sem pagar</a>.</p>` : `<p class="av-dica">${icone('lightbulb')} <a href="#/jornada/jarvis/5">Segue para a próxima etapa do JARVIS</a>.</p>`}</article>`;
+          ${tipo === 'ilha1' ? `<p class="av-dica">${icone('lightbulb')} <a href="#/jornada/jarvis/4">Agora junte a cota grátis de vários provedores e meça no painel quanto a sua conta entrega</a>.</p>` : `<p class="av-dica">${icone('lightbulb')} <a href="#/jornada/jarvis/5">Segue para a próxima etapa do JARVIS</a>.</p>`}</article>`;
         el.querySelector('[data-av-barra]').style.width = '100%';
         el.querySelector('[data-av-conta]').textContent = `Página ${ts.length} de ${ts.length} · concluída`;
       }

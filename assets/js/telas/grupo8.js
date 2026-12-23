@@ -4,10 +4,10 @@
 // erro comum, checklist, Materiais e Anotações. O card do OmniRoute é o
 // aprovado 9/10 e não entra aqui. Não toca Quiz, ilha 1, grupos 2-7,
 // oficial nem app-previa.
-import { esc } from '../ui.js?v=202612222030';
-import * as C from '../conta.js?v=202612222030';
-import * as D from '../dados.js?v=202612222030';
-import { rotaDoPerfil } from './aula-visual.js?v=202612222030';
+import { esc } from '../ui.js?v=202612221000';
+import * as C from '../conta.js?v=202612221000';
+import * as D from '../dados.js?v=202612221000';
+import { rotaDoPerfil } from './aula-visual.js?v=202612221000';
 
 const A = '../assets/midia/aula-visual/';
 const icone = (n) => `<img class="g2-icone" src="${A}icones/${n}.svg" alt="" aria-hidden="true">`;
