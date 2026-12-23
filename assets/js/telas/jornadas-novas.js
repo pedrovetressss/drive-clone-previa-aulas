@@ -1,8 +1,8 @@
 // Jornadas refeitas no flow alinhado: cena visual integrada, legenda curta,
 // essencial na tela (problema, ganho, como faz, custo, limite). Sem status interno.
-import { esc } from '../ui.js?v=202612230500';
-import * as C from '../conta.js?v=202612230500';
-import * as D from '../dados.js?v=202612230500';
+import { esc } from '../ui.js?v=202612230600';
+import * as C from '../conta.js?v=202612230600';
+import * as D from '../dados.js?v=202612230600';
 const A = '../assets/midia/aula-visual/';
 let cache = null;
 export async function carregarJornadasNovas() {
@@ -153,7 +153,8 @@ function cenaMetodo(m) {
     'antes-depois': () => comparacao, trava: () => trava, terminal: () => terminal,
   };
   const cenaHtml = (gramatica[d.composicao] || (() => fluxo))();
-  return `<div class="jn-cena jn-metodo jm-${esc(d.composicao)} jm-v${variante}" style="--cena:${cena};--cena-tint:${tint};--cena-ink:${ink}" aria-label="Cena do método">
+  const tratamento = ['painel','numero','funil','video','jogo','terminal'].includes(d.composicao) ? 'escuro' : ['antes-depois','documento'].includes(d.composicao) ? 'editorial' : ['conversa','app','carrossel'].includes(d.composicao) ? 'dispositivo' : ['navegador','loja'].includes(d.composicao) ? 'tela' : 'canvas';
+  return `<div class="jn-cena jn-metodo jm-${esc(d.composicao)} jm-v${variante} jm-trat-${tratamento}" style="--cena:${cena};--cena-tint:${tint};--cena-ink:${ink}" aria-label="Cena do método">
     <div class="jm-top">${logo}<span>${cap(d.objetoHeroi)}</span></div>
     <div class="jm-palco">${cenaHtml}</div>${faixaMarcas}
   </div>`;
@@ -461,6 +462,31 @@ const CSS = `<style>
 .jm-grade{grid-template-columns:repeat(7,1fr)}
 .jm-top span{min-width:0;overflow-wrap:anywhere}
 .jm-tela{width:min(100%,292px)}.jm-grafico{width:min(100%,292px)}.jm-grafico span{overflow-wrap:anywhere}
+
+/* Taste v2 — hierarquia de cor e variação de tratamento por método.
+   Consistência: tipografia, bordas, logo nomeada, resultado em barra.
+   Variação: escuro, editorial, dispositivo, tela e canvas conforme o método. */
+.jn-metodo{border-radius:24px}
+.jm-top{font-family:var(--drive-font-display);font-size:1.06rem;letter-spacing:-.01em}
+.jm-logo{width:52px;height:52px}
+.jm-chip-resultado{width:100%;border-radius:14px;background:var(--cena);color:#fff;border:0;padding:11px 14px;font-size:.86rem}
+.jm-chip-entrada{background:transparent;border:0;box-shadow:none;color:var(--mut);font-size:.78rem;padding:2px 6px}
+.jm-trat-escuro{background:#17102b;color:#fff}
+.jm-trat-escuro .jm-top{color:#fff}
+.jm-trat-escuro .jm-chip-entrada{color:#cfc9e8}
+.jm-trat-escuro .jm-marcas span{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.18)}
+.jm-trat-editorial{background:#fff;border-left:8px solid var(--cena)}
+.jm-trat-dispositivo{background:linear-gradient(180deg,var(--cena-tint),#fff 78%)}
+.jm-trat-tela{background:#f4f4f6}
+.jm-trat-canvas{background:#fff;background-image:radial-gradient(color-mix(in srgb,var(--cena) 22%,#fff) 1.2px,transparent 1.3px);background-size:18px 18px}
+.jm-trat-editorial .jm-papel{box-shadow:none;border:0;padding:4px 2px;transform:none;width:100%}
+.jm-trat-editorial .jm-lado-a{background:#f4f4f6}
+.jm-trat-tela .jm-tela{border:1px solid #d9d9e2;box-shadow:0 18px 36px rgba(23,16,43,.14)}
+.jm-trat-dispositivo .jm-fone{border-width:3px}
+.jm-trat-escuro .jm-barras,.jm-trat-escuro .jm-player{background:transparent;box-shadow:none;padding:4px 0;width:100%}
+.jm-trat-escuro .jm-grafico{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff;width:100%}
+.jm-trat-escuro .jm-grafico span{color:#fff}
+.jm-marcas span{font-weight:700}
 </style>`;
 function telas(m) {
   const passo = (p, k) => `<li class="jn-passo"><details><summary>${esc(p.titulo)}</summary><p class="jn-legenda">${esc(p.texto)}</p>${p.copiar ? `<div class="jn-terminal">${esc(p.copiar)}</div>${copiar(p.copiar)}` : ''}</details></li>`;
